@@ -3,201 +3,402 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="JBD Fixed Media CMS 관리자 화면 데모">
   <title>JBD Fixed Media CMS · Demo</title>
-  <link rel="icon" type="image/jpeg" href="./web-cms-icon.jpg">
-  <link rel="stylesheet" href="./styles.css?v=20261028">
+  <link rel="icon" type="image/jpeg" href="./web-cms-icon.jpg?v=20261024">
+  <link rel="shortcut icon" type="image/jpeg" href="./web-cms-icon.jpg?v=20261024">
+  <link rel="stylesheet" href="./styles.css?v=20261212-demo1">
 </head>
 <body>
-  <main class="admin-layout">
-    <aside class="sidebar" aria-label="CMS 관리 메뉴">
-      <div class="brand">
-        <img src="./web-cms-icon.jpg" alt="JBD CMS App">
-        <div><p>FIXED MEDIA</p><strong>CMS ADMIN</strong></div>
-      </div>
+  <main class="shell">
+    <section id="authView" class="auth-card">
+      <p class="eyebrow">FIXED MEDIA CMS</p>
+      <h1>마트 디스플레이 관리</h1>
+      <p class="muted">데모 계정이 입력되어 있습니다. [로그인]을 누르세요.</p>
+      <form id="loginForm" class="form-stack">
+        <label>이메일<input id="email" type="email" required placeholder="admin@example.com" value="demo@example.com"></label>
+        <label>비밀번호<input id="password" type="password" minlength="12" required value="demo-password-1234"></label>
+        <button type="submit">로그인</button>
+      </form>
+      <details class="bootstrap">
+        <summary>최초 관리자 계정 만들기</summary>
+        <form id="bootstrapForm" class="form-stack">
+          <label>마트명<input id="tenantName" required></label>
+          <label>관리자 이름<input id="displayName" required></label>
+          <button type="submit" class="secondary">최초 계정 생성</button>
+        </form>
+      </details>
+      <p id="authMessage" class="message"></p>
+    </section>
 
-      <nav class="side-nav" aria-label="주 메뉴">
-        <button type="button" class="nav-button active" data-view-target="overview" aria-current="page"><span>01</span>운영 현황</button>
-        <button type="button" class="nav-button" data-view-target="media"><span>02</span>미디어 업로드</button>
-        <button type="button" class="nav-button" data-view-target="devices"><span>03</span>모니터 등록</button>
-        <button type="button" class="nav-button" data-view-target="playlists"><span>04</span>플레이리스트 관리</button>
-        <button type="button" class="nav-button" data-view-target="urgent"><span>05</span>긴급 광고</button>
-        <button type="button" class="nav-button" data-view-target="layouts"><span>06</span>화면구성</button>
-      </nav>
-
-      <div class="sidebar-footer">
-        <span>DEMO WORKSPACE</span>
-        <strong>Y식자재마트 CMS</strong>
-      </div>
-    </aside>
-
-    <section class="workspace">
-      <header class="topbar">
-        <div>
-          <p class="eyebrow">CONTENT MANAGEMENT</p>
-          <h1 id="viewTitle">운영 현황</h1>
-          <p id="viewDescription" class="description">등록된 콘텐츠와 모니터의 현재 상태를 확인합니다.</p>
-        </div>
-        <div class="header-actions">
-          <span class="demo-chip">UI DEMO</span>
-          <span class="user-label">관리자 · tenant_admin</span>
-          <button type="button" class="button secondary" data-demo-action>로그아웃</button>
-        </div>
-      </header>
-
-      <div class="demo-notice"><strong>데모 화면</strong><span>화면구성의 영역 이동·크기 조절은 체험할 수 있으며, 저장·등록·삭제 버튼은 서버 데이터를 변경하지 않습니다.</span></div>
-
-      <section class="view-panel" data-view="overview">
-        <div class="metrics">
-          <article><span>전체 모니터</span><strong>10</strong><small>코너별 등록 장치</small></article>
-          <article><span>온라인</span><strong class="ok">8</strong><small>최근 heartbeat</small></article>
-          <article><span>오프라인</span><strong class="alert">2</strong><small>확인 필요</small></article>
-          <article><span>미디어 파일</span><strong>30</strong><small>동영상 · 이미지</small></article>
-          <article><span>플레이리스트</span><strong>10</strong><small>코너별 운영 중</small></article>
-        </div>
-
-        <div class="overview-grid">
-          <section class="panel overview-card">
-            <div><p class="section-kicker">SYSTEM OVERVIEW</p><h2>대형 마트 코너별 광고 운영</h2><p class="help">대형 마트 내부 각 코너에 설치된 10대의 고정 모니터에 동영상과 이미지 광고를 원격으로 배포·표출합니다.</p></div>
-            <div class="status-guide">
-              <span><i class="dot online"></i>Online · 정상 연결 8대</span>
-              <span><i class="dot warning"></i>Offline · 연결 확인 2대</span>
+    <section id="appView" hidden>
+      <div class="admin-layout">
+        <aside class="sidebar" aria-label="CMS 관리 메뉴">
+          <div class="brand">
+            <img class="brand-icon" src="./web-cms-icon.jpg?v=20261024" alt="JBD CMS App">
+            <div class="brand-copy">
+              <p class="eyebrow">FIXED MEDIA</p>
+              <strong>CMS ADMIN</strong>
             </div>
-          </section>
-          <section class="panel activity-card">
-            <p class="section-kicker">RECENT ACTIVITY</p>
-            <h2>최근 운영 기록</h2>
-            <ul>
-              <li><time>14:32</time><span>신선식품 코너 모니터 heartbeat 수신</span></li>
-              <li><time>14:18</time><span>수산물 코너 기본 편성 배포</span></li>
-              <li><time>13:54</time><span>한우 특별 할인 동영상 업로드</span></li>
-            </ul>
-          </section>
-        </div>
-      </section>
+          </div>
+          <nav class="side-nav" aria-label="주 메뉴">
+            <p class="nav-group-label">운영</p>
+            <button type="button" class="nav-button active" data-view-target="overview" aria-current="page"><span>1</span>대시보드<em id="navAlertCount" class="nav-alert" hidden></em></button>
+            <button type="button" class="nav-button" data-view-target="urgent"><span>2</span>긴급 광고<em id="navUrgentCount" class="nav-alert urgent-dot" hidden></em></button>
+            <p class="nav-group-label">콘텐츠</p>
+            <button type="button" class="nav-button" data-view-target="media"><span>3</span>미디어</button>
+            <button type="button" class="nav-button" data-view-target="playlists"><span>4</span>플레이리스트</button>
+            <p class="nav-group-label">배치</p>
+            <button type="button" class="nav-button" data-view-target="devices"><span>5</span>모니터</button>
+            <button type="button" class="nav-button" data-view-target="groups"><span>6</span>그룹</button>
+            <button type="button" class="nav-button" data-view-target="layouts"><span>7</span>화면 편성</button>
+          </nav>
+          <nav class="side-nav side-nav-bottom" aria-label="설정 메뉴">
+            <button type="button" class="nav-button" data-view-target="settings"><span>⚙</span>설정</button>
+          </nav>
+          <div class="sidebar-note">
+            <span>관리 화면</span>
+            <strong id="sidebarTenant">CMS</strong>
+          </div>
+        </aside>
 
-      <section class="view-panel" data-view="media" hidden>
-        <div class="content-grid form-and-list">
-          <section class="panel form-panel">
-            <p class="section-kicker">NEW MEDIA</p><h2>미디어 업로드</h2>
-            <form class="form-stack demo-form">
-              <label>광고명<input value="주말 신선식품 할인"></label>
-              <label>형식<select><option>이미지</option><option>동영상</option><option>오디오</option></select></label>
-              <label>태그<input value="공통, 행사"></label>
-              <label>파일<input type="file" accept="video/*,image/*,audio/*"></label>
-              <button type="submit" class="button" data-demo-action>등록 및 업로드</button>
-            </form>
-          </section>
-          <section class="panel table-panel">
-            <div class="table-title"><div><p class="section-kicker">MEDIA LIBRARY</p><h2>미디어 라이브러리</h2></div><button type="button" class="button danger" data-demo-action>선택 미디어 삭제</button></div>
-            <p class="help">업로드된 광고 파일과 태그를 확인합니다.</p>
-            <div class="table-wrap"><table><thead><tr><th>선택</th><th>이름</th><th>형식</th><th>파일</th><th>태그</th><th>재생시간</th></tr></thead><tbody id="mediaRows"></tbody></table></div>
-          </section>
-        </div>
-      </section>
+        <section class="workspace">
+          <header class="topbar">
+            <div>
+              <p class="eyebrow">CONTENT MANAGEMENT</p>
+              <h1 id="viewTitle">운영 현황</h1>
+              <p id="viewDescription" class="view-description">등록된 콘텐츠와 모니터의 현재 상태를 확인합니다.</p>
+            </div>
+            <div class="header-actions">
+              <span id="userLabel" class="muted"></span>
+              <button id="logoutButton" class="secondary">로그아웃</button>
+            </div>
+          </header>
+          <p id="appMessage" class="message"></p>
 
-      <section class="view-panel" data-view="devices" hidden>
-        <div class="content-grid form-and-list">
-          <section class="panel form-panel">
-            <p class="section-kicker">NEW DEVICE</p><h2>모니터 등록</h2>
-            <form class="form-stack demo-form">
-              <label>표시 이름<input value="과일코너 모니터"></label>
-              <label>코너 / Zone<input value="과일"></label>
-              <label>기기 키<input placeholder="CMS 자동 생성"></label>
-              <label>MAC 주소<input value="AA:BB:CC:DD:EE:FF"></label>
-              <button type="submit" class="button" data-demo-action>모니터 등록</button>
-            </form>
-          </section>
-          <section class="panel table-panel">
-            <div class="table-title"><div><p class="section-kicker">DEVICE STATUS</p><h2>모니터 상태</h2></div><div class="table-actions"><button type="button" class="button secondary" data-demo-action>정보변경</button><button type="button" class="button danger" data-demo-action>삭제</button></div></div>
-            <p class="help">등록 장치의 연결 상태와 인증 정보를 확인합니다.</p>
-            <div class="table-wrap"><table><thead><tr><th><input type="checkbox" aria-label="전체 선택"></th><th>이름</th><th>Zone</th><th>상태</th><th>최근 연결</th><th>기기 ID</th><th>기기 키</th><th>재생 플레이리스트</th></tr></thead><tbody id="deviceRows"></tbody></table></div>
-          </section>
-        </div>
-      </section>
-
-      <section class="view-panel" data-view="playlists" hidden>
-        <div class="content-grid playlist-grid">
-          <section class="panel form-panel">
-            <p class="section-kicker">PLAYLIST</p><h2>플레이리스트 만들기</h2>
-            <form class="form-stack demo-form">
-              <label>플레이리스트명<input value="주말 공통 광고"></label>
-              <label>설명<input value="전 코너 주말 행사 편성"></label>
-              <button type="submit" class="button" data-demo-action>플레이리스트 생성</button>
-              <hr>
-              <label>미디어(복수 선택 가능)<select id="playlistMediaSelect" multiple size="8"></select></label>
-              <label>이미지 재생 시간(초)<input type="number" value="10" min="1" max="3600"></label>
-              <button type="button" class="button secondary" data-demo-action>선택한 플레이리스트에 추가</button>
-            </form>
-          </section>
-          <section class="panel table-panel">
-            <p class="section-kicker">PLAYLIST LIBRARY</p><h2>플레이리스트 목록</h2>
-            <div class="table-wrap"><table><thead><tr><th>선택</th><th>이름</th><th>설명</th><th>포함 미디어</th><th>대상 모니터</th><th>버전</th><th>관리</th></tr></thead><tbody id="playlistRows"></tbody></table></div>
-          </section>
-        </div>
-        <section class="panel detail-panel">
-          <div class="table-title"><div><p class="section-kicker">PLAYLIST DETAIL</p><h2 id="playlistDetailTitle">코너 플레이리스트 · 편성 미디어</h2><p id="playlistDuration" class="help"></p></div><button type="button" class="button danger" data-demo-action>선택 항목 삭제</button></div>
-          <div class="table-wrap"><table><thead><tr><th>선택</th><th>순서</th><th>미디어</th><th>형식</th><th>재생시간</th><th>순서 변경</th></tr></thead><tbody id="playlistItemRows"></tbody></table></div>
-          <div class="mapping"><div><h2>연결 모니터(Client)</h2><p class="help">플레이리스트를 수신할 모니터를 선택합니다.</p></div><div id="playlistDeviceOptions" class="device-options"></div><button type="button" class="button" data-demo-action>모니터 매핑 저장</button></div>
-        </section>
-      </section>
-
-      <section class="view-panel" data-view="urgent" hidden>
-        <section class="panel urgent-panel">
-          <div><p class="section-kicker">REAL-TIME INSERTION</p><h2>긴급 할인 광고</h2><p class="help">지정한 기간 동안 현재 플레이리스트보다 우선하여 긴급 콘텐츠를 노출합니다.</p><div class="urgent-rule"><span>우선순위</span><strong>500</strong><small>숫자가 높을수록 먼저 재생</small></div></div>
-          <form class="form-stack urgent-form demo-form">
-            <label>이름<input value="오늘 한정 타임세일"></label>
-            <label>미디어<select id="urgentMediaSelect"></select></label>
-            <label>대상 모니터<select id="urgentDeviceSelect"></select></label>
-            <label>시작<input type="datetime-local" value="2026-10-24T15:00"></label>
-            <label>종료<input type="datetime-local" value="2026-10-24T18:00"></label>
-            <label>우선순위<input type="number" min="1" max="1000" value="500"></label>
-            <button type="submit" class="button urgent" data-demo-action>긴급 삽입</button>
-          </form>
-        </section>
-      </section>
-
-      <section class="view-panel" data-view="layouts" hidden>
-        <div class="layout-workspace">
-          <section class="panel layout-settings-panel">
-            <p class="section-kicker">SCREEN LAYOUT</p>
-            <h2>화면구성 설정</h2>
-            <p class="help">모니터를 선택하고 최대 4개의 재생 영역을 자유롭게 배치합니다.</p>
-            <form id="layoutForm" class="form-stack demo-form">
-              <label>대상 모니터<select id="layoutDevice" name="device_id" required></select></label>
-              <label>구성 이름<input id="layoutName" name="name" required maxlength="160" value="입구 오버레이 광고 화면"></label>
-              <label>화면 비율<select id="layoutAspectRatio" name="aspect_ratio"><option value="16:9">16:9 가로형</option><option value="9:16">9:16 세로형</option><option value="4:3">4:3</option><option value="1:1">1:1</option><option value="21:9">21:9 와이드</option></select></label>
-              <label class="inline-check"><input id="layoutEnabled" name="enabled" type="checkbox" checked><span>사용자 화면구성 사용</span></label>
-              <div class="layout-actions">
-                <button id="addLayoutRegion" type="button" class="button secondary">영역 추가</button>
-                <button id="resetLayout" type="button" class="button secondary">기본 화면</button>
+          <section class="view-panel active" data-view="overview">
+            <section class="metrics" aria-label="운영 현황">
+              <button type="button" class="metric-link" data-goto="devices"><span>전체 모니터</span><strong id="devicesTotal">-</strong></button>
+              <button type="button" class="metric-link" data-goto="devices"><span>온라인</span><strong id="devicesOnline" class="ok">-</strong></button>
+              <button type="button" class="metric-link" data-goto="alerts-offline"><span>오프라인</span><strong id="devicesOffline" class="alert">-</strong></button>
+              <button type="button" class="metric-link" data-goto="media"><span>미디어 파일</span><strong id="mediaTotal">-</strong></button>
+              <button type="button" class="metric-link" data-goto="playlists"><span>플레이리스트</span><strong id="playlistsTotal">-</strong></button>
+            </section>
+            <section class="panel alerts-panel" id="alertsPanel">
+              <div class="table-title">
+                <div><p class="section-kicker">TODAY'S CHECK</p><h2>확인이 필요한 항목</h2></div>
+                <span id="alertsUpdated" class="help"></span>
               </div>
-              <button type="submit" class="button" data-demo-action>화면구성 저장</button>
-              <button type="button" class="button danger" data-demo-action>저장된 구성 삭제</button>
-            </form>
+              <p class="help">항목을 누르면 해당 화면으로 이동합니다. 15초마다 자동으로 갱신됩니다.</p>
+              <div id="alertGroups" class="alert-groups"><p class="help">불러오는 중…</p></div>
+            </section>
+            <section class="panel overview-card">
+              <div>
+                <p class="section-kicker">HOW IT PLAYS</p>
+                <h2>모니터 화면이 정해지는 순서</h2>
+                <ol class="priority-ladder static">
+                  <li><b>긴급 광고</b> 송출 기간에는 전체 화면으로 가장 먼저 재생됩니다.</li>
+                  <li><b>화면 편성</b> 모니터가 속한 그룹에 화면 편성이 켜져 있으면 영역별 플레이리스트가 재생됩니다.</li>
+                  <li><b>플레이리스트 기본 배정</b> 위 두 가지가 없을 때만 모니터에 배정된 플레이리스트가 재생됩니다.</li>
+                </ol>
+              </div>
+              <div class="status-guide">
+                <span><i class="status-dot online-dot"></i>Online: 최근 heartbeat 수신</span>
+                <span><i class="status-dot offline-dot"></i>Offline: 연결 확인 필요</span>
+              </div>
+            </section>
           </section>
 
-          <section class="panel layout-preview-panel">
-            <div class="table-title">
-              <div><p class="section-kicker">LIVE PREVIEW</p><h2>모니터 화면 미리보기</h2></div>
-              <span id="layoutRegionCount" class="layout-count">4 / 4 영역</span>
+          <section class="view-panel" data-view="media" hidden>
+            <div class="content-grid form-and-list">
+              <section class="panel form-panel">
+                <p class="section-kicker">NEW MEDIA</p>
+                <h2>미디어 등록</h2>
+                <form id="mediaForm" class="form-stack">
+                  <label>광고명<input name="name" required></label>
+                  <label>형식<select name="media_type"><option value="video">동영상</option><option value="image">이미지</option><option value="audio">오디오</option></select></label>
+                  <p class="help">파일을 고르면 확장자로 형식이 자동 선택됩니다.</p>
+                  <label>태그<input name="tags" placeholder="공통, 행사"></label>
+                  <label>파일<input name="file" type="file" required accept="video/mp4,video/webm,image/jpeg,image/png,image/webp,audio/mpeg,audio/aac,audio/wav"></label>
+                  <button>등록 및 업로드</button>
+                </form>
+              </section>
+              <section class="panel table-panel">
+                <div class="table-title"><div><p class="section-kicker">MEDIA LIBRARY</p><h2>미디어 라이브러리</h2></div><button id="deleteSelectedMedia" class="danger">선택 미디어 삭제</button></div>
+                <p class="help">삭제 전에 이 미디어를 쓰는 플레이리스트와 긴급 광고를 확인 창에서 보여 줍니다. 삭제하면 해당 편성 항목도 함께 제거되며, 재생 이력은 통계 보존을 위해 유지됩니다.</p>
+                <div class="table-wrap"><table><thead><tr><th>선택</th><th>이름</th><th>형식</th><th>파일</th><th>파일 크기</th><th>태그</th><th>사용처</th></tr></thead><tbody id="mediaRows"></tbody></table></div>
+              </section>
             </div>
-            <p class="help">영역을 드래그하여 이동하고 오른쪽 아래 손잡이를 끌어 크기를 조절합니다. 영역끼리 겹칠 수 있습니다.</p>
-            <div class="layout-canvas-frame">
-              <div id="layoutCanvas" class="layout-canvas" aria-label="화면구성 미리보기"></div>
-            </div>
-            <div class="layout-legend"><span>0%</span><span>화면 좌표는 백분율로 구성됩니다</span><span>100%</span></div>
           </section>
-        </div>
 
-        <section class="panel layout-regions-panel">
-          <div class="table-title"><div><p class="section-kicker">REGION SETTINGS</p><h2>분할 영역 상세 설정</h2></div><p class="help">각 영역에 재생할 플레이리스트와 겹침 순서를 지정합니다.</p></div>
-          <div id="layoutRegionEditors" class="layout-region-editors"></div>
+          <section class="view-panel" data-view="devices" hidden>
+            <div class="content-grid form-and-list">
+              <section class="panel form-panel">
+                <p class="section-kicker">NEW DEVICE</p>
+                <h2>모니터 등록</h2>
+                <form id="deviceForm" class="form-stack">
+                  <label>표시 이름<input name="display_name" required placeholder="입구 모니터"></label>
+                  <label>코너 / Zone (위치 메모)<input name="zone" placeholder="과일"></label>
+                  <button>모니터 등록</button>
+                </form>
+                <p class="help">등록하면 CMS가 6자리 16진수 기기 ID를 자동 생성합니다. Android Player에는 이 기기 ID를 입력합니다.</p>
+              </section>
+              <section class="panel table-panel">
+                <div class="table-title">
+                  <div><p class="section-kicker">DEVICE STATUS</p><h2>모니터 목록</h2></div>
+                  <div class="table-actions">
+                    <select id="deviceFilter" aria-label="모니터 필터"><option value="">전체</option><option value="offline">오프라인만</option><option value="none">재생 소스 없음</option></select>
+                    <button id="editSelectedDevice" type="button" class="secondary">정보변경</button>
+                    <button id="deleteSelectedDevices" type="button" class="danger">삭제</button>
+                  </div>
+                </div>
+                <p class="help">행을 누르면 아래에 모니터 상세(상태 · 지금 적용 중인 편성 · 미리보기)가 열립니다.</p>
+                <div class="table-wrap"><table><thead><tr><th><input id="selectAllDevices" type="checkbox" aria-label="모든 모니터 선택"></th><th>이름</th><th>그룹</th><th>지금 재생 소스</th><th>상태</th><th>최근 연결</th><th>기기 ID</th></tr></thead><tbody id="deviceRows"></tbody></table></div>
+              </section>
+            </div>
+            <section id="deviceDetail" class="panel detail-panel device-detail" hidden>
+              <div class="table-title">
+                <div>
+                  <p class="section-kicker">MONITOR DETAIL</p>
+                  <h2 id="deviceDetailName">모니터 상세</h2>
+                  <p id="deviceDetailSub" class="help"></p>
+                </div>
+                <div class="table-actions">
+                  <label class="compact-label">다른 모니터<select id="previewDevice"><option value="">모니터 선택</option></select></label>
+                  <button id="detailEditDevice" type="button" class="secondary">이름·Zone 변경</button>
+                  <button id="closeDeviceDetail" type="button" class="secondary">닫기</button>
+                </div>
+              </div>
+              <div class="detail-grid">
+                <div>
+                  <h3>상태</h3>
+                  <dl id="deviceDetailInfo" class="info-grid"></dl>
+                  <h3>지금 적용 중인 편성</h3>
+                  <div id="deviceDetailSource"></div>
+                  <h3>현재 시각 기준 송출 항목 <small class="help">(날짜·시간·요일 예약 반영)</small></h3>
+                  <div id="deviceDetailSchedule" class="help">불러오는 중…</div>
+                  <h3>위젯</h3>
+                  <div id="deviceDetailWidgets" class="help"></div>
+                </div>
+                <div>
+                  <h3>미리보기 <small class="help">(브라우저 시뮬레이션)</small></h3>
+                  <div class="monitor-preview-controls">
+                    <button id="previewSound" type="button" class="secondary" aria-pressed="false">소리 켜기</button>
+                  </div>
+                  <p id="previewStatus" class="help" role="status">미리 볼 모니터를 선택하세요.</p>
+                  <div id="previewStage" class="monitor-preview-stage" aria-label="모니터 재생 시뮬레이션">
+                    <div id="previewMedia" class="monitor-preview-layer"></div>
+                    <div id="previewWidgets" class="monitor-preview-layer"></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </section>
+
+          <section class="view-panel" data-view="groups" hidden>
+            <div class="content-grid form-and-list">
+              <section class="panel form-panel">
+                <p class="section-kicker">NEW GROUP</p>
+                <h2>그룹추가</h2>
+                <form id="groupForm" class="form-stack">
+                  <label>그룹명<input name="name" required maxlength="160" placeholder="신선식품 모니터 그룹"></label>
+                  <button type="submit">그룹 추가</button>
+                </form>
+                <p class="help">모니터는 한 번에 하나의 그룹에만 지정할 수 있습니다. 화면 편성은 그룹 단위로 적용되므로, 화면 편성을 받으려면 모니터를 그룹에 넣으세요.</p>
+              </section>
+              <section class="panel table-panel">
+                <p class="section-kicker">GROUP LIBRARY</p>
+                <h2>그룹리스트</h2>
+                <p class="help">그룹을 선택한 후 아래에서 포함할 모니터를 지정합니다.</p>
+                <div class="table-wrap"><table><thead><tr><th>선택</th><th>그룹명</th><th>모니터 수</th><th>관리</th></tr></thead><tbody id="groupRows"></tbody></table></div>
+              </section>
+            </div>
+            <section id="groupDetail" class="panel table-panel detail-panel" hidden>
+              <div class="table-title">
+                <div><p class="section-kicker">GROUP DEVICES</p><h2 id="groupDetailName">그룹 모니터 지정</h2></div>
+                <button id="saveGroupDevices" type="button">모니터 지정 저장</button>
+              </div>
+              <p class="help">현재 그룹 소속 모니터와 아직 다른 그룹에 지정되지 않은 모니터만 표시됩니다.</p>
+              <div id="groupDeviceChecks" class="device-checks"></div>
+            </section>
+          </section>
+
+          <section class="view-panel" data-view="playlists" hidden>
+            <div class="content-grid playlist-layout">
+              <section class="panel form-panel">
+                <p class="section-kicker">PLAYLIST</p>
+                <h2>플레이리스트 만들기</h2>
+                <form id="playlistForm" class="form-stack">
+                  <label>플레이리스트명<input name="name" required placeholder="공통 광고"></label>
+                  <label>설명<input name="description"></label>
+                  <button>플레이리스트 생성</button>
+                </form>
+                <hr>
+                <p id="selectedPlaylist" class="help">아래 목록에서 플레이리스트를 선택하세요.</p>
+                <form id="playlistItemForm" class="form-stack">
+                  <label>미디어(복수 선택 가능)<select name="media_id" id="playlistMedia" multiple size="5" required></select></label>
+                  <p class="help">Ctrl 또는 Shift를 누른 채 여러 미디어를 선택하면 한 번에 추가됩니다.</p>
+                  <label>순서(빈 플레이리스트의 시작 순서)<input name="position" type="number" min="1" value="1" required></label>
+                  <label>이미지/오디오 재생 시간(초)<input name="duration_seconds" type="number" min="1" value="10"></label>
+                  <button type="submit" class="secondary">선택한 플레이리스트에 추가</button>
+                </form>
+              </section>
+              <section class="panel table-panel">
+                <p class="section-kicker">PLAYLIST LIBRARY</p>
+                <h2>플레이리스트 목록</h2>
+                <p class="help">행을 선택하면 아래에서 재생 항목을 편집합니다. 어느 모니터에 무엇을 재생할지는 <b>7. 화면 편성</b>에서 정합니다.</p>
+                <div class="table-wrap"><table><thead><tr><th>선택</th><th>이름</th><th>설명</th><th>사용처</th><th>관리</th></tr></thead><tbody id="playlistRows"></tbody></table></div>
+              </section>
+            </div>
+            <section id="playlistDetail" class="panel table-panel detail-panel" hidden>
+              <div class="table-title"><div><p class="section-kicker">PLAYLIST DETAIL</p><h2 id="playlistDetailName">플레이리스트 편성</h2><p id="playlistDuration" class="help"></p></div><button id="deleteSelectedPlaylistItems" class="danger">선택 항목 삭제</button></div>
+              <p class="help">이미지 노출시간은 1~3,600초로 설정할 수 있습니다. ▲/▼ 버튼으로 재생 순서를 변경합니다.</p>
+              <div class="table-wrap"><table><thead><tr><th>선택</th><th>순서</th><th>미디어</th><th>형식</th><th>재생시간</th><th>순서 변경</th><th>관리</th></tr></thead><tbody id="playlistItemRows"></tbody></table></div>
+              <details class="mapping legacy-mapping" id="legacyMapping">
+                <summary><b>기본 배정 (이전 방식 · 모니터 개별 매핑)</b> <span id="legacyMappingSummary" class="help"></span></summary>
+                <div class="notice">
+                  재생 지정은 <b>7. 화면 편성</b>으로 일원화되었습니다. 이 기본 배정은 <b>그룹 화면 편성이 없거나 꺼진 모니터</b>에서만 재생되며,
+                  <span class="badge override">화면 편성 적용 중</span> 표시가 있는 모니터에서는 저장해도 화면이 바뀌지 않습니다.
+                  기존 배정 데이터는 그대로 보존됩니다.
+                </div>
+                <div class="table-title"><div><p class="help">체크한 모니터는 이 플레이리스트를 기본 배정으로 받습니다. 기존 배정은 새 배정으로 교체됩니다.</p></div><button id="savePlaylistDevices">기본 배정 저장</button></div>
+                <div id="playlistDeviceChecks" class="device-checks"></div>
+              </details>
+            </section>
+          </section>
+
+          <section class="view-panel" data-view="urgent" hidden>
+            <section class="panel accent-panel urgent-panel">
+              <div class="urgent-intro">
+                <p class="section-kicker">REAL-TIME INSERTION</p>
+                <h2>긴급 광고 등록</h2>
+                <p class="help">지정한 기간 동안 대상 모니터에 전체 화면으로 가장 먼저 재생됩니다. 송출 중에는 위젯이 숨겨집니다.</p>
+              </div>
+              <form id="urgentForm" class="form-stack urgent-form">
+                <label>이름<input name="name" required placeholder="오늘 한정 특가"></label>
+                <label>미디어<select name="media_id" id="urgentMedia" required></select></label>
+                <label>대상<select name="target_type" id="urgentTargetType"><option value="all">전체 모니터</option><option value="group">그룹</option><option value="device">모니터 1대</option></select></label>
+                <label id="urgentTargetWrap" hidden>대상 선택<select name="target_id" id="urgentTarget"></select></label>
+                <label>시작<input name="start_at" type="datetime-local" required></label>
+                <label>종료<input name="end_at" type="datetime-local" required></label>
+                <label>우선순위<select name="priority"><option value="900">높음 (다른 긴급 광고보다 먼저)</option><option value="500" selected>보통</option><option value="100">낮음</option></select></label>
+                <button class="urgent">긴급 광고 등록</button>
+              </form>
+            </section>
+            <section class="panel table-panel">
+              <div class="table-title">
+                <div><p class="section-kicker">URGENT LIST</p><h2>긴급 광고 목록</h2></div>
+                <select id="urgentFilter" aria-label="긴급 광고 필터"><option value="current">송출 중 · 예약</option><option value="">전체</option></select>
+              </div>
+              <p class="help">"지금 종료"를 누르면 다음 동기화(보통 수십 초 이내)부터 모니터에서 내려갑니다.</p>
+              <div class="table-wrap"><table><thead><tr><th>상태</th><th>이름</th><th>미디어</th><th>대상</th><th>기간</th><th>우선순위</th><th>관리</th></tr></thead><tbody id="urgentRows"></tbody></table></div>
+            </section>
+          </section>
+
+          <section class="view-panel" data-view="layouts" hidden>
+            <div class="sub-tabs" role="tablist">
+              <button type="button" class="sub-tab active" data-layout-tab="regions" role="tab">재생 영역</button>
+              <button type="button" class="sub-tab" data-layout-tab="widgets" role="tab">위젯</button>
+            </div>
+            <div class="layout-tab-pane" data-layout-pane="regions">
+            <section id="layoutNotice" class="notice-panel"></section>
+            <div class="layout-workspace">
+              <section class="panel layout-settings-panel">
+                <p class="section-kicker">SCREEN LAYOUT</p>
+                <h2>그룹 화면 편성</h2>
+                <p class="help">그룹을 선택하고 최대 4개의 재생 영역을 자유롭게 배치합니다. 그룹에 포함된 모든 모니터에 동일하게 적용됩니다.</p>
+                <form id="layoutForm" class="form-stack">
+                  <label>대상 그룹<select id="layoutGroup" name="group_id" required></select></label>
+                  <label>구성 이름<input id="layoutName" name="name" required maxlength="160" placeholder="입구 2분할 화면"></label>
+                  <label>화면 비율<select id="layoutAspectRatio" name="aspect_ratio"><option value="16:9">16:9 가로형</option><option value="9:16">9:16 세로형</option><option value="4:3">4:3</option><option value="1:1">1:1</option><option value="21:9">21:9 와이드</option></select></label>
+                  <label class="inline-check"><input id="layoutEnabled" name="enabled" type="checkbox" checked><span>이 화면 편성 사용</span></label>
+                  <p class="help">끄면 이 그룹의 모니터는 각자의 플레이리스트 기본 배정으로 재생됩니다.</p>
+                  <div class="layout-actions">
+                    <button id="addLayoutRegion" type="button" class="secondary">영역 추가</button>
+                    <button id="resetLayout" type="button" class="secondary">기본 화면</button>
+                  </div>
+                  <button type="submit">화면 편성 저장</button>
+                  <button id="deleteLayout" type="button" class="danger">저장된 구성 삭제</button>
+                </form>
+              </section>
+
+              <section class="panel layout-preview-panel">
+                <div class="table-title">
+                  <div><p class="section-kicker">LIVE PREVIEW</p><h2>모니터 화면 미리보기</h2></div>
+                  <span id="layoutRegionCount" class="layout-count">1 / 4 영역</span>
+                </div>
+                <p class="help">영역을 드래그하여 이동하고 오른쪽 아래 손잡이를 끌어 크기를 조절합니다. 영역끼리 겹칠 수 있습니다.</p>
+                <div id="layoutCanvasFrame" class="layout-canvas-frame">
+                  <div id="layoutCanvas" class="layout-canvas" aria-label="화면구성 미리보기"></div>
+                </div>
+                <div class="layout-legend"><span>0%</span><span>화면 좌표는 백분율로 저장됩니다</span><span>100%</span></div>
+              </section>
+            </div>
+
+            <section class="panel layout-regions-panel">
+              <div class="table-title"><div><p class="section-kicker">REGION SETTINGS</p><h2>분할 영역 상세 설정</h2></div><p class="help">각 영역에 재생할 플레이리스트와 겹침 순서를 지정합니다.</p></div>
+              <div id="layoutRegionEditors" class="layout-region-editors"></div>
+            </section>
+            </div>
+            <div class="layout-tab-pane" data-layout-pane="widgets" id="layoutWidgetsHost" hidden></div>
+          </section>
+          <section class="view-panel" data-view="settings" hidden>
+            <div class="content-grid form-and-list">
+              <section class="panel">
+                <p class="section-kicker">ACCOUNT</p>
+                <h2>내 계정</h2>
+                <dl id="settingsAccount" class="info-grid"></dl>
+                <hr>
+                <p class="section-kicker">SYSTEM</p>
+                <h2>시스템 정보</h2>
+                <dl id="settingsSystem" class="info-grid"></dl>
+                <hr>
+                <p class="section-kicker">COMING NEXT</p>
+                <h2>사용자·권한, 변경 이력</h2>
+                <p class="help">편집자·조회자 계정 추가와 변경 이력은 다음 단계에서 이 메뉴에 추가됩니다. (서버의 역할 모델은 이미 준비되어 있습니다.)</p>
+              </section>
+              <section class="panel table-panel">
+                <div class="table-title">
+                  <div><p class="section-kicker">PLAYBACK REPORT</p><h2>재생 리포트</h2></div>
+                  <div class="table-actions">
+                    <select id="reportDays" aria-label="기간"><option value="1">오늘(24시간)</option><option value="7" selected>최근 7일</option><option value="30">최근 30일</option></select>
+                    <button id="reportCsv" type="button" class="secondary">CSV 내려받기</button>
+                  </div>
+                </div>
+                <p class="help">모니터가 보낸 재생 완료·오류 기록을 미디어별로 집계합니다.</p>
+                <div class="table-wrap"><table><thead><tr><th>미디어</th><th>재생 완료</th><th>오류</th><th>기타 이벤트</th></tr></thead><tbody id="reportRows"></tbody></table></div>
+              </section>
+            </div>
+          </section>
         </section>
-      </section>
+      </div>
     </section>
   </main>
-  <script src="./app.js?v=20261028"></script>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="deviceEditDialog" class="modal-dialog" aria-labelledby="deviceEditTitle">
+    <form id="deviceEditForm" class="form-stack">
+      <div class="modal-heading">
+        <p class="section-kicker">EDIT DEVICE</p>
+        <h2 id="deviceEditTitle">모니터 정보변경</h2>
+      </div>
+      <input name="original_device_id" type="hidden">
+      <label>표시 이름<input name="display_name" required maxlength="160"></label>
+      <label>Zone<input name="zone" maxlength="100" placeholder="과일"></label>
+      <p class="help">기기 ID는 CMS가 자동 생성한 6자리 16진수 값이며 변경할 수 없습니다.</p>
+      <div class="modal-actions">
+        <button id="cancelDeviceEdit" type="button" class="secondary">취소</button>
+        <button type="submit">적용</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="./demo-data.js?v=20261212-demo1"></script>
+  <script src="./mock-api.js?v=20261212-demo1"></script>
+  <script src="./app.js?v=20261212-demo1"></script>
+  <script src="./widgets.js?v=20261212-demo1"></script>
+  <script src="./monitor-preview.js?v=20261212-demo1"></script>
+  <script src="./v2.js?v=20261212-demo1"></script>
+  <div id="demoBadge" role="note" style="position:fixed;right:12px;bottom:12px;z-index:9999;background:#0f1b3d;color:#fff;border:1px solid #3d6fe0;border-radius:999px;padding:6px 12px;max-width:calc(100vw - 24px);font:600 12px/1.3 'Malgun Gothic',system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.35);display:flex;gap:10px;align-items:center">
+    <span>DEMO · 가상 데이터 · 변경은 새로고침하면 초기화</span>
+    <button type="button" onclick="location.reload()" style="all:unset;cursor:pointer;background:#3d6fe0;border-radius:999px;padding:3px 10px">처음 상태로</button>
+  </div>
 </body>
 </html>
-
