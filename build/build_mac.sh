@@ -4,7 +4,7 @@
 # All OCR parts (Tesseract engine + Korean/English data) go inside the .app,
 # so the installed program never needs the internet.
 set -euo pipefail
-VERSION="${VERSION:-1.0.0}"
+VERSION="${VERSION:-1.2.0}"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/.." && pwd)"
 WORK="${WORK:-$ROOT/.work-mac}"
@@ -19,7 +19,7 @@ rm -rf "$WORK/venv"
 . "$WORK/venv/bin/activate"
 python -m pip install -q --upgrade pip
 python -m pip install -q --only-binary=:all: -r "$HERE/requirements-mac.txt"
-python -c "import tesserocr, pymupdf, PySide6; print('tesseract', tesserocr.tesseract_version().splitlines()[0])"
+python -c "import tesserocr, pymupdf, PySide6, onnxruntime, cv2, numpy; print('tesseract', tesserocr.tesseract_version().splitlines()[0])"
 
 echo "== 2. tessdata_best kor + eng"
 export TESSDATA_DIR="$WORK/tessdata"
@@ -50,21 +50,13 @@ codesign --force --deep --sign - --timestamp=none "$APP"
 codesign --verify --deep --strict "$APP" && echo "codesign ok"
 du -sh "$APP"
 
-echo "== 5. self-test of the finished app (offline OCR on a generated page)"
-T="$WORK/selftest"; rm -rf "$T"; mkdir -p "$T"
-cp "$HERE/selftest_page.png" "$T/page.png"   # Korean + English sample page (NanumGothic)
-"$APP/Contents/MacOS/OfflineOCR" --ocr-test "$T/page.png" "$T"
-python - "$T" <<'PY'
-import sys, pymupdf, docx, pathlib
-t = pathlib.Path(sys.argv[1])
-txt = pymupdf.open(t / "selftest.pdf")[0].get_text()
-dt = "\n".join(p.text for p in docx.Document(t / "selftest.docx").paragraphs)
-print("PDF text:", txt.strip().replace("\n", " | "))
-print("DOCX text:", dt.strip().replace("\n", " | "))
-assert "오프라인" in txt and "quick" in txt, "PDF text layer missing"
-assert "오프라인" in dt and "quick" in dt, "DOCX text missing"
-print("SELFTEST OK")
-PY
+echo "== 5. self-test of the finished app (offline OCR of the real test photos)"
+T="$WORK/selftest"; rm -rf "$T"; mkdir -p "$T/a" "$T/b"
+# (a) 4 photos 1..4.jpg  -> one PDF + one DOCX     (b) 10.jpg + 20.jpg -> one PDF + one DOCX
+"$APP/Contents/MacOS/OfflineOCR" --ocr-test "$T/a" "$HERE/../testdata/1.jpg" "$HERE/../testdata/2.jpg" \
+  "$HERE/../testdata/3.jpg" "$HERE/../testdata/4.jpg"
+"$APP/Contents/MacOS/OfflineOCR" --ocr-test "$T/b" "$HERE/../testdata/10.jpg" "$HERE/../testdata/20.jpg"
+python "$HERE/check_outputs.py" "$T/a" "$T/b"
 # GUI starts and quits by itself after 0.5 s
 "$APP/Contents/MacOS/OfflineOCR" --selftest && echo "GUI start ok"
 

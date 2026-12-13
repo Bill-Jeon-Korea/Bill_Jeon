@@ -1,6 +1,6 @@
 # PyInstaller spec: macOS .app (Apple Silicon). Run from repo root via build/build_mac.sh
 import os
-VERSION = os.environ.get("VERSION", "1.0.0")
+VERSION = os.environ.get("VERSION", "1.2.0")
 ROOT = os.path.abspath(os.path.join(SPECPATH, ".."))
 TESSDATA = os.environ["TESSDATA_DIR"]
 
@@ -11,9 +11,11 @@ a = Analysis(
         (os.path.join(TESSDATA, "kor.traineddata"), "tessdata"),
         (os.path.join(TESSDATA, "eng.traineddata"), "tessdata"),
         (os.path.join(ROOT, "src", "app.ico"), "."),
+        (os.path.join(ROOT, "src", "models"), "models"),
+        (os.path.join(ROOT, "src", "fonts"), "fonts"),
     ],
-    hiddenimports=["pillow_heif"],
-    excludes=["tkinter", "numpy", "unittest", "pydoc_data", "test",
+    hiddenimports=["pillow_heif", "pyclipper", "cv2", "onnxruntime"],
+    excludes=["tkinter", "unittest", "pydoc_data", "test",
               "PySide6.QtNetwork", "PySide6.QtQml", "PySide6.QtQuick", "PySide6.QtSql",
               "PySide6.QtTest", "PySide6.QtDBus", "PySide6.QtOpenGL", "PySide6.QtPrintSupport",
               "PySide6.QtConcurrent", "PySide6.QtXml"],

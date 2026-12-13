@@ -1,10 +1,15 @@
-"""Offline OCR engine: images -> searchable PDF + Word (.docx).
+"""Offline OCR engine: images -> clean text PDF + Word (.docx).
 
-Uses Tesseract (bundled inside the `tesserocr` wheel) with Korean + English
-models stored next to the program. No network access is used anywhere.
+Pipeline (everything runs locally, no network):
+  1. PP-OCRv5 text detection + Korean/English recognition (ONNX Runtime)
+  2. Tesseract (kor+eng) only to restore word spacing the recogniser drops
+  3. layout analysis: columns, rows, questions, choices, passages
+  4. write a typeset PDF (no source image) and an editable .docx
 """
 from __future__ import annotations
 
+import html
+import io
 import os
 import re
 import sys
@@ -12,7 +17,9 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, Iterable
 
-from PIL import Image, ImageFilter, ImageMath, ImageOps
+import cv2
+import numpy as np
+from PIL import Image, ImageOps
 
 try:  # iPhone HEIC photos
     from pillow_heif import register_heif_opener
@@ -21,14 +28,15 @@ except Exception:  # pragma: no cover
     pass
 
 import pymupdf
-import tesserocr
 from docx import Document
 from docx.enum.text import WD_BREAK
 from docx.oxml.ns import qn
-from docx.shared import Pt, Cm
+from docx.shared import Pt, Cm, RGBColor
+
+import layout
+from paddle_ocr import PaddleOCR
 
 IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".bmp", ".tif", ".tiff", ".webp", ".gif", ".heic", ".heif"}
-A4 = pymupdf.paper_rect("a4")
 # Malgun Gothic is on every Windows 10/11; Apple SD Gothic Neo on every Mac
 DOCX_FONT = "Apple SD Gothic Neo" if sys.platform == "darwin" else "맑은 고딕"
 
@@ -37,12 +45,12 @@ def app_dir() -> Path:
     return Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
 
 
-def find_tessdata() -> Path:
-    for cand in (app_dir() / "tessdata", app_dir().parent / "tessdata",
-                 Path(os.environ.get("OFFLINEOCR_TESSDATA", "")) if os.environ.get("OFFLINEOCR_TESSDATA") else None):
-        if cand and (cand / "kor.traineddata").exists():
-            return cand
-    raise FileNotFoundError("tessdata (kor.traineddata) 폴더를 찾을 수 없습니다.")
+def _find(*rel: str) -> Path:
+    for base in (app_dir(), app_dir().parent, Path(os.environ.get("OFFLINEOCR_HOME", "."))):
+        p = base.joinpath(*rel)
+        if p.exists():
+            return p
+    raise FileNotFoundError("/".join(rel) + " 를 찾을 수 없습니다.")
 
 
 def list_images(paths: Iterable[str | os.PathLike]) -> list[Path]:
@@ -71,174 +79,162 @@ def load_image(path: Path) -> Image.Image:
     return im.convert("RGB")
 
 
-def preprocess(im: Image.Image) -> Image.Image:
-    """Greyscale + flatten uneven lighting of phone photos + contrast stretch."""
-    g = ImageOps.grayscale(im)
-    # keep OCR resolution reasonable: long side 2000..3600 px
-    long_side = max(g.size)
-    if long_side < 2000:
-        s = 2000 / long_side
-        g = g.resize((round(g.width * s), round(g.height * s)), Image.LANCZOS)
-    elif long_side > 3600:
-        s = 3600 / long_side
-        g = g.resize((round(g.width * s), round(g.height * s)), Image.LANCZOS)
-    bg = g.filter(ImageFilter.GaussianBlur(max(g.size) / 75))
-    flat = ImageMath.lambda_eval(
-        lambda a: a["convert"](a["min"](a["max"](
-            a["float"](a["g"]) * 255.0 / (a["float"](a["bg"]) + 1.0), 0.0), 255.0), "L"),
-        g=g, bg=bg)
-    return ImageOps.autocontrast(flat, cutoff=1)
-
-
 @dataclass
 class PageResult:
     source: Path
+    blocks: list            # layout.Block list
     text: str
-    words: list              # [(x0, y0, x1, y1, word, line_id, space_after)] in OCR-image pixels
-    image: Image.Image       # original (rotated) colour image
-    ocr_size: tuple[int, int] = (0, 0)
 
 
 @dataclass
 class Options:
-    languages: str = "kor+eng"
-    combine: bool = True           # one PDF/DOCX for all images, else one per image
     make_pdf: bool = True
     make_docx: bool = True
-    jpeg_quality: int = 80
-    max_image_px: int = 2600       # down-scale the picture stored in the PDF
     out_dir: Path | None = None
     base_name: str = ""
 
 
 class OcrEngine:
-    def __init__(self, tessdata: Path | None = None, languages: str = "kor+eng"):
-        self.tessdata = Path(tessdata or find_tessdata())
-        self.languages = languages
-        self.api = tesserocr.PyTessBaseAPI(path=str(self.tessdata), lang=languages,
-                                           psm=tesserocr.PSM.AUTO)
-        # Korean model relies on this (otherwise spaces appear inside words)
-        self.api.SetVariable("preserve_interword_spaces", "1")
+    def __init__(self):
+        import tesserocr
+        self.ocr = PaddleOCR(_find("models"))
+        layout.load_words(_find("models") / "en_words.txt")
+        self.tess = tesserocr.PyTessBaseAPI(path=str(_find("tessdata")), lang="kor+eng",
+                                            psm=tesserocr.PSM.SINGLE_LINE)
+        self.tess.SetVariable("preserve_interword_spaces", "1")
 
     def close(self):
-        self.api.End()
-
-    def ocr_page(self, path: Path) -> PageResult:
-        img = load_image(path)
-        pre = preprocess(img)
-        api = self.api
-        api.SetImage(pre)
-        api.SetSourceResolution(300)
-        if not api.Recognize():
-            raise RuntimeError(f"OCR 실패: {path.name}")
-        text = api.GetUTF8Text() or ""
-        words = []
-        ri = api.GetIterator()
-        line_id = 0
-        if ri is not None:
-            level = tesserocr.RIL.WORD
-            for w in tesserocr.iterate_level(ri, level):
-                if w.IsAtBeginningOf(tesserocr.RIL.TEXTLINE):
-                    line_id += 1
-                t = (w.GetUTF8Text(level) or "").strip()
-                bb = w.BoundingBox(level)
-                if t and bb:
-                    words.append((*bb, t, line_id))
-        api.Clear()
-        # Korean "words" from the iterator can be single syllables; use the
-        # page text (which knows the real spacing) to decide where spaces go.
-        spaced, cur = [], 0
-        for k, (x0, y0, x1, y1, t, line) in enumerate(words):
-            j = text.find(t, cur)
-            if j >= 0 and j - cur < 200:
-                cur = j + len(t)
-                sp = cur < len(text) and text[cur] == " "
-            else:
-                sp = True
-            spaced.append((x0, y0, x1, y1, t, line, sp))
-        return PageResult(path, clean_text(text), spaced, img, pre.size)
-
-
-def clean_text(t: str) -> str:
-    t = t.replace("\f", "").replace("\r", "")
-    lines = [re.sub(r" {3,}", "    ", ln.rstrip()) for ln in t.split("\n")]
-    out, blank = [], 0
-    for ln in lines:
-        if ln.strip():
-            out.append(ln); blank = 0
-        else:
-            blank += 1
-            if blank == 1:
-                out.append("")
-    return "\n".join(out).strip() + "\n"
-
-
-# ---------------------------------------------------------------- writers
-def write_pdf(pages: list[PageResult], dest: Path, opt: Options) -> None:
-    doc = pymupdf.open()
-    fontname, font = "KOCR", _cjk_font()
-    for pr in pages:
-        im = pr.image
-        if max(im.size) > opt.max_image_px:
-            s = opt.max_image_px / max(im.size)
-            im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
-        landscape = im.width > im.height
-        page_rect = pymupdf.Rect(0, 0, A4.height, A4.width) if landscape else A4
-        page = doc.new_page(width=page_rect.width, height=page_rect.height)
-        # fit image into the page keeping aspect ratio
-        scale = min(page_rect.width / im.width, page_rect.height / im.height)
-        w, h = im.width * scale, im.height * scale
-        x0, y0 = (page_rect.width - w) / 2, (page_rect.height - h) / 2
-        target = pymupdf.Rect(x0, y0, x0 + w, y0 + h)
-        import io
-        buf = io.BytesIO()
-        im.save(buf, "JPEG", quality=opt.jpeg_quality, optimize=True)
-        page.insert_image(target, stream=buf.getvalue())
-        page.insert_font(fontname=fontname, fontbuffer=font.buffer)
-        _add_text_layer(page, pr, target, fontname)
-    doc.set_metadata({"producer": "Offline OCR (Tesseract + PyMuPDF)", "title": dest.stem})
-    doc.subset_fonts()
-    tmp = dest.with_suffix(".tmp.pdf")
-    doc.save(tmp, garbage=3, deflate=True)
-    doc.close()
-    os.replace(tmp, dest)
-
-
-_FONT = None
-
-
-def _cjk_font() -> pymupdf.Font:
-    global _FONT
-    if _FONT is None:
-        _FONT = pymupdf.Font("cjk")  # Droid Sans Fallback built into MuPDF (Hangul+Latin)
-    return _FONT
-
-
-def _add_text_layer(page, pr: PageResult, target: pymupdf.Rect, fontname: str) -> None:
-    """Invisible (render mode 3) text placed exactly over each recognised word."""
-    font = _cjk_font()
-    sx = target.width / pr.ocr_size[0]
-    sy = target.height / pr.ocr_size[1]
-    words = pr.words
-    for i, (x0, y0, x1, y1, word, line, space_after) in enumerate(words):
-        last_in_line = i + 1 >= len(words) or words[i + 1][5] != line
-        h = (y1 - y0) * sy
-        w = (x1 - x0) * sx
-        if h <= 0.5 or w <= 0.5:
-            continue
-        fs = max(2.0, h * 0.95)
-        tl = font.text_length(word, fontsize=fs)
-        if tl <= 0:
-            continue
-        base = pymupdf.Point(target.x0 + x0 * sx, target.y0 + y1 * sy - h * 0.12)
         try:
-            page.insert_text(base, word + " " if (space_after and not last_in_line) else word, fontsize=fs, fontname=fontname, render_mode=3,
-                             morph=(base, pymupdf.Matrix(w / tl, 1)))
+            self.tess.End()
         except Exception:
             pass
 
+    def ocr_page(self, path: Path) -> PageResult:
+        img = load_image(path)
+        bgr = cv2.cvtColor(np.asarray(img), cv2.COLOR_RGB2BGR)
+        lines = self.ocr(bgr)
+        # answer blanks / underlines found as horizontal rules -> "________" tokens
+        try:
+            hs = sorted(l.h for l in lines)
+            med_h = hs[len(hs) // 2] if hs else 30.0
+            for x0, y, x1 in self.ocr.blank_lines(bgr, [l.box for l in lines]):
+                top, bot = y - 0.75 * med_h, y + 0.25 * med_h
+                box = np.array([[x0, top], [x1, top], [x1, bot], [x0, bot]], np.float32)
+                lines.append(layout.TextLine(box, "________", 1.0))
+        except Exception:
+            pass
+        for l in lines:
+            if l.text == "________":
+                continue
+            try:
+                crop = self.ocr._crop(bgr, l.box)
+                self.tess.SetImage(Image.fromarray(cv2.cvtColor(crop, cv2.COLOR_BGR2RGB)))
+                l.text = layout.respace(l.text, (self.tess.GetUTF8Text() or "").strip())
+            except Exception:
+                pass
+        blocks = layout.build_blocks(lines, bgr.shape[1], bgr.shape[0])
+        text = "\n".join(b.text for b in blocks)
+        return PageResult(path, blocks, text)
 
-def _set_run_font(run, size_pt: float | None = None, bold: bool = False):
+
+# ---------------------------------------------------------------- PDF
+CSS = """
+body { font-family: Nanum; font-size: 10pt; line-height: 1.45; color: #111; }
+p { margin: 0 0 5pt 0; }
+p.title { font-size: 15pt; font-weight: bold; margin: 0 0 8pt 0; border-bottom: 1.5pt solid #222; padding-bottom: 3pt; }
+p.q { font-weight: bold; margin-top: 8pt; }
+p.c { margin-left: 10pt; }
+p.t { margin-left: 4pt; }
+p.pass { margin: 0 0 3pt 10pt; padding-left: 6pt; border-left: 2.5pt solid #bbb; color: #222; }
+p.h { font-weight: bold; margin-top: 10pt; }
+p.hd { font-size: 8.5pt; color: #666; }
+p.ft { font-size: 8.5pt; color: #666; margin-top: 10pt; text-align: center; }
+table.wt { border-collapse: collapse; width: 100%; margin: 6pt 0; }
+table.wt th { background: #e8e8e8; font-weight: bold; border: 0.8pt solid #444; padding: 2pt 3pt; font-size: 8.5pt; }
+table.wt td { border: 0.8pt solid #444; padding: 2pt 3pt; font-size: 8.5pt; }
+p.pg { page-break-before: always; font-size: 1pt; margin: 0; }
+"""
+
+
+def _css(scale: float) -> str:
+    return re.sub(r"(\d+(?:\.\d+)?)pt", lambda m: f"{float(m.group(1)) * scale:.2f}pt", CSS)
+
+
+def _blocks_html(pages: list[PageResult]) -> str:
+    out = ["<body>"]
+    for i, pr in enumerate(pages):
+        if i:
+            out.append('<p class="pg">&nbsp;</p>')
+        for b in pr.blocks:
+            t = html.escape(b.text)
+            if b.kind == "table" and b.rows:
+                out.append('<table class="wt">')
+                for ri, r in enumerate(b.rows):
+                    tag = "th" if ri == 0 else "td"
+                    out.append("<tr>" + "".join(f"<{tag}>{html.escape(c)}</{tag}>" for c in r) + "</tr>")
+                out.append("</table>")
+                continue
+            if b.kind == "title":
+                out.append(f'<p class="title">{t}</p>')
+            elif b.kind == "question":
+                m = re.match(r"^(\[서술형 \d\]\s*)?(\d{1,2})\s(.*)$", b.text)
+                out.append(f'<p class="q">{t}</p>')
+            elif b.kind in ("choice", "choices"):
+                out.append(f'<p class="c">{t}</p>')
+            elif b.kind == "heading":
+                out.append(f'<p class="h">{t}</p>')
+            elif b.kind == "passage":
+                out.append(f'<p class="pass">{t}</p>')
+            elif b.kind == "header":
+                out.append(f'<p class="hd">{t}</p>')
+            elif b.kind == "footer":
+                out.append(f'<p class="ft"><i>{t}</i></p>')
+            else:
+                out.append(f'<p class="t">{t}</p>')
+    out.append("</body>")
+    return "\n".join(out)
+
+
+def _render(pages: list[PageResult], scale: float, margin: float) -> bytes:
+    fonts = _find("fonts")
+    css = "@font-face{font-family:Nanum;src:url(NanumGothic-Regular.ttf);}" \
+          "@font-face{font-family:Nanum;font-weight:bold;src:url(NanumGothic-Bold.ttf);}" + _css(scale)
+    story = pymupdf.Story(html=_blocks_html(pages), user_css=css, archive=pymupdf.Archive(str(fonts)))
+    media = pymupdf.paper_rect("a4")
+    where = media + (margin, margin, -margin, -margin)
+    buf = io.BytesIO()
+    writer = pymupdf.DocumentWriter(buf)
+    more = 1
+    while more:
+        dev = writer.begin_page(media)
+        more, _ = story.place(where)
+        story.draw(dev)
+        writer.end_page()
+    writer.close()
+    return buf.getvalue()
+
+
+def write_pdf(pages: list[PageResult], dest: Path) -> None:
+    """Typeset the text; shrink the type until every source image fits on one A4 page."""
+    data = b""
+    for scale, margin in ((1.0, 50), (0.92, 46), (0.85, 42), (0.78, 40), (0.72, 36)):
+        data = _render(pages, scale, margin)
+        n = pymupdf.open("pdf", data).page_count
+        if n <= len(pages):
+            break
+    doc = pymupdf.open("pdf", data)
+    doc.set_metadata({"producer": "Offline OCR", "title": dest.stem})
+    try:
+        doc.subset_fonts()
+    except Exception:
+        pass
+    data = doc.tobytes(garbage=3, deflate=True)
+    doc.close()
+    dest.write_bytes(data)
+
+
+# ---------------------------------------------------------------- DOCX
+def _set_run_font(run, size_pt: float | None = None, bold: bool = False, italic=False, color=None):
     run.font.name = DOCX_FONT
     rpr = run._element.get_or_add_rPr()
     rfonts = rpr.find(qn("w:rFonts"))
@@ -250,14 +246,16 @@ def _set_run_font(run, size_pt: float | None = None, bold: bool = False):
     if size_pt:
         run.font.size = Pt(size_pt)
     run.bold = bold
+    run.italic = italic
+    if color:
+        run.font.color.rgb = RGBColor(*color)
 
 
-def write_docx(pages: list[PageResult], dest: Path, opt: Options) -> None:
+def write_docx(pages: list[PageResult], dest: Path) -> None:
     d = Document()
     sec = d.sections[0]
     sec.page_width, sec.page_height = Cm(21.0), Cm(29.7)
-    for m in ("left_margin", "right_margin"):
-        setattr(sec, m, Cm(2.0))
+    sec.left_margin = sec.right_margin = Cm(2.0)
     sec.top_margin = sec.bottom_margin = Cm(2.0)
     st = d.styles["Normal"]
     st.font.name = DOCX_FONT
@@ -269,22 +267,47 @@ def write_docx(pages: list[PageResult], dest: Path, opt: Options) -> None:
     for k in ("w:ascii", "w:hAnsi", "w:eastAsia", "w:cs"):
         rfonts.set(qn(k), DOCX_FONT)
     st.paragraph_format.space_after = Pt(4)
+    st.paragraph_format.line_spacing = 1.3
 
     for i, pr in enumerate(pages):
-        h = d.add_paragraph()
-        _set_run_font(h.add_run(f"[{i + 1}] {pr.source.name}"), 12, bold=True)
-        for block in pr.text.strip().split("\n\n"):
-            if not block.strip():
+        if i:
+            d.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
+        for b in pr.blocks:
+            if b.kind == "table" and b.rows:
+                ncol = max(len(r) for r in b.rows)
+                tb = d.add_table(rows=len(b.rows), cols=ncol)
+                tb.style = "Table Grid"
+                for ri, r in enumerate(b.rows):
+                    for ci, c in enumerate(r):
+                        cell = tb.cell(ri, ci)
+                        cell.paragraphs[0].paragraph_format.space_after = Pt(0)
+                        _set_run_font(cell.paragraphs[0].add_run(c), 9, bold=(ri == 0))
+                d.add_paragraph()
                 continue
             p = d.add_paragraph()
-            lines = block.split("\n")
-            for j, ln in enumerate(lines):
-                r = p.add_run(ln)
-                _set_run_font(r)
-                if j < len(lines) - 1:
-                    r.add_break()
-        if i < len(pages) - 1:
-            d.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
+            pf = p.paragraph_format
+            if b.kind == "title":
+                _set_run_font(p.add_run(b.text), 16, bold=True)
+            elif b.kind == "question":
+                pf.space_before = Pt(8)
+                _set_run_font(p.add_run(b.text), bold=True)
+            elif b.kind in ("choice", "choices"):
+                pf.left_indent = Cm(0.5)
+                _set_run_font(p.add_run(b.text))
+            elif b.kind == "heading":
+                pf.space_before = Pt(8)
+                _set_run_font(p.add_run(b.text), bold=True)
+            elif b.kind == "passage":
+                pf.left_indent = Cm(0.5)
+                _set_run_font(p.add_run(b.text), color=(0x22, 0x22, 0x22))
+            elif b.kind == "header":
+                _set_run_font(p.add_run(b.text), 8.5, color=(0x66, 0x66, 0x66))
+            elif b.kind == "footer":
+                p.alignment = 1
+                _set_run_font(p.add_run(b.text), 8.5, italic=True, color=(0x66, 0x66, 0x66))
+            else:
+                pf.left_indent = Cm(0.2)
+                _set_run_font(p.add_run(b.text))
     d.core_properties.title = dest.stem
     tmp = dest.with_name(dest.stem + ".tmp.docx")
     d.save(tmp)
@@ -305,13 +328,13 @@ def unique_path(p: Path) -> Path:
 def run_job(images: list[Path], opt: Options,
             progress: Callable[[int, int, str], None] = lambda *a: None,
             cancelled: Callable[[], bool] = lambda: False) -> list[Path]:
-    """OCR all images and write outputs. Returns the list of created files."""
+    """OCR all images and write one combined PDF and/or DOCX. Returns created files."""
     if not images:
         raise ValueError("이미지가 없습니다.")
     out_dir = Path(opt.out_dir or images[0].parent)
     out_dir.mkdir(parents=True, exist_ok=True)
-    engine = OcrEngine(languages=opt.languages)
-    created: list[Path] = []
+    progress(0, len(images), "OCR 엔진 불러오는 중...")
+    engine = OcrEngine()
     try:
         results: list[PageResult] = []
         n = len(images)
@@ -319,26 +342,15 @@ def run_job(images: list[Path], opt: Options,
             if cancelled():
                 raise InterruptedError("취소되었습니다.")
             progress(i, n, f"OCR 분석 중 ({i + 1}/{n}): {img.name}")
-            pr = engine.ocr_page(img)
-            if opt.combine:
-                results.append(pr)
-            else:
-                created += _write(out_dir, img.stem + "_OCR", [pr], opt)
-                pr.image = None  # free memory
-        if opt.combine:
-            progress(n, n, "PDF / Word 파일 만드는 중...")
-            base = opt.base_name.strip() or (images[0].stem + "_OCR" if n == 1 else "OCR_결과")
-            created += _write(out_dir, base, results, opt)
+            results.append(engine.ocr_page(img))
+        progress(n, n, "PDF / Word 파일 만드는 중...")
+        base = opt.base_name.strip() or (images[0].stem + "_OCR" if n == 1 else "OCR_결과")
+        created: list[Path] = []
+        if opt.make_pdf:
+            p = unique_path(out_dir / f"{base}.pdf"); write_pdf(results, p); created.append(p)
+        if opt.make_docx:
+            p = unique_path(out_dir / f"{base}.docx"); write_docx(results, p); created.append(p)
         progress(n, n, "완료")
         return created
     finally:
         engine.close()
-
-
-def _write(out_dir: Path, base: str, pages: list[PageResult], opt: Options) -> list[Path]:
-    made = []
-    if opt.make_pdf:
-        p = unique_path(out_dir / f"{base}.pdf"); write_pdf(pages, p, opt); made.append(p)
-    if opt.make_docx:
-        p = unique_path(out_dir / f"{base}.docx"); write_docx(pages, p, opt); made.append(p)
-    return made

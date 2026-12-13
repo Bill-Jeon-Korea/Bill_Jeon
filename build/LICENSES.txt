@@ -1,4 +1,4 @@
-오프라인 OCR 변환기 (Offline OCR Converter) 1.0.0
+오프라인 OCR 변환기 (Offline OCR Converter) 1.2.0
 ==================================================
 
 이 프로그램은 인터넷 연결 없이 PC 안에서만 동작합니다.
@@ -9,7 +9,13 @@
 외부 배포·판매 시에는 특히 PyMuPDF(AGPL-3.0)와 x265(GPL-2.0) 조건을 확인하세요.)
 
 - Python 3.13 ............ PSF License (python\LICENSE.txt)
-- Tesseract OCR 5.5 ...... Apache License 2.0 (tesserocr 휠에 포함)
+- PP-OCRv5 문자 검출/한국어 인식 모델 (PaddleOCR, ONNX로 변환) .. Apache License 2.0
+- ONNX Runtime ........... MIT License
+- OpenCV (headless) ...... Apache License 2.0
+- NumPy .................. BSD-3-Clause
+- pyclipper / Clipper .... MIT / Boost Software License
+- 나눔고딕 (NanumGothic) .. SIL Open Font License 1.1 (fonts\OFL.txt)
+- Tesseract OCR 5.5 ...... Apache License 2.0 (tesserocr 휠에 포함, 띄어쓰기 보정에만 사용)
 - tessdata_best kor/eng .. Apache License 2.0 (github.com/tesseract-ocr/tessdata_best)
 - tesserocr .............. MIT License
 - Leptonica .............. BSD-2-Clause 형식 라이선스

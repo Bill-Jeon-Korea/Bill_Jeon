@@ -1,5 +1,12 @@
 # macOS arm64 runtime (Python 3.13). tesserocr wheel bundles Tesseract 5.5 + Leptonica.
 # tesserocr 2.13 and PySide6 6.12 macOS wheels need macOS 15 (Sequoia) or later.
+onnxruntime==1.32.0
+opencv-python-headless
+numpy==2.5.5
+pyclipper
+flatbuffers
+packaging
+protobuf
 tesserocr==2.13.0
 pymupdf==2.2
 pillow==13.0.0

@@ -19,7 +19,7 @@ jobs:
       - name: Build .app + .dmg (includes offline self-test)
         run: bash build/build_mac.sh
         env:
-          VERSION: "1.0.0"
+          VERSION: "1.2.0"
       - uses: actions/upload-artifact@v4
         with:
           name: OfflineOCR-mac-arm64-dmg

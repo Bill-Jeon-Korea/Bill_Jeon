@@ -1,4 +1,4 @@
-오프라인 OCR 변환기 (Mac, Apple Silicon) - 설치와 처음 실행 방법
+오프라인 OCR 변환기 1.2.0 (Mac, Apple Silicon) - 설치와 처음 실행 방법
 ================================================================
 
 필요 조건: Apple Silicon(M1/M2/M3/M4…) Mac, macOS 15 Sequoia 이상
@@ -38,7 +38,7 @@
   3. [변환 시작] → 끝나면 [결과 폴더 열기].
   - 데스크탑/문서/다운로드 폴더의 사진을 처음 열 때 "OfflineOCR이(가)
     ... 폴더에 접근하려고 합니다" 창이 나오면 [허용]을 누르세요.
-  - 결과: 검색·복사 가능한 PDF + Word(.docx, Apple SD Gothic Neo 글꼴)
+  - 결과: 검색·복사 가능한 텍스트 PDF(이미지 없음) + Word(.docx, Apple SD Gothic Neo 글꼴)
   - 인터넷 연결이 전혀 필요 없습니다 (한국어+영어 인식 데이터가 앱 안에 들어 있음).
   - 오류 기록: ~/Library/Logs/OfflineOCR/error.log
 

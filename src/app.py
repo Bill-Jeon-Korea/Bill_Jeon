@@ -11,7 +11,7 @@ from pathlib import Path
 
 APP_NAME = "오프라인 OCR 변환기"
 APP_ID = "OfflineOCR.Converter.1"
-VERSION = "1.0.0"
+VERSION = "1.2.0"
 
 
 def _log_dir() -> Path:
@@ -160,15 +160,10 @@ class Main(QWidget):
         box = QGroupBox("출력 설정")
         bl = QVBoxLayout(box)
         r1 = QHBoxLayout()
-        self.chk_pdf = QCheckBox("PDF (원본 이미지 + 검색 가능한 텍스트)"); self.chk_pdf.setChecked(True)
+        self.chk_pdf = QCheckBox("PDF (텍스트만, 원본 이미지 없음)"); self.chk_pdf.setChecked(True)
         self.chk_docx = QCheckBox("Word (.docx, 텍스트)"); self.chk_docx.setChecked(True)
         r1.addWidget(self.chk_pdf); r1.addWidget(self.chk_docx); r1.addStretch()
         bl.addLayout(r1)
-        r2 = QHBoxLayout()
-        self.chk_combine = QCheckBox("여러 이미지를 하나의 파일로 합치기"); self.chk_combine.setChecked(True)
-        self.chk_eng_only = QCheckBox("영어만 인식 (한국어 끄기)")
-        r2.addWidget(self.chk_combine); r2.addWidget(self.chk_eng_only); r2.addStretch()
-        bl.addLayout(r2)
         r3 = QHBoxLayout()
         r3.addWidget(QLabel("파일 이름:"))
         self.name = QLineEdit(); self.name.setPlaceholderText("비워두면 자동 (예: OCR_결과)")
@@ -261,8 +256,7 @@ class Main(QWidget):
 
     # ------------------------------------------------------------ run
     def set_busy(self, busy: bool):
-        for w in (self.btn_go, self.list, self.chk_pdf, self.chk_docx, self.chk_combine,
-                  self.chk_eng_only, self.name):
+        for w in (self.btn_go, self.list, self.chk_pdf, self.chk_docx, self.name):
             w.setEnabled(not busy)
         self.btn_cancel.setEnabled(busy)
 
@@ -276,8 +270,6 @@ class Main(QWidget):
         if any(c in bad for c in self.name.text()):
             QMessageBox.warning(self, APP_NAME, '파일 이름에 \\ / : * ? " < > | 는 쓸 수 없습니다.'); return
         opt = eng.Options(
-            languages="eng" if self.chk_eng_only.isChecked() else "kor+eng",
-            combine=self.chk_combine.isChecked(),
             make_pdf=self.chk_pdf.isChecked(), make_docx=self.chk_docx.isChecked(),
             out_dir=self.out_dir, base_name=self.name.text())
         self.result_dir = self.out_dir or imgs[0].parent
@@ -341,10 +333,11 @@ class App(QApplication):
 
 
 def _ocr_selftest(argv) -> int:
-    """Headless check used by the build: --ocr-test <image> <out_dir>."""
+    """Headless check used by the build: --ocr-test <out_dir> <image> [<image>...]."""
     i = argv.index("--ocr-test")
-    img, out = Path(argv[i + 1]), Path(argv[i + 2])
-    files = eng.run_job([img], eng.Options(out_dir=out, base_name="selftest"),
+    out = Path(argv[i + 1])
+    imgs = [Path(a) for a in argv[i + 2:]]
+    files = eng.run_job(imgs, eng.Options(out_dir=out, base_name="selftest"),
                         progress=lambda a, b, m: print(m, flush=True))
     for f in files:
         print("made", f, f.stat().st_size, flush=True)
