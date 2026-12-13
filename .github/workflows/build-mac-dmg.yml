@@ -3,7 +3,6 @@ on:
   workflow_dispatch:
   push:
     branches: ["offline-ocr-mac"]
-  push:
     tags: ["v*"]
 permissions:
   contents: write
