@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GSMA 골프 스윙 모션 분석 · 데모</title>
+  <meta name="description" content="스윙 영상 한 개로 P0~P13 14단계 자세 값과 Landmark 오버레이 이미지를 자동으로 만드는 GSMA(Golf Swing Motion Analyze) 프로그램 데모">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="GSMA 골프 스윙 모션 분석 · 데모">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap nav">
+      <a class="brand" href="#top">GSMA <small>Golf Swing Motion Analyze</small></a>
+      <nav>
+        <a href="#demo">결과 데모</a>
+        <a href="#pipeline">분석 과정</a>
+        <a href="#screens">프로그램 화면</a>
+        <a href="#validation">검증</a>
+        <a href="#install">설치</a>
+        <a class="back" href="../">← 프로필</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <div>
+        <p class="eyebrow">v0.2.0 · 개발 중 · 2026년 12월</p>
+        <h1>스윙 영상 하나로<br>P0~P13 14단계 자세를 자동 분석</h1>
+        <p class="lead">GSMA는 골프 스윙 영상(mp4)을 넣으면 사람의 관절 위치(MediaPipe Pose)와 클럽 샤프트를 추적해
+          어드레스부터 피니시까지 14개 단계를 찾고, 단계별 어깨·골반 회전, 팔꿈치·무릎 각도, 클럽 각도 등을
+          Excel(7개 시트)과 오버레이 이미지 14장으로 만들어 주는 Windows용 데스크톱 프로그램입니다.</p>
+        <div class="cta">
+          <a class="btn primary" href="#demo">분석 결과 보기</a>
+          <a class="btn" href="#screens">프로그램 화면 보기</a>
+        </div>
+      </div>
+      <div class="stats" aria-label="주요 수치">
+        <div class="stat"><b>14</b><span>자동 판별 스윙 단계 (P0~P13)</span></div>
+        <div class="stat"><b>8</b><span>단계 분석 파이프라인</span></div>
+        <div class="stat"><b>97%</b><span>샤프트 검출률 (Aaron Rai, 30fps)</span></div>
+        <div class="stat"><b>11/14</b><span>기존 수작업 분석과 ±2프레임 이내 단계 (Aaron)</span></div>
+      </div>
+    </section>
+
+    <section class="wrap notice" aria-label="현재 상태">
+      <div class="status-grid">
+        <div>
+          <h3><span class="dot ok" aria-hidden="true"></span>구현·검증 완료</h3>
+          <ul>
+            <li>분석 엔진과 명령줄 실행 (<code>python -m gsma analyze 영상.mp4</code>)</li>
+            <li>화면 프로그램(PySide6): 홈·가져오기·진행·결과/단계 보정·비교·내보내기·설정, 일괄 분석</li>
+            <li>Excel 7개 시트 + 오버레이 이미지 14장 + 세션 저장/다시 열기</li>
+            <li>리눅스에서 실행 파일 묶음(PyInstaller) 빌드 후 실제 분석 성공</li>
+          </ul>
+        </div>
+        <div>
+          <h3><span class="dot todo" aria-hidden="true"></span>아직 남은 일</h3>
+          <ul>
+            <li>Windows 설치 파일(<code>GSMA_Setup_0.2.0.exe</code>)은 스크립트만 준비되어 있고, Windows PC에서 아직 빌드·설치 확인 전입니다. 그래서 이 페이지에는 다운로드 링크가 없습니다.</li>
+            <li>좌타 영상, 측면(down-the-line) 영상은 미지원</li>
+            <li>단일 카메라 회전값 보정(설계서 5장), 관절점 직접 수정 미구현</li>
+          </ul>
+        </div>
+      </div>
+      <p class="small">이 페이지는 프로그램이 미리 분석한 실제 결과를 보여 주는 정적 데모입니다. 브라우저에서 영상을 분석하지는 않습니다.</p>
+    </section>
+
+    <section class="wrap" id="demo">
+      <h2>결과 데모: 단계별 자세 값</h2>
+      <p class="sub">프로그램이 사람 손을 거치지 않고 자동으로 만든 결과입니다. 단계를 고르면 오버레이 이미지와 지표가 바뀝니다.
+        표의 <b>Nelly Δ</b>는 프로그램에 들어 있는 기준 스윙(Nelly)과의 차이입니다.</p>
+
+      <div class="player-tabs" role="tablist" aria-label="분석 영상 선택">
+        <button role="tab" data-player="aaron" aria-selected="true">Aaron Rai <small>30fps 실시간 · 세로 영상</small></button>
+        <button role="tab" data-player="tiger" aria-selected="false">Tiger Woods <small>슬로모션 · 분할 화면</small></button>
+      </div>
+
+      <div class="summary" id="summary"></div>
+
+      <div class="phase-strip" id="phase-strip" role="tablist" aria-label="스윙 단계"></div>
+
+      <div class="viewer">
+        <figure class="frame">
+          <button class="nav-btn prev" id="prev" aria-label="이전 단계">‹</button>
+          <img id="phase-img" alt="" width="520" height="940">
+          <button class="nav-btn next" id="next" aria-label="다음 단계">›</button>
+          <figcaption id="phase-cap"></figcaption>
+        </figure>
+        <div class="panel metrics">
+          <div class="phase-head">
+            <h3 id="phase-title"></h3>
+            <button class="btn tiny" id="play" aria-pressed="false">▶ 자동 재생</button>
+          </div>
+          <p class="rule" id="phase-rule"></p>
+          <p class="est" id="phase-est" hidden></p>
+          <table class="mtable" id="mtable">
+            <thead><tr><th>항목</th><th class="num">값</th><th class="num">Nelly Δ</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel chart-panel">
+        <div class="chart-head">
+          <h3>단계별 어깨·골반 회전 (°)</h3>
+          <div class="legend" aria-hidden="true">
+            <span><i class="sw s1"></i>어깨 회전</span>
+            <span><i class="sw s2"></i>골반 회전</span>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <svg id="chart" role="img" aria-label="단계별 어깨 회전과 골반 회전 선 그래프"></svg>
+          <div class="tip" id="tip" hidden></div>
+        </div>
+        <p class="small">단일 카메라에서 깊이를 추정한 값이라 실제 회전보다 작게 나옵니다. 점을 누르면 그 단계로 이동합니다.</p>
+      </div>
+    </section>
+
+    <section class="wrap" id="pipeline">
+      <h2>분석 과정: 8단계 파이프라인</h2>
+      <ol class="pipe">
+        <li><b>영상 입력</b><span>mp4·mov·avi, 한글 경로 대응</span></li>
+        <li><b>전처리</b><span>분할 화면 감지 후 정면 화면 선택, 장면 전환·페이드 구간 제외, 슬로모션 배율 추정</span></li>
+        <li><b>자세 검출</b><span>MediaPipe Pose Landmarker (heavy/full/lite) 33개 관절점, 결과 캐시</span></li>
+        <li><b>평활화</b><span>튀는 점 보간, Savitzky-Golay 필터(창 크기 자동)</span></li>
+        <li><b>클럽 추적</b><span>카메라 흔들림 보정(ORB) + 능선 강도 + 그립 기준 방사선 점수 + 2단계 동적계획법</span></li>
+        <li><b>단계 판별</b><span>손·클럽 궤적 규칙으로 P0~P13 14개 프레임 결정</span></li>
+        <li><b>지표 계산</b><span>어깨·골반 기울기/회전, X-Factor, 팔꿈치·어깨·무릎 각도, 클럽 각도, 머리 위치, 템포</span></li>
+        <li><b>출력</b><span>Excel 7개 시트, 오버레이 이미지 14장, 세션 파일, CSV(선택)</span></li>
+      </ol>
+
+      <h3 class="mt">P0~P13 단계 정의</h3>
+      <div class="phase-defs" id="phase-defs"></div>
+    </section>
+
+    <section class="wrap" id="screens">
+      <h2>프로그램 화면</h2>
+      <p class="sub">PySide6로 만든 화면 프로그램(<code>GSMA.exe</code>)을 리눅스 환경에서 실제로 실행해 캡처한 화면입니다. 이미지를 누르면 크게 볼 수 있습니다.</p>
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+    <section class="wrap" id="validation">
+      <h2>검증 결과</h2>
+      <p class="sub">엔진이 자동으로 만든 결과를, 이전에 수작업을 섞어 분석한 기존 결과와 비교했습니다.</p>
+      <div class="grid2">
+        <div class="panel">
+          <h3>Aaron Rai <small>30fps 실시간</small></h3>
+          <ul class="kv">
+            <li><span>단계 프레임 ±2 이내</span><b>11 / 14</b></li>
+            <li><span>단계 프레임 차이 평균 / 최대</span><b>1.1 / 6 프레임</b></li>
+            <li><span>클럽 각도 20° 이내 프레임</span><b>98%</b></li>
+            <li><span>클럽 각도 오차 중앙값</span><b>2.0°</b></li>
+            <li><span>분석 시간 (컨테이너)</span><b>26초</b></li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Tiger Woods <small>슬로모션 k≈14</small></h3>
+          <ul class="kv">
+            <li><span>단계 프레임 ±2 이내</span><b>8 / 14</b></li>
+            <li><span>단계 프레임 차이 평균 / 최대</span><b>3.5 / 18 프레임</b></li>
+            <li><span>클럽 각도 20° 이내 프레임</span><b>81%</b></li>
+            <li><span>같은 프레임 지표 오차 (계산식 재현)</span><b>0~1°</b></li>
+            <li><span>분석 시간 (컨테이너)</span><b>97초</b></li>
+          </ul>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>단계 프레임 비교 (엔진 − 기존)</h3>
+        <div class="scroll">
+          <table class="vtable" id="vtable"></table>
+        </div>
+        <p class="small">Tiger의 차이는 P0(가장 안정된 프레임 기준), P13(피니시 정지 판정 기준), P5(탑 평탄부 중 선택 프레임) 기준 차이에서 주로 생깁니다.
+          30fps 다운스윙은 모션 블러로 샤프트가 거의 보이지 않아 그 구간 클럽 값은 연속성 기반 추정에 가깝습니다.</p>
+      </div>
+    </section>
+
+    <section class="wrap" id="install">
+      <h2>설치·실행 방법</h2>
+      <div class="grid2">
+        <div class="panel">
+          <h3>A. Windows 설치 파일 (빌드 후)</h3>
+          <ol>
+            <li>Python 3.12 64-bit와 Inno Setup 6 설치</li>
+            <li><code>build_win\build_windows.bat</code> 실행 → <code>GSMA_Setup_0.2.0.exe</code> 생성</li>
+            <li>설치 후 시작 메뉴의 <b>GSMA 골프 스윙 분석</b> 실행 → 영상 끌어다 놓기 → [분석 시작]</li>
+            <li>탐색기에서 mp4 오른쪽 클릭 → <b>GSMA로 분석</b> (설치 옵션)</li>
+          </ol>
+          <p class="small warn">Windows 빌드와 설치 확인은 아직 진행 전입니다. 예상 설치 용량은 약 0.7~0.9 GB(리눅스 빌드 기준 추정)입니다.</p>
+        </div>
+        <div class="panel">
+          <h3>B. 소스 그대로 실행</h3>
+<pre><code>py -3.12 -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+python -m gsma analyze "Swing.mp4" -o result
+python -m gsma.ui.app      # 화면 프로그램</code></pre>
+          <p class="small">주요 옵션: <code>--model heavy|full|lite</code>, <code>--roi</code>(분석 영역), <code>--range</code>(프레임 구간), <code>--slowmo</code>(배율), <code>--csv</code></p>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>지원 범위와 가정</h3>
+        <ul>
+          <li>우타, 정면(face-on) 영상, 풀스윙 1회. 분할 화면이면 정면 쪽을 자동 선택합니다.</li>
+          <li>실시간(30fps)과 슬로모션 모두 처리. 슬로모션 배율은 테이크어웨이~임팩트 시간 ÷ 1.05초(투어 평균, 가정값)로 추정합니다.</li>
+          <li>Excel의 노란 칸은 추정값(샤프트 점수 낮음, 팔 가시도 낮음, 규칙 대체)입니다.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>GSMA · Bill Jeon · <a href="../">기술 프로필로 돌아가기</a> · <a href="https://github.com/Bill-Jeon-Korea">GitHub</a></span>
+      <small>분석 예시 이미지는 공개된 프로 선수 스윙 영상의 프레임에 분석 결과를 겹친 것으로, 기술 시연 목적으로만 사용했습니다.</small>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="close" id="lb-close" aria-label="닫기">×</button>
+    <img id="lb-img" alt="">
+    <p id="lb-cap"></p>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
