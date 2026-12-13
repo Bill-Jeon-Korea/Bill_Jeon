@@ -115,8 +115,10 @@ class OcrEngine:
     def __init__(self, tessdata: Path | None = None, languages: str = "kor+eng"):
         self.tessdata = Path(tessdata or find_tessdata())
         self.languages = languages
+        # SINGLE_COLUMN, not AUTO: AUTO's page-layout step cuts the first Korean
+        # syllable off a line (e.g. "안녕하세요" -> "녕하세요") and splits long lines.
         self.api = tesserocr.PyTessBaseAPI(path=str(self.tessdata), lang=languages,
-                                           psm=tesserocr.PSM.AUTO)
+                                           psm=tesserocr.PSM.SINGLE_COLUMN)
         # Korean model relies on this (otherwise spaces appear inside words)
         self.api.SetVariable("preserve_interword_spaces", "1")
 

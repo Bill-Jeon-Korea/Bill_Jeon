@@ -61,8 +61,8 @@ txt = pymupdf.open(t / "selftest.pdf")[0].get_text()
 dt = "\n".join(p.text for p in docx.Document(t / "selftest.docx").paragraphs)
 print("PDF text:", txt.strip().replace("\n", " | "))
 print("DOCX text:", dt.strip().replace("\n", " | "))
-assert "오프라인" in txt and "quick" in txt, "PDF text layer missing"
-assert "오프라인" in dt and "quick" in dt, "DOCX text missing"
+assert "안녕하세요" in txt and "quick" in txt, "PDF text layer missing"
+assert "안녕하세요" in dt and "quick" in dt, "DOCX text missing"
 print("SELFTEST OK")
 PY
 # GUI starts and quits by itself after 0.5 s
