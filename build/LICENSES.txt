@@ -1,0 +1,26 @@
+오프라인 OCR 변환기 (Offline OCR Converter) 1.0.0
+==================================================
+
+이 프로그램은 인터넷 연결 없이 PC 안에서만 동작합니다.
+이미지와 결과 파일은 외부로 전송되지 않습니다.
+
+이 프로그램은 아래 오픈소스 구성요소를 포함합니다. 각 구성요소의 저작권과
+라이선스는 해당 저작자에게 있습니다. (개인/사내 사용 기준으로 구성되었습니다.
+외부 배포·판매 시에는 특히 PyMuPDF(AGPL-3.0)와 x265(GPL-2.0) 조건을 확인하세요.)
+
+- Python 3.13 ............ PSF License (python\LICENSE.txt)
+- Tesseract OCR 5.5 ...... Apache License 2.0 (tesserocr 휠에 포함)
+- tessdata_best kor/eng .. Apache License 2.0 (github.com/tesseract-ocr/tessdata_best)
+- tesserocr .............. MIT License
+- Leptonica .............. BSD-2-Clause 형식 라이선스
+- PyMuPDF / MuPDF ........ GNU AGPL-3.0 (Artifex)
+- Qt 6 / PySide6 ......... GNU LGPL-3.0 (The Qt Company)
+- Pillow ................. MIT-CMU License
+- pillow-heif / libheif .. BSD-3-Clause / LGPL-3.0, libde265 LGPL-3.0, x265 GPL-2.0
+- python-docx ............ MIT License
+- lxml / libxml2 ......... BSD-3-Clause / MIT
+- typing_extensions ...... PSF License
+- Droid Sans Fallback (MuPDF 내장 글꼴, PDF 텍스트 레이어용) .. Apache License 2.0
+
+각 라이선스 원문은 설치 폴더의 python\Lib\site-packages\*\ 의 LICENSE 파일과
+위 프로젝트 홈페이지에서 볼 수 있습니다.

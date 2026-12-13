@@ -1,0 +1,37 @@
+name: Build macOS DMG (Apple Silicon)
+on:
+  workflow_dispatch:
+  push:
+    branches: ["offline-ocr-mac"]
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: macos-15          # Apple Silicon (arm64) runner
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          architecture: arm64
+      - name: Build .app + .dmg (includes offline self-test)
+        run: bash build/build_mac.sh
+        env:
+          VERSION: "1.0.0"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OfflineOCR-mac-arm64-dmg
+          path: |
+            dist/*.dmg
+            dist/*.sha256
+          compression-level: 0
+      - name: Attach DMG to GitHub Release (tag builds only)
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/*.dmg
+            dist/*.sha256
