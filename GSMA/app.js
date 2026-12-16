@@ -37,7 +37,7 @@
     ['HeadY', '머리 Y (%)']
   ];
 
-  const LABEL = { aaron: 'Aaron Rai', tiger: 'Tiger Woods' };
+  const LABEL = { aaron: 'Aaron Rai', tiger: 'Tiger Woods', ryu: '류해란' };
   const state = { player: 'aaron', idx: 8, timer: null };
 
   const fmt = (v, d = 1) => (v === null || v === undefined || Number.isNaN(v)) ? '–' : Number(v).toFixed(d);
@@ -76,8 +76,7 @@
     const img = $('#phase-img');
     img.src = imgPath(state.player, state.idx);
     img.alt = `${LABEL[state.player]} ${x.id} ${x.name} 오버레이 이미지`;
-    img.closest('.frame').classList.toggle('wide', state.player === 'tiger');
-    $('#phase-cap').textContent = `${LABEL[state.player]} · ${x.id} ${x.name} · 프레임 ${fmt(x.Frame, 0)} · ${fmt(x['Timestamp(s)'], 2)}초`;
+        $('#phase-cap').textContent = `${LABEL[state.player]} · ${x.id} ${x.name} · 프레임 ${fmt(x.Frame, 0)} · ${fmt(x['Timestamp(s)'], 2)}초`;
     $('#phase-title').textContent = `${x.id} ${x.name}`;
     $('#phase-rule').innerHTML = `<b>정의</b> ${esc(PHASE_DEF[x.id][1])}<br><b>판정 방법</b> ${esc(x.rule)}`;
     const est = $('#phase-est');
@@ -204,22 +203,41 @@
   }
   function closeLb() { $('#lightbox').hidden = true; }
 
-  const VAL = {
-    names: ['P0', 'P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7', 'P8', 'P9', 'P10', 'P11', 'P12', 'P13'],
-    aaron: { old: [208, 232, 240, 247, 256, 263, 267, 268, 270, 271, 272, 273, 306, 314], eng: [214, 235, 241, 248, 256, 263, 267, 268, 270, 271, 272, 273, 308, 317] },
-    tiger: { old: [7, 47, 119, 193, 267, 380, 460, 471, 491, 502, 517, 535, 604, 698], eng: [0, 42, 124, 191, 267, 374, 460, 470, 495, 501, 517, 535, 604, 680] }
-  };
+  // 기준값: 류해란 = 육안 정답, Aaron·Tiger = 기존 수작업 분석. old = v0.2.0, eng = v0.2.2
+  const VAL = [
+    { name: '류해란', refLabel: '육안 정답',
+      ref: [null, 53, 59, [63, 64], 69, 77, 82, 83, 85, 86, 87, [88, 89], [93, 94], 102],
+      old: [null, 38, 59, 64, 70, 77, 82, 83, 85, 86, 87, 89, 94, 163],
+      eng: [32, 54, 59, 64, 70, 77, 82, 83, 85, 86, 87, 89, 94, 102] },
+    { name: 'Tiger', refLabel: '기존 분석',
+      ref: [7, 47, 119, 193, 267, 380, 460, 471, 491, 502, 517, 535, 604, 698],
+      old: [0, 42, 124, 191, 267, 374, 460, 470, 495, 501, 517, 535, 604, 680],
+      eng: [10, 22, 124, 191, 267, 373, 460, 470, 495, 501, 517, 535, 604, 678] },
+    { name: 'Aaron', refLabel: '기존 분석',
+      ref: [208, 232, 240, 247, 256, 263, 267, 268, 270, 271, 272, 273, 306, 314],
+      old: [214, 235, 241, 248, 256, 263, 267, 268, 270, 271, 272, 273, 308, 317],
+      eng: [214, 232, 241, 248, 256, 263, 267, 268, 270, 271, 272, 273, 308, 309] }
+  ];
   function renderVal() {
-    const row = (label, arr, cls) => `<tr><th>${label}</th>${arr.map((v) => `<td class="${cls ? cls(v) : ''}">${v}</td>`).join('')}</tr>`;
-    const diffCls = (v) => Math.abs(v) <= 2 ? 'good' : (Math.abs(v) <= 6 ? 'mid' : 'bad');
-    const diff = (p) => VAL[p].eng.map((v, i) => v - VAL[p].old[i]);
-    const sg = (arr) => arr.map((v) => (v > 0 ? '+' : '') + v);
-    $('#vtable').innerHTML =
-      `<thead><tr><th>단계</th>${VAL.names.map((n) => `<th>${n}</th>`).join('')}</tr></thead><tbody>` +
-      row('Aaron 기존', VAL.aaron.old) + row('Aaron 엔진', VAL.aaron.eng) +
-      `<tr class="diff"><th>Aaron 차이</th>${diff('aaron').map((v, i) => `<td class="${diffCls(v)}">${sg([v])[0]}</td>`).join('')}</tr>` +
-      row('Tiger 기존', VAL.tiger.old) + row('Tiger 엔진', VAL.tiger.eng) +
-      `<tr class="diff"><th>Tiger 차이</th>${diff('tiger').map((v) => `<td class="${diffCls(v)}">${sg([v])[0]}</td>`).join('')}</tr></tbody>`;
+    const names = ['P0', 'P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7', 'P8', 'P9', 'P10', 'P11', 'P12', 'P13'];
+    const refText = (r) => r == null ? '–' : (Array.isArray(r) ? r.join('~') : r);
+    const diffOf = (v, r) => {
+      if (r == null || v == null) return null;
+      if (Array.isArray(r)) return v < r[0] ? v - r[0] : (v > r[1] ? v - r[1] : 0);
+      return v - r;
+    };
+    const cls = (d) => d == null ? '' : (Math.abs(d) <= 2 ? 'good' : (Math.abs(d) <= 6 ? 'mid' : 'bad'));
+    const sg = (d) => d == null ? '–' : (d > 0 ? '+' : '') + d;
+    let html = `<thead><tr><th>단계</th>${names.map((n) => `<th>${n}</th>`).join('')}</tr></thead><tbody>`;
+    VAL.forEach((p) => {
+      html += `<tr><th>${p.name} ${p.refLabel}</th>${p.ref.map((r) => `<td>${refText(r)}</td>`).join('')}</tr>`;
+      html += `<tr><th>${p.name} 엔진</th>${p.eng.map((v, i) => {
+        const changed = p.old[i] !== v && p.old[i] != null;
+        return `<td>${changed ? `<span class="muted">${p.old[i]}→</span>` : ''}${v}</td>`;
+      }).join('')}</tr>`;
+      html += `<tr class="diff"><th>${p.name} 차이</th>${p.eng.map((v, i) => { const d = diffOf(v, p.ref[i]); return `<td class="${cls(d)}">${sg(d)}</td>`; }).join('')}</tr>`;
+    });
+    $('#vtable').innerHTML = html + '</tbody>';
   }
 
   /* ---------- wire up ---------- */
