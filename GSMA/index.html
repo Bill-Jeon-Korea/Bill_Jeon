@@ -27,11 +27,12 @@
   <main id="top">
     <section class="hero wrap">
       <div>
-        <p class="eyebrow">v0.2.0 · 개발 중 · 2026년 12월</p>
+        <p class="eyebrow">v0.2.1 · 개발 중 · 2026년 12월</p>
         <h1>스윙 영상 하나로<br>P0~P13 14단계 자세를 자동 분석</h1>
         <p class="lead">GSMA는 골프 스윙 영상(mp4)을 넣으면 사람의 관절 위치(MediaPipe Pose)와 클럽 샤프트를 추적해
           어드레스부터 피니시까지 14개 단계를 찾고, 단계별 어깨·골반 회전, 팔꿈치·무릎 각도, 클럽 각도 등을
-          Excel(7개 시트)과 오버레이 이미지 14장으로 만들어 주는 Windows용 데스크톱 프로그램입니다.</p>
+          Excel(7개 시트)과 오버레이 이미지 14장으로 만들어 주는 Windows용 데스크톱 프로그램입니다.
+          지금은 Aaron Rai, Tiger Woods, 류해란(LPGA) 세 선수의 스윙 분석 결과를 볼 수 있습니다.</p>
         <div class="cta">
           <a class="btn primary" href="#demo">분석 결과 보기</a>
           <a class="btn" href="#screens">프로그램 화면 보기</a>
@@ -40,8 +41,8 @@
       <div class="stats" aria-label="주요 수치">
         <div class="stat"><b>14</b><span>자동 판별 스윙 단계 (P0~P13)</span></div>
         <div class="stat"><b>8</b><span>단계 분석 파이프라인</span></div>
-        <div class="stat"><b>97%</b><span>샤프트 검출률 (Aaron Rai, 30fps)</span></div>
-        <div class="stat"><b>11/14</b><span>기존 수작업 분석과 ±2프레임 이내 단계 (Aaron)</span></div>
+        <div class="stat"><b>13/13</b><span>류해란 단계 판별, 육안 판정과 ±1프레임 이내</span></div>
+        <div class="stat"><b>3</b><span>분석한 프로 선수 스윙 (남자 2, 여자 1)</span></div>
       </div>
     </section>
 
@@ -54,13 +55,14 @@
             <li>화면 프로그램(PySide6): 홈·가져오기·진행·결과/단계 보정·비교·내보내기·설정, 일괄 분석</li>
             <li>Excel 7개 시트 + 오버레이 이미지 14장 + 세션 저장/다시 열기</li>
             <li>리눅스에서 실행 파일 묶음(PyInstaller) 빌드 후 실제 분석 성공</li>
+            <li>v0.2.1: 리플레이 컷 장면 전환 검출, P1·P13 판정 개선, 피니시 구간 샤프트 추적 개선, 여자 선수(류해란) 기준 스윙 추가</li>
           </ul>
         </div>
         <div>
           <h3><span class="dot todo" aria-hidden="true"></span>아직 남은 일</h3>
           <ul>
-            <li>Windows 설치 파일(<code>GSMA_Setup_0.2.0.exe</code>)은 스크립트만 준비되어 있고, Windows PC에서 아직 빌드·설치 확인 전입니다. 그래서 이 페이지에는 다운로드 링크가 없습니다.</li>
-            <li>좌타 영상, 측면(down-the-line) 영상은 미지원</li>
+            <li>Windows 설치 파일(<code>GSMA_Setup_0.2.1.exe</code>)은 스크립트만 준비되어 있고, Windows PC에서 아직 빌드·설치 확인 전입니다. 그래서 이 페이지에는 다운로드 링크가 없습니다.</li>
+            <li>좌타 영상, 측면(down-the-line) 영상은 미지원 (좌타는 좌우 반전 처리 방식으로 다음 단계에서 검토)</li>
             <li>단일 카메라 회전값 보정(설계서 5장), 관절점 직접 수정 미구현</li>
           </ul>
         </div>
@@ -76,6 +78,7 @@
       <div class="player-tabs" role="tablist" aria-label="분석 영상 선택">
         <button role="tab" data-player="aaron" aria-selected="true">Aaron Rai <small>30fps 실시간 · 세로 영상</small></button>
         <button role="tab" data-player="tiger" aria-selected="false">Tiger Woods <small>슬로모션 · 분할 화면</small></button>
+        <button role="tab" data-player="ryu" aria-selected="false">류해란 <small>LPGA · 30fps 실시간 · 세로 영상</small></button>
       </div>
 
       <div class="summary" id="summary"></div>
@@ -143,37 +146,59 @@
     </section>
 
     <section class="wrap" id="validation">
-      <h2>검증 결과</h2>
-      <p class="sub">엔진이 자동으로 만든 결과를, 이전에 수작업을 섞어 분석한 기존 결과와 비교했습니다.</p>
-      <div class="grid2">
+      <h2>검증 결과 (v0.2.1)</h2>
+      <p class="sub">류해란 영상은 프레임을 직접 확대해 본 육안 판정을 정답으로, Aaron·Tiger는 이전에 수작업을 섞어 만든 기존 분석 결과를 기준으로 비교했습니다.
+        류해란 영상에서 찾은 문제를 고친 뒤(v0.2.1) Aaron·Tiger로 다시 확인해, 정확도가 좋아진 변경만 반영했습니다.</p>
+      <div class="grid3">
         <div class="panel">
-          <h3>Aaron Rai <small>30fps 실시간</small></h3>
+          <h3>류해란 <small>30fps 실시간</small></h3>
           <ul class="kv">
-            <li><span>단계 프레임 ±2 이내</span><b>11 / 14</b></li>
-            <li><span>단계 프레임 차이 평균 / 최대</span><b>1.1 / 6 프레임</b></li>
-            <li><span>클럽 각도 20° 이내 프레임</span><b>98%</b></li>
-            <li><span>클럽 각도 오차 중앙값</span><b>2.0°</b></li>
-            <li><span>분석 시간 (컨테이너)</span><b>26초</b></li>
+            <li><span>단계 ±1프레임 이내 (육안 정답 대비)</span><b>11/13 → 13/13</b></li>
+            <li><span>P13 피니시 (정답 102)</span><b>163 → 102</b></li>
+            <li><span>템포 (정답 약 2.9:1)</span><b>4.9 → 2.9 : 1</b></li>
+            <li><span>팔로스루·피니시 샤프트 각 평균 오차</span><b>170° → 15°</b></li>
+            <li><span>분석 시간 (컨테이너)</span><b>34초</b></li>
           </ul>
         </div>
         <div class="panel">
-          <h3>Tiger Woods <small>슬로모션 k≈14</small></h3>
+          <h3>Tiger Woods <small>슬로모션 k≈15</small></h3>
           <ul class="kv">
-            <li><span>단계 프레임 ±2 이내</span><b>8 / 14</b></li>
-            <li><span>단계 프레임 차이 평균 / 최대</span><b>3.5 / 18 프레임</b></li>
-            <li><span>클럽 각도 20° 이내 프레임</span><b>81%</b></li>
+            <li><span>클럽 각도 20° 이내 프레임</span><b>81% → 91%</b></li>
+            <li><span>피니시 구간 20° 이내</span><b>32% → 80%</b></li>
             <li><span>같은 프레임 지표 오차 (계산식 재현)</span><b>0~1°</b></li>
-            <li><span>분석 시간 (컨테이너)</span><b>97초</b></li>
+            <li><span>단계 오차 (실시간 프레임 환산)</span><b>1.4 이내</b></li>
+            <li><span>분석 시간 (컨테이너)</span><b>161초</b></li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Aaron Rai <small>30fps 실시간</small></h3>
+          <ul class="kv">
+            <li><span>클럽 각도 20° 이내 프레임</span><b>98%</b></li>
+            <li><span>P1 어드레스 (기존 232)</span><b>235 → 232</b></li>
+            <li><span>단계 ±1프레임 이내</span><b>11 / 14</b></li>
+            <li><span>클럽 각도 오차 중앙값</span><b>2.0°</b></li>
+            <li><span>분석 시간 (컨테이너)</span><b>49초</b></li>
           </ul>
         </div>
       </div>
       <div class="panel">
-        <h3>단계 프레임 비교 (엔진 − 기존)</h3>
+        <h3>단계 프레임 비교 (v0.2.1 엔진 − 기준)</h3>
         <div class="scroll">
           <table class="vtable" id="vtable"></table>
         </div>
-        <p class="small">Tiger의 차이는 P0(가장 안정된 프레임 기준), P13(피니시 정지 판정 기준), P5(탑 평탄부 중 선택 프레임) 기준 차이에서 주로 생깁니다.
-          30fps 다운스윙은 모션 블러로 샤프트가 거의 보이지 않아 그 구간 클럽 값은 연속성 기반 추정에 가깝습니다.</p>
+        <p class="small">화살표 왼쪽은 v0.2.0, 오른쪽은 v0.2.1 값입니다. 류해란 P0는 정의상 추정값이라 정답이 없습니다.
+          Tiger P1은 확대해 보면 12~18프레임부터 헤드가 움직여 새 값(22)이 실제에 더 가깝고, Aaron P13(309)과 Tiger P13(678)은 "손 정지" 기준이라 기존 값과 정의 차이가 있습니다(둘 다 피니시 자세).
+          30fps 다운스윙은 모션 블러로 샤프트가 거의 보이지 않아, 그 구간 클럽 값은 연속성 기반 추정에 가깝습니다.</p>
+      </div>
+      <div class="panel">
+        <h3>v0.2.1에서 고친 점</h3>
+        <ul>
+          <li><b>장면 전환:</b> 색 분포가 같은 하드 컷(같은 장소 리플레이)도 프레임 간 밝기 차이로 찾아, 리플레이를 분석 구간에서 제외합니다.</li>
+          <li><b>P1 어드레스:</b> 손 위치 대신, P2에서 거꾸로 찾아 샤프트 각이 어드레스 각+3° 이내인 마지막 프레임을 씁니다(포워드 프레스·카메라 줌 영향 제거).</li>
+          <li><b>P13 피니시:</b> 골반 중심 기준 그립 속도(카메라 팬 상쇄)가 팔로스루 최고 속도의 12% 이하로 떨어지는 첫 프레임입니다.</li>
+          <li><b>피니시 샤프트 추적:</b> 손이 어깨보다 높은 구간에서 몸통 쪽 감점을 풀고, P13 이후는 샤프트가 등 뒤로 감긴 범위로 제약해 다시 추적합니다.</li>
+          <li><b>남은 한계:</b> 류해란 P13 샤프트는 육안과 약 33° 차이가 나서 Excel에 노란 칸(추정)으로 표시됩니다. 회전값 보정은 정답 데이터가 없어 반영하지 않았습니다.</li>
+        </ul>
       </div>
     </section>
 
@@ -184,7 +209,7 @@
           <h3>A. Windows 설치 파일 (빌드 후)</h3>
           <ol>
             <li>Python 3.12 64-bit와 Inno Setup 6 설치</li>
-            <li><code>build_win\build_windows.bat</code> 실행 → <code>GSMA_Setup_0.2.0.exe</code> 생성</li>
+            <li><code>build_win\build_windows.bat</code> 실행 → <code>GSMA_Setup_0.2.1.exe</code> 생성</li>
             <li>설치 후 시작 메뉴의 <b>GSMA 골프 스윙 분석</b> 실행 → 영상 끌어다 놓기 → [분석 시작]</li>
             <li>탐색기에서 mp4 오른쪽 클릭 → <b>GSMA로 분석</b> (설치 옵션)</li>
           </ol>
