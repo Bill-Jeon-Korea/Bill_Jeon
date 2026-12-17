@@ -37,7 +37,7 @@
     ['HeadY', '머리 Y (%)']
   ];
 
-  const LABEL = { aaron: 'Aaron Rai', tiger: 'Tiger Woods', ryu: '류해란' };
+  const LABEL = { aaron: 'Aaron Rai', tiger: 'Tiger Woods', ryu: '류해란', korda: 'Nelly Korda' };
   const state = { player: 'aaron', idx: 8, timer: null };
 
   const fmt = (v, d = 1) => (v === null || v === undefined || Number.isNaN(v)) ? '–' : Number(v).toFixed(d);
@@ -203,7 +203,8 @@
   }
   function closeLb() { $('#lightbox').hidden = true; }
 
-  // 기준값: 류해란 = 육안 정답, Aaron·Tiger = 기존 수작업 분석. old = v0.2.0, eng = v0.2.2
+  // 기준값: 류해란·Nelly Korda = 육안 정답, Aaron·Tiger = 기존 수작업 분석. old = v0.2.0, eng = v0.2.3
+  // k = 슬로모션 배율: 색 판정은 실시간 프레임(차이 ÷ k) 기준
   const VAL = [
     { name: '류해란', refLabel: '육안 정답',
       ref: [null, 53, 59, [63, 64], 69, 77, 82, 83, 85, 86, 87, [88, 89], [93, 94], 102],
@@ -212,11 +213,15 @@
     { name: 'Tiger', refLabel: '기존 분석',
       ref: [7, 47, 119, 193, 267, 380, 460, 471, 491, 502, 517, 535, 604, 698],
       old: [0, 42, 124, 191, 267, 374, 460, 470, 495, 501, 517, 535, 604, 680],
-      eng: [10, 22, 124, 191, 267, 373, 460, 470, 495, 501, 517, 535, 604, 678] },
+      eng: [10, 22, 124, 191, 267, 373, 460, 470, 490, 501, 518, 535, 603, 678] },
     { name: 'Aaron', refLabel: '기존 분석',
       ref: [208, 232, 240, 247, 256, 263, 267, 268, 270, 271, 272, 273, 306, 314],
       old: [214, 235, 241, 248, 256, 263, 267, 268, 270, 271, 272, 273, 308, 317],
-      eng: [214, 232, 241, 248, 256, 263, 267, 268, 270, 271, 272, 273, 308, 309] }
+      eng: [214, 232, 241, 248, 256, 263, 267, 268, 270, 271, 272, 273, 308, 309] },
+    { name: 'Nelly Korda', refLabel: '육안 정답', k: 9.4,
+      ref: [null, null, 57, 110, null, 246, 287, 294, 305.5, null, null, null, null, null],
+      old: [11, 12, 58, 110, 194, 239, 290, 295, 308, 316, 325, 337, 382, 407],
+      eng: [11, 12, 58, 110, 194, 239, 290, 295, 308, 316, 325, 337, 382, 407] }
   ];
   function renderVal() {
     const names = ['P0', 'P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7', 'P8', 'P9', 'P10', 'P11', 'P12', 'P13'];
@@ -226,7 +231,7 @@
       if (Array.isArray(r)) return v < r[0] ? v - r[0] : (v > r[1] ? v - r[1] : 0);
       return v - r;
     };
-    const cls = (d) => d == null ? '' : (Math.abs(d) <= 2 ? 'good' : (Math.abs(d) <= 6 ? 'mid' : 'bad'));
+    const cls = (d, k = 1) => { if (d == null) return ''; const a = Math.abs(d) / k; return a <= 2 ? 'good' : (a <= 6 ? 'mid' : 'bad'); };
     const sg = (d) => d == null ? '–' : (d > 0 ? '+' : '') + d;
     let html = `<thead><tr><th>단계</th>${names.map((n) => `<th>${n}</th>`).join('')}</tr></thead><tbody>`;
     VAL.forEach((p) => {
@@ -235,7 +240,7 @@
         const changed = p.old[i] !== v && p.old[i] != null;
         return `<td>${changed ? `<span class="muted">${p.old[i]}→</span>` : ''}${v}</td>`;
       }).join('')}</tr>`;
-      html += `<tr class="diff"><th>${p.name} 차이</th>${p.eng.map((v, i) => { const d = diffOf(v, p.ref[i]); return `<td class="${cls(d)}">${sg(d)}</td>`; }).join('')}</tr>`;
+      html += `<tr class="diff"><th>${p.name} 차이</th>${p.eng.map((v, i) => { const d = diffOf(v, p.ref[i]); return `<td class="${cls(d, p.k)}">${sg(d)}</td>`; }).join('')}</tr>`;
     });
     $('#vtable').innerHTML = html + '</tbody>';
   }
