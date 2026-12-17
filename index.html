@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta id="page-description" name="description" content="Technology profile of B.D. Jeon, with 27+ years of experience across networks, communications, embedded systems and technical operations.">
+  <meta id="page-description" name="description" content="Technology profile of B.D. Jeon, with 26+ years of experience across networks, communications, embedded systems and technical operations.">
   <meta property="og:type" content="website">
   <title id="page-title">B.D. Jeon | Technology Profile</title>
   <style>
@@ -128,6 +128,19 @@
     .job li + li { margin-top: 4px; }
     .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
     .panel { padding: 24px; }
+    .panel.wide { grid-column: 1 / -1; }
+    .ph {
+      aspect-ratio: 3 / 2;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #eaf1ff, #cfe0ff);
+      color: #244b9b;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      font-size: .84rem;
+      font-weight: 750;
+      padding: 10px;
+    }
     .panel h3 { margin: 0 0 12px; }
     .panel p { margin: 5px 0; color: var(--muted); }
     footer { border-top: 1px solid var(--line); padding: 28px 0 46px; color: var(--muted); }
@@ -139,6 +152,7 @@
       .job > div:last-child { grid-column: 2; }
     }
     @media (max-width: 560px) {
+      .panel.wide { grid-column: auto; }
       .wrap { width: min(100% - 28px, 1040px); }
       nav { align-items: flex-start; gap: 12px; }
       nav > div { flex-wrap: wrap; justify-content: flex-end; gap: 8px 12px; }
@@ -179,15 +193,15 @@
         </div>
       </div>
       <aside class="hero-card">
-        <div class="num">27+</div>
-        <p><span class="en">Years of hands-on technology experience, including six years working and running a business in Australia.</span><span class="ko">년간의 기술 실무 경험<br>호주 현지 근무 및 자영업 경험 6년</span></p>
+        <div class="num">26+</div>
+        <p><span class="en">Years of hands-on technology experience (26 years 10 months in total), including six years working and running a business in Australia.</span><span class="ko">년간의 기술 실무 경험 (총 26년 10개월)<br>호주 현지 근무 및 자영업 경험 6년</span></p>
       </aside>
     </section>
 
     <section class="wrap" id="about">
       <h2><span class="en">Profile</span><span class="ko">프로필</span></h2>
       <div class="intro">
-        <p><span class="en">My experience spans network equipment development and technical support, communications systems, digital signage, bus monitors and set-top box operations. I bring hardware, software and field operations together to analyze problems and build practical solutions. More recently, my work has included home automation feature reviews, validation of blind-spot detection (BSD) systems for work sites, and the development of content management solutions.</span><span class="ko">네트워크 장비 개발과 기술지원에서 출발해 통신 시스템, 디지털 사이니지, 버스 모니터 및 셋톱박스 운영까지 폭넓게 경험했습니다. 하드웨어와 소프트웨어, 현장 운영을 함께 살피며 문제를 분석하고 실행 가능한 해결책을 만드는 데 강점이 있습니다. 최근에는 홈오토메이션 기능 검토, 작업현장 안전감지(BSD) 시스템 검증, 콘텐츠 관리 솔루션 개발 업무를 맡고 있습니다.</span></p>
+        <p><span class="en">My experience spans network equipment development and technical support, communications systems, digital signage, bus monitors and set-top box operations, along with overseas sales and product development support in English. I bring hardware, software and field operations together to analyze problems and build practical solutions. In 2026 my work included home automation feature reviews, validation of blind-spot detection (BSD) systems for work sites and the development of content management solutions as a freelancer at BK Networks, and I served as an external technical expert on a Seoul Metropolitan Office of Education LED display purchase evaluation committee.</span><span class="ko">네트워크 장비 개발과 기술지원에서 출발해 통신 시스템, 디지털 사이니지, 버스 모니터 및 셋톱박스 운영까지 폭넓게 경험했고, 영어 기반의 해외영업과 제품개발 지원도 수행했습니다. 하드웨어와 소프트웨어, 현장 운영을 함께 살피며 문제를 분석하고 실행 가능한 해결책을 만드는 데 강점이 있습니다. 2026년에는 BK네트웍스에서 프리랜서로 홈오토메이션 기능 검토, 작업현장 안전감지(BSD) 시스템 검증, 콘텐츠 관리 솔루션 개발을 맡았고, 서울특별시교육청 LED 안내전광판 구매 외부심사위원으로 위촉되어 심사에 참여했습니다.</span></p>
       </div>
     </section>
 
@@ -195,32 +209,47 @@
       <h2><span class="en">Career</span><span class="ko">주요 경력</span></h2>
       <div class="timeline">
         <article class="job">
-          <div class="date"><span class="en">Nov 2025 – Present</span><span class="ko">2025.11 – 현재</span></div>
+          <div class="date"><span class="en">Feb 2026 – Nov 2026</span><span class="ko">2026.02 – 2026.11</span></div>
           <figure class="job-visual">
             <img src="./career-bk-networks.png" alt="Technology engineer reviewing smart-home devices and a work-site safety detection system" data-alt-en="Technology engineer reviewing smart-home devices and a work-site safety detection system" data-alt-ko="스마트홈 기기와 작업현장 안전감지 시스템을 점검하는 기술 엔지니어" loading="lazy" decoding="async">
           </figure>
           <div>
             <h3><span class="en">BK Networks Co., Ltd.</span><span class="ko">BK네트웍스(주)</span></h3>
-            <div class="role"><span class="en">Executive Director, R&amp;D Lab · Systems Analysis, Validation &amp; Firmware</span><span class="ko">연구소 임원 · 시스템 분석·검증, 펌웨어</span></div>
+            <div class="role"><span class="en">R&amp;D Team, Freelancer (Contract) · Systems Analysis, Validation &amp; Firmware</span><span class="ko">연구개발팀 프리랜서(임시직) · 시스템 분석·검증, 펌웨어</span></div>
             <ul>
-              <li><span class="en">Review home automation features and product direction.</span><span class="ko">홈오토메이션 기능 분석 및 설계 방향 검토</span></li>
-              <li><span class="en">Configure work-site blind-spot detection (BSD) systems, upgrade firmware and validate hardware.</span><span class="ko">작업현장 안전감지(BSD) 솔루션 시스템 구성, 펌웨어 업그레이드 및 하드웨어 검증</span></li>
-              <li><span class="en">Develop CMS and client solutions for digital signage.</span><span class="ko">디지털 사이니지용 CMS 및 연동 클라이언트 솔루션 개발</span></li>
+              <li><span class="en">Reviewed home automation features and product direction.</span><span class="ko">홈오토메이션 기능 분석 및 설계 방향 검토</span></li>
+              <li><span class="en">Configured work-site blind-spot detection (BSD) systems, upgraded firmware and validated hardware.</span><span class="ko">작업현장 안전감지(BSD) 솔루션 시스템 구성, 펌웨어 업그레이드 및 하드웨어 검증</span></li>
+              <li><span class="en">Developed CMS and client solutions for digital signage.</span><span class="ko">디지털 사이니지용 CMS 및 연동 클라이언트 솔루션 개발</span></li>
             </ul>
           </div>
         </article>
 
         <article class="job">
-          <div class="date"><span class="en">Apr 2023 – Oct 2025</span><span class="ko">2023.04 – 2025.10</span></div>
+          <div class="date"><span class="en">May 2025 – Dec 2025</span><span class="ko">2025.05 – 2025.12</span></div>
+          <figure class="job-visual"><div class="ph" role="img" aria-label="Medical devices · Overseas sales"><span class="en">Medical devices · Overseas sales</span><span class="ko">의료기기 · 해외영업</span></div></figure>
+          <div>
+            <h3><span class="en">Seodong Medical Co., Ltd.</span><span class="ko">㈜서동메디칼</span></h3>
+            <div class="role"><span class="en">Head of Sales Division · Buyer Development &amp; English</span><span class="ko">영업팀 본부장 · 바이어 개발, 영어</span></div>
+            <ul>
+              <li><span class="en">Handled domestic and overseas sales at a company that develops, manufactures and distributes dry-eye treatment medical devices.</span><span class="ko">안구건조증 치료 의료기기를 개발·생산·판매하는 회사에서 국내외 영업 담당</span></li>
+              <li><span class="en">Found overseas buyers through trade shows and handled demo samples and quotations.</span><span class="ko">국내외 전시회를 통한 해외 바이어 발굴, 데모 샘플 및 견적 진행</span></li>
+              <li><span class="en">Managed orders and after-sales care for existing overseas buyers, and fed customer feedback into product quality improvement.</span><span class="ko">기존 해외 바이어 수주 및 사후 관리, 고객 사용 피드백을 제품 품질 개선에 반영</span></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="job">
+          <div class="date"><span class="en">Apr 2023 – Feb 2025</span><span class="ko">2023.04 – 2025.02</span></div>
           <figure class="job-visual">
             <img src="./career-korea-bus-broadcast.png" alt="City bus digital advertising monitors, set-top boxes and a content management system" data-alt-en="City bus digital advertising monitors, set-top boxes and a content management system" data-alt-ko="시내버스 디지털 광고 모니터와 셋톱박스, 콘텐츠 관리 시스템" loading="lazy" decoding="async">
           </figure>
           <div>
             <h3><span class="en">Korea Bus Broadcasting Co., Ltd.</span><span class="ko">한국버스방송(주)</span></h3>
-            <div class="role"><span class="en">Technical Team General Manager &amp; Team Lead · Information &amp; Communications</span><span class="ko">기술팀 부장·파트장 · 정보통신</span></div>
+            <div class="role"><span class="en">Executive &amp; Part Lead, Corporate R&amp;D Center · Information &amp; Communications</span><span class="ko">기업부설연구소 임원·파트장 · 정보통신</span></div>
             <ul>
               <li><span class="en">Operated advertising monitors on Seoul city buses and managed CMS and scheduling systems.</span><span class="ko">서울 시내버스 광고 모니터 운영 및 CMS·편성 시스템 관리</span></li>
-              <li><span class="en">Monitored wireless networks connected to set-top boxes and M2M data usage.</span><span class="ko">셋톱박스 연동 무선 네트워크와 M2M 데이터 사용량 모니터링</span></li>
+              <li><span class="en">Managed and maintained the wireless network linked to set-top boxes, and monitored M2M data usage per line.</span><span class="ko">셋톱박스 연동 무선 네트워크 시스템 관리·유지보수 및 M2M 회선별 데이터 사용량 모니터링</span></li>
+              <li><span class="en">Handled A/S and technical support for each bus depot.</span><span class="ko">차고지 사이트별 A/S 관리 및 기술 지원</span></li>
               <li><span class="en">Installed, supported and maintained dedicated broadcast set-top boxes for clinics nationwide.</span><span class="ko">전국 한의원 전용 방송 셋톱박스 설치, 기술지원 및 사후관리</span></li>
             </ul>
           </div>
@@ -233,11 +262,11 @@
           </figure>
           <div>
             <h3><span class="en">Nine High Tech</span><span class="ko">나인하이테크</span></h3>
-            <div class="role"><span class="en">R&amp;D General Manager &amp; Team Lead · Embedded Systems</span><span class="ko">연구소 부장·팀장 · 임베디드</span></div>
+            <div class="role"><span class="en">General Manager &amp; Team Lead, Corporate R&amp;D Center · Embedded Systems</span><span class="ko">기업부설연구소 부장·팀장 · 임베디드</span></div>
             <ul>
-              <li><span class="en">Deployed city bus monitor systems in Gwangju and operated their CMS-connected networks.</span><span class="ko">광주 시내버스 모니터 시스템 구축 및 CMS 연동 네트워크 운영</span></li>
-              <li><span class="en">Managed development of the monitor mainboard client app and M2M lines.</span><span class="ko">모니터 내장 메인보드 클라이언트 앱 개발 관리와 M2M 회선 관리</span></li>
-              <li><span class="en">Provided technical support to maintenance partners.</span><span class="ko">유지보수 협력사 기술지원</span></li>
+              <li><span class="en">Installed 2,088 monitors (2 per bus) on 1,044 Gwangju city buses under a 7-year business contract, and operated the CMS-connected network.</span><span class="ko">광주 시내버스 1,044대(대당 모니터 2대, 7년 사업권 계약) 설치 및 CMS 연동 네트워크 운영</span></li>
+              <li><span class="en">Managed development of the monitor mainboard client app and M2M wireless lines.</span><span class="ko">모니터 내장 메인보드 클라이언트 앱 개발 관리와 M2M 무선 회선 관리</span></li>
+              <li><span class="en">Provided technical support to maintenance partners.</span><span class="ko">A/S 유지보수 업체 기술지원</span></li>
             </ul>
           </div>
         </article>
@@ -249,53 +278,84 @@
           </figure>
           <div>
             <h3><span class="en">Best Electrical &amp; Electronics Repair</span><span class="ko">베스트전기전자수리</span></h3>
-            <div class="role"><span class="en">Sales Team Lead · Sydney, Australia</span><span class="ko">영업팀 팀장 · 호주 시드니</span></div>
+            <div class="role"><span class="en">Executive &amp; Team Lead, Technical Team · Sydney, Australia</span><span class="ko">기술팀 임원·팀장 · 호주 시드니</span></div>
             <ul>
-              <li><span class="en">Provided on-site repair and maintenance for appliances, computers and peripherals.</span><span class="ko">가전제품, 컴퓨터 및 주변기기 출장 수리·유지보수</span></li>
-              <li><span class="en">Built and sold PCs, and set up and troubleshot small-office networks.</span><span class="ko">PC 조립·판매 및 소규모 사무실 네트워크 구축·장애 대응</span></li>
+              <li><span class="en">Ran a self-employed on-site repair business for Korean residents and students, covering TVs, refrigerators, washing machines and other appliances.</span><span class="ko">자영업으로 교민·유학생 대상 출장 수리업 운영 (TV, 냉장고, 세탁기 등 가전제품 수리)</span></li>
+              <li><span class="en">Assembled and sold desktop PCs, and repaired computers, laptops and printers on site.</span><span class="ko">데스크탑 PC 조립·판매, 컴퓨터·노트북·프린터 출장 수리</span></li>
+              <li><span class="en">Built, troubleshot and maintained small-office networks.</span><span class="ko">소규모 사무실 네트워크 구축, 장애 해결 및 유지보수</span></li>
             </ul>
           </div>
         </article>
 
         <article class="job">
-          <div class="date"><span class="en">Jul 2008 – Oct 2014</span><span class="ko">2008.07 – 2014.10</span></div>
+          <div class="date"><span class="en">Oct 2011 – May 2014</span><span class="ko">2011.10 – 2014.05</span></div>
+          <figure class="job-visual"><div class="ph" role="img" aria-label="Auto parts · Overseas sales"><span class="en">Auto parts · Overseas sales</span><span class="ko">자동차 부품 · 해외영업</span></div></figure>
+          <div>
+            <h3><span class="en">Shinheung Kigong Co., Ltd.</span><span class="ko">㈜신흥기공</span></h3>
+            <div class="role"><span class="en">Manager, Overseas Sales Team · Buyer Development &amp; English</span><span class="ko">해외영업팀 과장 · 바이어 개발, 영어</span></div>
+            <ul>
+              <li><span class="en">Handled overseas sales and account management, and supported domestic sales.</span><span class="ko">해외 영업 및 관리, 내수 판매 지원</span></li>
+              <li><span class="en">Led joint parts development with overseas partners and tracked R&amp;D project progress and schedules.</span><span class="ko">해외 파트너사와 부품 공동개발 주관·수행 (연구개발팀 프로젝트 진도·일정 관리)</span></li>
+              <li><span class="en">The company is a first-tier supplier to Renault Samsung Motors.</span><span class="ko">르노삼성자동차의 1차 협력사</span></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="job">
+          <div class="date"><span class="en">Jul 2008 – Jul 2011</span><span class="ko">2008.07 – 2011.07</span></div>
           <figure class="job-visual">
             <img src="./career-wolf-and-fox-computer.png" alt="Computer store workstation for desktop assembly and network equipment installation" data-alt-en="Computer store workstation for desktop assembly and network equipment installation" data-alt-ko="컴퓨터 매장에서 데스크톱 조립과 네트워크 장비 설치를 하는 모습" loading="lazy" decoding="async">
           </figure>
           <div>
             <h3><span class="en">Wolf &amp; Fox Computer</span><span class="ko">늑대와여우컴퓨터</span></h3>
-            <div class="role"><span class="en">Branch Manager, Gumi Jinpyeong Branch</span><span class="ko">구미진평대리점 지점장</span></div>
+            <div class="role"><span class="en">Dealership Owner &amp; Branch Manager · Network Management, Server Setup, System Operations</span><span class="ko">대리점 대표 임원·지점장 · 네트워크 관리, 서버 구축, 시스템 운영</span></div>
             <ul>
               <li><span class="en">Assembled, sold, repaired and maintained computers.</span><span class="ko">컴퓨터 조립·판매·수리 및 유지보수</span></li>
-              <li><span class="en">Built small-business networks and installed network equipment.</span><span class="ko">소규모 기업 네트워크 구축과 네트워크 장비 설치</span></li>
+              <li><span class="en">Built small-business networks, including UTP cabling and router and hub installation.</span><span class="ko">소규모 회사 네트워크 구축 (UTP 케이블링, 공유기·허브 등 네트워크 장비 설치)</span></li>
             </ul>
           </div>
         </article>
 
         <article class="job">
-          <div class="date"><span class="en">Jun 2005 – Jun 2008</span><span class="ko">2005.06 – 2008.06</span></div>
+          <div class="date"><span class="en">Jan 2007 – Jun 2008</span><span class="ko">2007.01 – 2008.06</span></div>
+          <figure class="job-visual"><div class="ph" role="img" aria-label="LCD/PDP TV · Product development"><span class="en">LCD/PDP TV · Product development</span><span class="ko">LCD/PDP TV · 제품개발</span></div></figure>
+          <div>
+            <h3><span class="en">AOMNI International</span><span class="ko">㈜AOMNI 인터내셔날</span></h3>
+            <div class="role"><span class="en">Manager, R&amp;D Planning &amp; Management Team · Product Development</span><span class="ko">연구기획·관리팀 과장 · 제품개발, R&amp;D</span></div>
+            <ul>
+              <li><span class="en">Handled LCD/PDP TV development, productization and export management.</span><span class="ko">LCD/PDP TV 개발, 상품화, 수출관리</span></li>
+              <li><span class="en">Gave technical support to overseas customers in English and managed overseas certification and licensing (Dolby, HDMI, HDCP).</span><span class="ko">해외 고객사 기술지원(영어), 해외 인증·라이선싱(DOLBY, HDMI, HDCP 등) 취득·관리</span></li>
+              <li><span class="en">Built and managed a demo server for VOD and room-service requests through in-room hotel TVs.</span><span class="ko">호텔 객실 TV 기반 VOD 및 룸서비스 요청 접수 서버 구축·관리 (데모/시뮬레이션 환경)</span></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="job">
+          <div class="date"><span class="en">Jul 2004 – Oct 2006</span><span class="ko">2004.07 – 2006.10</span></div>
           <figure class="job-visual">
             <img src="./career-dawin-network.png" alt="Engineering team developing network security equipment and circuit boards" data-alt-en="Engineering team developing network security equipment and circuit boards" data-alt-ko="네트워크 보안 장비와 회로 기판을 개발하는 엔지니어링 팀" loading="lazy" decoding="async">
           </figure>
           <div>
-            <h3><span class="en">Dawin Network</span><span class="ko">다윈네트워크</span></h3>
-            <div class="role"><span class="en">Technical Sales Manager · Security Equipment OEM/ODM</span><span class="ko">기술영업팀 과장 · 보안장비 OEM/ODM</span></div>
+            <h3><span class="en">Dawin Networks</span><span class="ko">다윈네트웍스</span></h3>
+            <div class="role"><span class="en">Manager, Development Management &amp; Technical Sales · Network &amp; Security Systems</span><span class="ko">개발관리·기술영업 과장 · 네트워크·보안 시스템</span></div>
             <ul>
-              <li><span class="en">Developed and sold network and security systems, while supporting development with overseas partners.</span><span class="ko">네트워크·보안 시스템 개발 및 판매, 해외 협력사 개발 지원</span></li>
+              <li><span class="en">Supported ODM/OEM development of network and security systems, working with partners in Taiwan and China.</span><span class="ko">네트워크·보안 시스템 ODM/OEM 개발 업무 지원 (대만·중국 업체와 협업)</span></li>
+              <li><span class="en">Handled technical sales and development management for network and security products.</span><span class="ko">네트워크·보안 제품의 기술영업 및 개발관리</span></li>
             </ul>
           </div>
         </article>
 
         <article class="job">
-          <div class="date"><span class="en">Jul 2001 – Mar 2005</span><span class="ko">2001.07 – 2005.03</span></div>
+          <div class="date"><span class="en">Jul 2001 – Jul 2004</span><span class="ko">2001.07 – 2004.07</span></div>
           <figure class="job-visual">
             <img src="./career-hanaa-system.png" alt="Engineers coordinating a network equipment R&D project and production transfer" data-alt-en="Engineers coordinating a network equipment R&D project and production transfer" data-alt-ko="네트워크 장비 연구개발 프로젝트와 생산 이관을 준비하는 엔지니어들" loading="lazy" decoding="async">
           </figure>
           <div>
             <h3><span class="en">Hanaa System</span><span class="ko">한아시스템</span></h3>
-            <div class="role"><span class="en">R&amp;D Associate · Project Management &amp; Planning</span><span class="ko">연구소 대리 · R&amp;D 과제관리 및 기획</span></div>
+            <div class="role"><span class="en">Manager, R&amp;D Planning &amp; Support Team · Project Management &amp; Planning</span><span class="ko">연구기획·지원팀 과장 · R&amp;D 과제관리 및 기획</span></div>
             <ul>
-              <li><span class="en">Coordinated joint development with overseas technology partners and managed project schedules and production transfer.</span><span class="ko">해외 기술 제휴사와 공동개발 조정, 프로젝트 일정 및 양산 이관 관리</span></li>
+              <li><span class="en">Supported R&amp;D at a maker of SOHO and telco network equipment, and coordinated joint development with technology partners in Taiwan and elsewhere.</span><span class="ko">SOHO·TELCO용 네트워크 장비 업체 연구소에서 연구지원, 해외(대만 등) 기술 제휴사와 공동개발 코디네이터</span></li>
+              <li><span class="en">Managed development project schedules and production transfer.</span><span class="ko">개발 프로젝트 일정 관리 및 양산 업무 이관</span></li>
             </ul>
           </div>
         </article>
@@ -306,10 +366,12 @@
             <img src="./career-i-teck-sydney.png" alt="1990s Sydney internet cafe with CRT computers and network installation work" data-alt-en="1990s Sydney internet cafe with CRT computers and network installation work" data-alt-ko="1990년대 시드니 인터넷 카페의 CRT 컴퓨터와 네트워크 설치 작업" loading="lazy" decoding="async">
           </figure>
           <div>
-            <h3>i-teckcommunication</h3>
-            <div class="role"><span class="en">Technical Support Supervisor · Sydney, Australia</span><span class="ko">기술지원팀 주임·계장 · 호주 시드니</span></div>
+            <h3>i-Teck Communication</h3>
+            <div class="role"><span class="en">Assistant Manager, PC &amp; Server Administration · Sydney, Australia</span><span class="ko">PC·서버 관리총괄 대리 · 호주 시드니</span></div>
             <ul>
-              <li><span class="en">Supported internet cafe setup and operations, PC assembly and repair, and small-network projects.</span><span class="ko">인터넷 카페 구축·운영 지원, PC 조립·수리 및 소규모 네트워크 지원</span></li>
+              <li><span class="en">Set up an early internet cafe for the Korean community.</span><span class="ko">초기 인터넷 카페 구축 (한인 업체)</span></li>
+              <li><span class="en">Assembled, sold, repaired and maintained notebooks and desktop PCs for Korean residents and students.</span><span class="ko">교민·유학생 대상 노트북·데스크탑 PC 조립, 판매, 수리, 유지보수</span></li>
+              <li><span class="en">Built small-company networks and supported troubleshooting.</span><span class="ko">소규모 회사 네트워크 구축 및 장애 해결 지원</span></li>
             </ul>
           </div>
         </article>
@@ -321,8 +383,9 @@
       <div class="grid">
         <div class="panel">
           <h3><span class="en">Education</span><span class="ko">학력</span></h3>
+          <p><strong><span class="en">AI &amp; Data Engineering (transfer)</span><span class="ko">AIㆍ데이터공학부 (편입)</span></strong><br><span class="en">Korea National Open University</span><span class="ko">한국방송통신대학교</span> · <span class="en">Enrolled, Mar 2026 – Feb 2029</span><span class="ko">재학중 (2026.03 – 2029.02)</span></p>
           <p><strong>IT Network Security, Advanced Diploma</strong><br>TAFE Meadowbank, NSW, Australia · 2018</p>
-          <p><strong><span class="en">Electrical Engineering</span><span class="ko">전자공학과</span></strong><br><span class="en">Dong-Eui University</span><span class="ko">동의대학교</span> · 1998</p>
+          <p><strong><span class="en">Electrical Engineering</span><span class="ko">전자공학과</span></strong><br><span class="en">Dong-Eui University</span><span class="ko">동의대학교</span> · 1991 – 1998</p>
         </div>
         <div class="panel">
           <h3><span class="en">Core Capabilities</span><span class="ko">핵심 역량</span></h3>
@@ -330,13 +393,19 @@
           <p><span class="en">CMS, set-top box and digital signage integration</span><span class="ko">CMS·셋톱박스·디지털 사이니지 연동</span></p>
           <p><span class="en">Embedded systems, firmware and hardware validation</span><span class="ko">임베디드 시스템·펌웨어·하드웨어 검증</span></p>
           <p><span class="en">Field technical support, troubleshooting and maintenance</span><span class="ko">현장 기술지원·장애 분석·유지보수</span></p>
+          <p><span class="en">Overseas buyer development and technical communication in English</span><span class="ko">해외 바이어 개발 및 영어 기술 커뮤니케이션</span></p>
         </div>
         <div class="panel">
           <h3><span class="en">Certification &amp; Languages</span><span class="ko">자격 및 언어</span></h3>
-          <p><span class="en">Wireless Equipment Engineer certification</span><span class="ko">무선설비기사</span></p>
+          <p><span class="en">Wireless Equipment Engineer certification (1997)</span><span class="ko">무선설비기사 (1997)</span></p>
+          <p><span class="en">Driver's license</span><span class="ko">자동차운전면허</span></p>
           <p><span class="en">Business conversation in English</span><span class="ko">영어 비즈니스 회화 가능</span></p>
         </div>
         <div class="panel">
+          <h3><span class="en">Activities</span><span class="ko">대외활동</span></h3>
+          <p><strong><span class="en">Seoul Metropolitan Office of Education</span><span class="ko">서울특별시교육청</span></strong><br><span class="en">Appointed external technical expert on the evaluation committee for an LED information display purchase (Oct 2026).</span><span class="ko">LED 안내전광판 구매 외부심사위원 위촉 (2026.10) — 전광판 구매 심사에 외부 기술 전문가로 참여</span></p>
+        </div>
+        <div class="panel wide">
           <h3><span class="en">How I Work</span><span class="ko">업무 방식</span></h3>
           <p><span class="en">I connect the full delivery cycle—from planning and development through installation, operations and after-sales support—and value close collaboration between field teams and engineers.</span><span class="ko">기획·개발·설치·운영·사후관리까지 전 과정을 연결하고, 현장과 기술팀 사이의 협업을 중시합니다.</span></p>
         </div>
@@ -360,11 +429,11 @@
     const languageCopy = {
       en: {
         title: 'B.D. Jeon | Technology Profile',
-        description: 'Technology profile of B.D. Jeon, with 27+ years of experience across networks, communications, embedded systems and technical operations.'
+        description: 'Technology profile of B.D. Jeon, with 26+ years of experience across networks, communications, embedded systems and technical operations.'
       },
       ko: {
         title: '전병도 | 기술 프로필',
-        description: '네트워크·통신·임베디드 시스템 분야에서 27년 이상의 실무 경험을 쌓아온 전병도의 기술 프로필입니다.'
+        description: '네트워크·통신·임베디드 시스템 분야에서 26년 이상의 실무 경험을 쌓아온 전병도의 기술 프로필입니다.'
       }
     };
     function setLanguage(language) {
