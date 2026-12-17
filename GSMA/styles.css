@@ -64,6 +64,7 @@ h3 small { color: var(--muted); font-weight: 600; font-size: .8rem; margin-left:
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .grid2 > .panel, .grid3 > .panel { margin-bottom: 0; }
 .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 18px; }
+.grid3.four { grid-template-columns: repeat(2, 1fr); }
 .grid2 + .panel { margin-top: 18px; }
 ul, ol { padding-left: 20px; margin: 0; }
 li { margin: 3px 0; }
