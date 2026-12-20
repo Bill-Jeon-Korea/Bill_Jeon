@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GSMA 3D 스윙 뷰어 (프로토타입)</title>
+  <meta name="description" content="프로 골퍼 4명의 스윙을 3D 일러스트 인물로 재생하고 마우스로 돌려 보는 GSMA 3D 뷰어 1단계 프로토타입">
+  <link rel="stylesheet" href="viewer.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="../">GSMA <small>3D 스윙 뷰어 · 1단계 프로토타입</small></a>
+    <a class="back" href="../#demo">← 분석 결과 데모</a>
+  </header>
+
+  <main class="layout">
+    <section class="stage" aria-label="3D 스윙 화면">
+      <canvas id="cv"></canvas>
+      <div class="hud">
+        <div id="hudName" class="hud-name"></div>
+        <div id="hudPhase" class="hud-phase"></div>
+      </div>
+      <div class="hint" id="hint">드래그: 회전 · 휠/두 손가락: 확대 · 오른쪽 드래그/Shift+드래그: 이동 · 더블클릭: 시점 초기화</div>
+      <div class="views" role="group" aria-label="시점">
+        <button data-view="front" class="on">정면</button>
+        <button data-view="dtl">후방(타깃 방향)</button>
+        <button data-view="side">측면</button>
+        <button data-view="top">위</button>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <h2>선수</h2>
+      <div id="players" class="players"></div>
+
+      <h2>인물 모델</h2>
+      <div class="seg" id="modelSeg" role="group" aria-label="인물 모델">
+        <button data-model="auto" class="on">선수 성별 자동</button>
+        <button data-model="male">Male golfer</button>
+        <button data-model="female">Female golfer</button>
+      </div>
+
+      <h2>재생</h2>
+      <div class="row">
+        <button id="play" class="primary wide">⏸ 일시정지</button>
+      </div>
+      <div class="row">
+        <label for="speed">속도</label>
+        <div class="seg small" id="speedSeg" role="group" aria-label="재생 속도">
+          <button data-speed="0.1">0.1x</button>
+          <button data-speed="0.25" class="on">0.25x</button>
+          <button data-speed="0.5">0.5x</button>
+          <button data-speed="1">실제 속도</button>
+        </div>
+      </div>
+      <div class="row">
+        <input id="scrub" type="range" min="0" max="100" step="0.01" value="0" aria-label="프레임">
+      </div>
+      <div class="small" id="frameInfo"></div>
+
+      <h2>단계로 이동 (P0~P13)</h2>
+      <div id="phases" class="phases"></div>
+
+      <h2>표시</h2>
+      <label class="chk"><input type="checkbox" id="optTrail" checked> 클럽헤드 궤적</label>
+      <label class="chk"><input type="checkbox" id="optSkel"> 관절 스켈레톤 겹쳐 보기</label>
+      <label class="chk"><input type="checkbox" id="optBody" checked> 인물 모델</label>
+      <label class="chk"><input type="checkbox" id="optRotate"> 자동 회전</label>
+
+      <details class="about">
+        <summary>이 화면은 어떻게 만들었나요?</summary>
+        <p>GSMA 엔진(v<span id="ver"></span>)이 영상의 매 프레임에서 구한 MediaPipe Pose 33개 관절의 3D 좌표(world landmarks)를
+          그대로 사용합니다. 뼈 길이를 스윙 전체 중앙값으로 고정하고 깊이(Z)를 한 번 더 평활해 흔들림을 줄였고,
+          골반의 좌우·상하 이동은 영상 속 골반 위치에서 환산했습니다.</p>
+        <p>클럽은 포즈 모델이 추적하지 않으므로, 엔진이 영상에서 추적한 샤프트 각도를 쓰고 깊이는
+          스윙 평면(수직에서 35°)을 가정해 추정했습니다.</p>
+        <p><b>한계:</b> 정면 카메라 한 대로 찍은 영상이라 앞뒤 깊이는 추정값입니다. 후방·위 시점에서는 몸이 약간
+          납작하거나 비틀려 보일 수 있습니다. 인물은 관절 위치에 맞춰 원기둥·구로 만든 단순 일러스트 모델이며,
+          첨부 이미지 같은 정교한 인물은 2단계(리깅된 3D 인물 모델)에서 다룹니다.</p>
+      </details>
+    </aside>
+  </main>
+
+  <script src="three.min.js"></script>
+  <script src="swings.js"></script>
+  <script src="viewer.js"></script>
+</body>
+</html>
