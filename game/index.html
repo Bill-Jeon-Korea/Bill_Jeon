@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>우리가족 마크게임</title>
+<meta name="claude:search" content="브라우저에서 바로 하는 한국어 3D 블록 게임. 로그인 화면에서 아부지, 엄니, 배림이, 똘이 중 한 명을 고르면 작업실, 교실과 학원, 방, 부대로 꾸민 자기 정사각형 공간 한가운데에서 시작한다. 가전 수리, 수업, 요리, 철책 확인 같은 일을 마치고 식구를 도운 뒤 가운데 밥상에서 함께 저녁을 먹는다. 복셀 풍의 3인칭 코미디 어드벤처.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@500;700;900&display=swap">
+<style>
+/* 노란 전단지 + 블록 세상. 파랑은 행동, 빨강은 위험 */
+:root{color-scheme:light;--y:#ffd21f;--y2:#ffe778;--ink:#17171a;--b:#1746d1;--r:#d81e26;--h:'Black Han Sans','Noto Sans KR',sans-serif}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:#8fd0ff;color:var(--ink);font:700 15px/1.45 'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#view{position:fixed;inset:0;touch-action:none;display:block;width:100%;height:100%}
+h1,h2,p{margin:0}h1,h2{font-family:var(--h);font-weight:400;line-height:1.08}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border:3px solid var(--ink);border-radius:4px;background:#fff;padding:8px 16px;box-shadow:0 4px 0 var(--ink);touch-action:manipulation}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+button:focus-visible{outline:4px solid var(--b);outline-offset:2px}
+.go{background:var(--b);color:#fff;font-weight:900}
+.pan{background:#fff;border:3px solid var(--ink);border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+#hud{position:fixed;inset:10px;pointer-events:none}
+#stat{position:absolute;left:0;top:0;width:210px;padding:8px 11px 10px}
+#stat .t{display:flex;justify-content:space-between;align-items:baseline;font:22px/1.2 var(--h)}
+#stat .t{gap:6px;white-space:nowrap}#cash{display:flex;justify-content:space-between;align-items:baseline}#cash span{font-size:13px;color:var(--ink)}
+#stat .t span{font:700 14px/1 'Noto Sans KR',sans-serif}
+#cash{font-weight:900;font-size:19px;font-variant-numeric:tabular-nums;white-space:nowrap}#cash.neg{color:var(--r)}
+.g{display:grid;grid-template-columns:46px 1fr;gap:6px;align-items:center;font-size:13px;margin-top:3px}
+.g u{height:11px;border:2px solid var(--ink);background:#ececE8;display:block}.g s{display:block;height:100%;background:var(--b)}
+.g.lat s{background:#9a5b2c}.g.hp s{background:#2f9e5a}
+#right{position:absolute;right:0;top:0;width:168px;display:grid;gap:7px;justify-items:end}
+#map{width:132px;height:132px;padding:0;display:block}
+#right .b{display:flex;gap:7px;pointer-events:auto}#right .b button{min-height:38px;padding:3px 11px;font-size:14px}
+#quest{position:absolute;left:50%;top:0;transform:translateX(-50%);background:var(--y);padding:7px 16px;text-align:center;max-width:calc(100% - 440px);font-size:16px}
+#quest del{opacity:.55}#cash{font-size:16px!important}
+#quest small{display:block;font-size:13px;font-weight:500}
+#pops{position:absolute;left:0;top:178px;display:grid;gap:4px;justify-items:start}
+#pops b{background:var(--ink);color:#fff;padding:2px 9px;font-size:14px;animation:pop 2.4s both}#pops b.bad{background:var(--r)}
+@keyframes pop{0%{opacity:0;transform:translateX(-14px)}8%,80%{opacity:1;transform:none}100%{opacity:0}}
+#msg{position:absolute;left:50%;bottom:62px;transform:translateX(-50%);width:min(560px,100%);padding:9px 14px;font-size:17px;line-height:1.45}
+#msg b{color:var(--b);margin-right:6px}
+#use{position:absolute;left:50%;bottom:0;transform:translateX(-50%);pointer-events:auto;background:var(--y);white-space:nowrap;font-size:16px}
+#keys{position:absolute;left:0;bottom:0;color:#fff;background:#17171acc;padding:6px 11px;font-size:13px;line-height:1.6;font-weight:500}
+#keys b{color:var(--y)}
+#out{position:absolute;left:0;bottom:44px;pointer-events:auto;font-size:15px;padding:4px 13px;min-height:40px}#out b{color:var(--r);margin-right:5px}
+@media(max-width:900px){body:not(.touch) #msg{bottom:96px}body:not(.touch) #use{bottom:42px}}
+.touch #out{bottom:156px;min-height:44px}.touch #out b{display:none}
+#stick{position:absolute;left:8px;bottom:14px;width:128px;height:128px;border-radius:50%;background:#ffffff77;border:3px solid var(--ink);display:none}
+#stick i{position:absolute;left:36px;top:36px;width:50px;height:50px;border-radius:50%;background:var(--y);border:3px solid var(--ink)}
+#pad{position:absolute;right:0;bottom:8px;display:none;grid-template-columns:74px 74px;gap:9px;pointer-events:auto}
+#pad button{height:66px;padding:0;font-size:16px;touch-action:none}
+.touch #stick{display:block}.touch #pad{display:grid}.touch #keys{display:none}
+.touch #msg{bottom:226px}.touch #use{bottom:170px}
+@media(max-width:860px){#quest{max-width:calc(100% - 390px)}#stat{width:190px}#right{width:140px}#map{width:112px;height:112px}}
+@media(max-width:620px){#quest{top:auto;left:0;right:0;bottom:auto;transform:none;max-width:none;top:166px;padding:5px 10px;font-size:15px}#stat{width:184px}#right{width:132px}#map{width:108px;height:108px}#pops{top:232px}#msg{font-size:15px}}
+@media(max-height:480px){.touch #out{bottom:auto;top:112px}#title{padding-block:8px}#title h1{font-size:44px}#title p{margin:7px 0 9px;font-size:15px}#title small{margin-top:9px}#msg{width:min(420px,46vw)}.touch #msg{bottom:60px}.touch #use{bottom:4px}#pad button{height:52px}}
+
+.over{position:fixed;inset:0;display:grid;padding:22px;overflow:auto}
+#title{align-content:center;justify-items:start;background:linear-gradient(90deg,#ffd21f 0 42%,#ffd21f00 42%);padding-left:max(5vw,22px)}
+#title h1{font-size:clamp(56px,10vw,120px);line-height:.98}
+#title p{font-size:18px;max-width:17em;margin:14px 0 18px;background:#fff;border:3px solid var(--ink);padding:9px 13px}
+#title .btns{display:flex;gap:12px;flex-wrap:wrap}#title .btns button{font-size:20px;padding:11px 26px}
+#title small{margin-top:18px;background:#17171acc;color:#fff;padding:3px 9px;font-weight:500;font-size:13px}
+@media(max-width:620px){#title{align-content:space-between;background:linear-gradient(#ffd21f 0 40%,#ffd21f00 40%)}}
+#login{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:16px;pointer-events:none}
+#login h2{background:var(--y);border:3px solid var(--ink);font-size:clamp(25px,4vw,38px);padding:9px 20px 7px}
+#login .pan{pointer-events:auto;width:min(900px,100%);padding:12px 14px 16px}
+#who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+#who button{box-shadow:none;padding:9px 8px;line-height:1.3}#who button:active{transform:none}
+#who b{display:block;font:400 25px/1.1 var(--h)}#who span{font-size:13px;font-weight:500}
+#who [aria-pressed=true]{background:var(--b);color:#fff}
+#info{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:12px 2px;font-size:15px;min-height:76px;align-content:start}#info dt{font-weight:900}#info dd{margin:0;font-weight:500}
+#login .btns{display:flex;gap:12px;flex-wrap:wrap}#login .btns button{font-size:18px}
+@media(max-width:620px){#who{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#who button{padding:6px}#who b{font-size:21px}#who span{font-size:12.5px}#info{font-size:14px;min-height:104px;margin:9px 2px}}
+@media(max-height:480px){#login{padding:8px}#login h2{font-size:20px;padding:4px 14px}#who span{display:none}#info{min-height:0;font-size:13px;margin:6px 2px}#login .pan{padding:8px 10px 10px}}
+#aim{position:fixed;left:50%;top:50%;width:34px;height:34px;margin:-17px;pointer-events:none;background:linear-gradient(#fff,#fff) center/3px 100% no-repeat,linear-gradient(#fff,#fff) center/100% 3px no-repeat;filter:drop-shadow(0 0 1px #000)}
+#help,#quit{place-items:center;background:#17171a99}#quit .card{width:min(460px,100%)}#quit p{font-weight:500}
+#end{place-items:end center;padding:16px}
+#end .card{padding:14px 18px}#end .card h2{font-size:clamp(26px,4vw,38px)}
+@media(min-width:761px){#end{place-items:center start;padding-left:5vw}#end .card{width:min(440px,42vw)}}
+.card{width:min(620px,100%);padding:20px 22px;background:#fff;border:4px solid var(--ink);border-radius:4px}
+.card h2{font-size:clamp(28px,5vw,42px);margin-bottom:8px}
+.card ul{margin:10px 0 16px;padding:0;list-style:none;font-weight:500}.card li{padding:6px 0;border-top:2px solid #e6e6e2}.card li b{font-weight:900}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:12px 0}.card dd{margin:0;font-weight:500}
+.card .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.card kbd{font:900 14px/1 'Noto Sans KR',sans-serif;background:var(--y2);border:2px solid var(--ink);border-radius:3px;padding:1px 6px}
+#fail{place-items:center;background:var(--y);font-size:18px;text-align:center}
+</style>
+</head>
+<body>
+<canvas id="view" aria-label="3D 블록 마을"></canvas>
+
+<div id="hud" hidden>
+  <div id="stat" class="pan">
+    <div class="t"><b id="day" style="font-weight:400"></b><span id="clk"></span></div>
+    <div id="cash"></div><div id="bars"></div>
+  </div>
+  <div id="quest" class="pan" aria-live="polite"></div>
+  <div id="right"><canvas id="map" class="pan" width="216" height="216" aria-label="지도"></canvas>
+    <div class="b"><button id="snd">소리 켬</button><button id="hlp">도움</button></div></div>
+  <div id="pops"></div>
+  <div id="msg" class="pan" aria-live="polite" hidden></div>
+  <button id="use" hidden></button>
+  <button id="out"><b>ESC</b> 스테이지 종료</button>
+  <div id="keys"><b>WASD</b> 이동 <b>스페이스</b> 점프 <b>F</b> 치기 <b>R</b> 블록 놓기 <b>E</b> 사용 <b>Q</b> 필살기 <b>드래그</b> 시점</div>
+  <div id="stick"><i></i></div>
+  <div id="pad"><button id="bQ">라떼</button><button id="bR">블록</button><button id="bF" style="background:#d81e26;color:#fff">치기</button><button id="bJ" class="go">점프</button></div>
+</div>
+
+<main class="over" id="title">
+  <h1>우리가족<br>마크게임</h1>
+  <p>아부지, 엄니, 배림이, 똘이. 맞붙은 네 공간에서 네 식구가 보내는 시끌벅적한 하루.</p>
+  <div class="btns"><button class="go" id="start">로그인</button></div>
+  <small>한 사람당 약 10분. 저녁은 가족 밥상에서.</small>
+</main>
+
+<div id="aim" hidden></div>
+<div id="login" hidden>
+  <h2>누구로 로그인할까요?</h2>
+  <div class="pan"><div id="who" role="group" aria-label="캐릭터 선택"></div><dl id="info" aria-live="polite"></dl>
+    <div class="btns"><button class="go" id="in"></button><button id="cont" hidden></button></div></div>
+</div>
+
+<div class="over" id="help" hidden><div class="card">
+  <h2>오늘 하루 보내는 법</h2>
+  <ul>
+    <li><b>내 공간의 일</b>부터 마치세요. 노란 빛기둥이 다음 할 일을 가리킵니다.</li>
+    <li>네 공간은 모두 이어져 있습니다. 다른 식구의 공간에서 일을 <b>두 번씩</b> 도와주면 음식이 하나씩 차려집니다.</li>
+    <li>음식 네 가지가 모이면 한가운데 <b>가족 밥상</b>에서 저녁을 먹습니다.</li>
+    <li><b>말썽꾼</b>(버그, 졸음 요정, 오타, 모기떼)은 가까이서 소리쳐 쫓아내세요. 배림이는 멀리서도 맞힙니다.</li>
+    <li>고장 난 가전과 조는 학생은 <b>치기</b>로, 나머지는 <b>사용</b>으로 해결합니다. 블록은 쌓고 올라가는 발판입니다.</li>
+  </ul>
+  <p id="hk"><kbd>WASD</kbd> 이동 <kbd>스페이스</kbd> 점프 <kbd>F</kbd> 치기 <kbd>R</kbd> 블록 <kbd>E</kbd> 사용 <kbd>Q</kbd> 필살기, <kbd>P</kbd> 도움말, <kbd>ESC</kbd> 스테이지 종료, 화면을 끌면 시점 회전</p>
+  <div class="btns"><button class="go" id="resume">계속하기</button></div>
+</div></div>
+
+<div class="over" id="quit" hidden><div class="card" role="dialog" aria-labelledby="qt">
+  <h2 id="qt">스테이지를 끝낼까요?</h2>
+  <p>메인 화면으로 돌아갑니다. 지금까지 한 일은 저장되며, 같은 캐릭터로 다시 로그인하면 이어서 할 수 있습니다.</p>
+  <div class="btns"><button class="go" id="qgo">메인 화면으로</button><button id="qstay">계속하기</button></div>
+</div></div>
+
+<div class="over" id="end" hidden><div class="card" id="endc"></div></div>
+<div class="over" id="fail" hidden><p>이 브라우저에서는 3D 화면을 열 수 없습니다. 최신 크롬이나 엣지에서 다시 열어 주세요.</p></div>
+
+<script src="three.min.js"></script>
+<script src="family.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
