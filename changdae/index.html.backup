@@ -1,0 +1,114 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>홈 | CHANGDAE</title><meta name="description" content="홈 — CHANGDAE machinery">
+ <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/process-banner.css"></head><body><a class="skip" href="#content">본문 바로가기</a>
+ <header class="header"><div class="header-inner">
+ <a class="brand" href="index.html" aria-label="창대 홈"><span class="mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M29 9H16L7 20l9 11h13l-5-7h-7l-4-4 4-4h7z" fill="currentColor"/><path d="M31 9l-6 7h7l-6 8h7l-6 7" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg></span><span class="brand-text"><strong>창대</strong><small>CHANGDAE · MACHINERY</small></span></a>
+ <nav id="nav" aria-label="주 메뉴"><a href="index.html" aria-current=page>홈</a><a href="company.html" >회사소개</a><a href="products.html" >제품소개</a><a href="resources.html" >기술자료</a><a href="contact.html" >문의하기</a></nav>
+ <div class="header-actions"><a class="lang" href="en/index.html" lang="en" aria-label="English">EN <span aria-hidden="true">↗</span></a>
+ <button class="menu" type="button" aria-expanded="false" aria-controls="nav">메뉴 <span>☰</span></button></div>
+ </div></header><main id="content"><section class="hero"><div class="hero-inner wrap"><div class="hero-copy"><div class="eyebrow"><i></i> CHANGDAE MACHINERY</div>
+ <h1>파이프 가공의<br>기술과 설비</h1>
+ <p>파이프·와이어 가공 설비부터 벤딩 금형, 설치와 기술 지원까지 창대가 함께합니다.</p>
+ <div class="hero-actions"><a class="primary" href="products.html">제품 둘러보기</a><a class="secondary" href="company.html">회사소개</a></div></div>
+ <div class="hero-visual process-banner">
+ <div class="visual-top"><span>PIPE PROCESS / 01–02</span><span class="live-dot" aria-hidden="true"></span></div>
+ <svg class="process-drawing" viewBox="0 0 560 330" role="img" aria-labelledby="process-title process-desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="process-title">파이프 가공 과정</title>
+  <desc id="process-desc">파이프가 금형을 따라 구부러지고 원형 톱날로 절단되는 과정을 반복해서 보여줍니다.</desc>
+  <defs>
+    <pattern id="process-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#80c7cb" stroke-opacity=".12" stroke-width="1"/></pattern>
+    <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c8e0e4"/><stop offset=".28" stop-color="#f5ffff"/><stop offset=".52" stop-color="#91adb7"/><stop offset=".78" stop-color="#496574"/><stop offset="1" stop-color="#a9c2ca"/></linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#668994"/><stop offset=".5" stop-color="#294a5b"/><stop offset="1" stop-color="#152e3e"/></linearGradient>
+    <radialGradient id="die"><stop stop-color="#688a95"/><stop offset=".62" stop-color="#375867"/><stop offset=".66" stop-color="#91aeb4"/><stop offset=".73" stop-color="#345562"/><stop offset="1" stop-color="#203c4c"/></radialGradient>
+    <linearGradient id="blade" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ebf5f6"/><stop offset=".45" stop-color="#88a8b4"/><stop offset=".7" stop-color="#d4e6e9"/><stop offset="1" stop-color="#577681"/></linearGradient>
+    <filter id="pipe-shadow" x="-20%" y="-30%" width="140%" height="170%"><feGaussianBlur stdDeviation="4"/></filter>
+  </defs>
+  <rect width="560" height="330" fill="#102b39"/>
+  <rect width="560" height="330" fill="url(#process-grid)"/>
+  <g stroke="#81bec5" stroke-opacity=".42" fill="none" stroke-width="1">
+    <path d="M18 37V18h19M523 18h19v19M18 293v19h19M523 312h19v-19"/>
+    <path d="M44 296H516M50 289v14M510 289v14" stroke-dasharray="4 4"/>
+  </g>
+  <g class="bend-scene">
+    <g stroke="#6e9aa4" stroke-opacity=".55" stroke-width="1" fill="none">
+      <path d="M95 263v17M230 263v17M95 274h135M95 270v8M230 270v8"/>
+      <path d="M230 62v205M143 163h175" stroke-dasharray="4 6"/>
+      <path d="M230 81a83 83 0 0 1 83 82" stroke-dasharray="3 5"/>
+    </g>
+    <g>
+      <path d="M65 263h390l17 13H51z" fill="url(#metal)" stroke="#597482"/>
+      <path d="M51 276h421v11H51z" fill="#193746" stroke="#486473"/>
+      <circle cx="230" cy="163" r="67" fill="url(#die)" stroke="#7796a1" stroke-width="2"/>
+      <circle cx="230" cy="163" r="50" fill="none" stroke="#8ca6ae" stroke-opacity=".5"/>
+      <circle cx="230" cy="163" r="18" fill="#183643" stroke="#8ca6ae" stroke-width="2"/>
+      <path d="M222 155h16v16h-16z" fill="#6c8d98" transform="rotate(45 230 163)"/>
+      <path d="M75 230h49v33H75z" fill="url(#metal)" stroke="#75929c"/>
+      <path d="M80 224h38v12H80z" fill="#668590"/>
+    </g>
+    <g class="bend-pipe" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path class="bend-shadow" d="M95 246H415" stroke="#071722" stroke-width="38" opacity=".6" transform="translate(0 7)" filter="url(#pipe-shadow)"/>
+      <path class="bend-edge" d="M95 246H415" stroke="#496574" stroke-width="32"/>
+      <path class="bend-steel" d="M95 246H415" stroke="#a4bbc2" stroke-width="27"/>
+      <path class="bend-light" d="M95 246H415" stroke="#e7f5f5" stroke-width="10" opacity=".8" transform="translate(-2 -5)"/>
+    </g>
+    <g class="bend-end" transform="translate(415 246)">
+      <ellipse rx="6" ry="14" fill="#9eb7bf" stroke="#d4e6e8" stroke-width="1.5"/>
+      <ellipse rx="3.5" ry="10" fill="#18313e"/>
+    </g>
+    <g fill="#85b8c0" font-family="Arial,sans-serif" font-size="10" letter-spacing="1.4">
+      <text x="29" y="51">BEND DIE</text><path d="M88 48h92l27 53" stroke="#85b8c0" stroke-opacity=".65" fill="none"/>
+    </g>
+  </g>
+  <g class="cut-scene" opacity="0">
+    <g stroke="#6e9aa4" stroke-opacity=".55" fill="none" stroke-width="1">
+      <path d="M300 35v249M64 239h430" stroke-dasharray="4 6"/>
+      <path d="M82 256v20M476 256v20M82 270h394M82 266v8M476 266v8"/>
+    </g>
+    <path d="M60 263h421l17 13H46z" fill="url(#metal)" stroke="#597482"/>
+    <path d="M46 276h452v11H46z" fill="#193746" stroke="#486473"/>
+    <g fill="url(#metal)" stroke="#75929c"><path d="M105 219h49v44h-49z"/><path d="M408 219h49v44h-49z"/></g>
+    <g class="cut-left" fill="none" stroke-linecap="butt">
+      <path d="M78 208H299" stroke="#496574" stroke-width="32"/>
+      <path d="M78 208H299" stroke="#a4bbc2" stroke-width="27"/>
+      <path d="M78 203H299" stroke="#e7f5f5" stroke-width="10" opacity=".8"/>
+      <ellipse cx="78" cy="208" rx="6" ry="14" fill="#9eb7bf" stroke="#d4e6e8" stroke-width="1.5"/>
+      <ellipse cx="78" cy="208" rx="3.5" ry="10" fill="#18313e"/>
+    </g>
+    <g class="cut-right" fill="none" stroke-linecap="butt">
+      <path d="M301 208H480" stroke="#496574" stroke-width="32"/>
+      <path d="M301 208H480" stroke="#a4bbc2" stroke-width="27"/>
+      <path d="M301 203H480" stroke="#e7f5f5" stroke-width="10" opacity=".8"/>
+      <ellipse cx="480" cy="208" rx="6" ry="14" fill="#9eb7bf" stroke="#d4e6e8" stroke-width="1.5"/>
+      <ellipse cx="480" cy="208" rx="3.5" ry="10" fill="#18313e"/>
+    </g>
+    <g class="saw-assembly" transform="translate(300 84)">
+      <path d="M-15-84h30v65h-30z" fill="url(#metal)" stroke="#73939e"/>
+      <g class="saw-spin">
+        <polygon class="saw-teeth" fill="url(#blade)" stroke="#c7dce1" stroke-width="1"/>
+        <circle r="34" fill="none" stroke="#698994" stroke-width="1.5"/>
+        <circle r="11" fill="#284754" stroke="#d4e6e8" stroke-width="2"/>
+        <path d="M-5-5h10v10H-5z" fill="#799ba5" transform="rotate(45)"/>
+      </g>
+    </g>
+    <g class="sparks" stroke="#ffc36a" stroke-linecap="round" stroke-width="2" opacity="0"></g>
+    <g fill="#85b8c0" font-family="Arial,sans-serif" font-size="10" letter-spacing="1.4">
+      <text x="29" y="51">CUTTING BLADE</text><path d="M123 48h95l39 34" stroke="#85b8c0" stroke-opacity=".65" fill="none"/>
+    </g>
+  </g>
+</svg>
+
+ <div class="visual-bottom"><div class="process-status"><small>가공 시뮬레이션</small><strong>파이프 벤딩</strong></div>
+ <button class="process-control" type="button" aria-label="일시정지">일시정지</button></div>
+ <div class="process-progress" aria-hidden="true"><span></span></div></div></div></section>
+ <section class="section wrap"><div class="section-head"><div><div class="eyebrow"><i></i> PRODUCTS</div><h2>제품 분야</h2></div>
+ <a class="text-link" href="products.html">전체 제품 보기 ↗</a></div><div class="cards"><a class="card" href="product-bending.html"><div class="card-image"><img class="" src="assets/f6731e482c59e7b3.webp" alt="파이프 벤딩" loading="lazy" decoding="async"></div><div class="card-body"><span class="card-name">파이프 벤딩</span><span class="arrow" aria-hidden="true">↗</span><p>파이프 벤딩 설비와 CNC 벤딩 머신</p></div></a><a class="card" href="product-cutting.html"><div class="card-image"><img class="" src="assets/c8b81a4339c0b277.webp" alt="파이프 컷팅" loading="lazy" decoding="async"></div><div class="card-body"><span class="card-name">파이프 컷팅</span><span class="arrow" aria-hidden="true">↗</span><p>파이프 절단 설비</p></div></a><a class="card" href="product-forming.html"><div class="card-image"><img class="" src="assets/f68d80412bc742ea.webp" alt="파이프 포밍" loading="lazy" decoding="async"></div><div class="card-body"><span class="card-name">파이프 포밍</span><span class="arrow" aria-hidden="true">↗</span><p>파이프 성형 설비</p></div></a><a class="card" href="product-hydro_bending.html"><div class="card-image"><img class="" src="assets/762301b0d513b635.webp" alt="하이드로 벤딩" loading="lazy" decoding="async"></div><div class="card-body"><span class="card-name">하이드로 벤딩</span><span class="arrow" aria-hidden="true">↗</span><p>하이드로 벤딩 설비</p></div></a></div></section>
+ <section class="feature"><div class="wrap feature-inner"><div class="feature-image"><img class="" src="assets/9b193475612e0e6c.webp" alt="창대 회사 사진" loading="lazy" decoding="async"></div>
+ <div><div class="eyebrow"><i></i> COMPANY</div><h2>1989년 창사</h2>
+ <p>창대는 파이프 및 와이어 가공 설비를 수입·판매하고 벤딩 금형을 개발·제작해 왔습니다. 기술팀이 설치, 시운전, 교육 및 A/S를 지원합니다.</p>
+ <a class="text-link" href="company.html">회사소개 보기 ↗</a></div></div></section>
+ <section class="section wrap"><div class="section-head"><div><div class="eyebrow"><i></i> RESOURCES</div><h2>기술자료</h2></div></div>
+ <div class="quick-grid"><a class="quick" href="resource-tooling.html">벤딩 툴 자료 ↗</a><a class="quick" href="resource-manual.html">매뉴얼 ↗</a><a class="quick" href="resource-catalog_comco.html">COMCO 카탈로그 ↗</a><a class="quick" href="resource-catalog_ylm.html">YLM 카탈로그 ↗</a><a class="quick" href="resource-applications.html">제품 적용 예 ↗</a><a class="quick" href="resource-checklist.html">장비 점검표 ↗</a></div></section></main><footer><div class="foot-inner"><div><strong>(주)창대무역</strong><p>파이프·와이어 가공 설비 및 벤딩 금형</p></div>
+ <div class="foot-links"><a class="" href="company.html">회사소개</a><a class="" href="contact.html">연락처</a><a class="" href="sitemap.html">사이트맵</a></div></div>
+ <div class="foot-bottom">© CHANGDAE <span>기존 홈페이지 자료 기반 임시 사이트</span></div></footer>
+ <dialog id="viewer"><div class="viewer-head"><span id="viewer-label"></span><button type="button" id="close-viewer" aria-label="닫기">×</button></div><img id="viewer-img" alt=""></dialog>
+ <script src="assets/site.js" defer></script><script src="assets/process-banner.js" defer></script></body></html>
