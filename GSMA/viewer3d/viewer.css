@@ -19,7 +19,7 @@ body {
 #cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
 #cv.drag { cursor: grabbing; }
 .hud { position: absolute; left: 16px; top: 14px; pointer-events: none; }
-.hud-name { font-weight: 850; font-size: 1.25rem; }
+.hud-name { background: rgba(255,255,255,.8); border-radius: 8px; padding: 3px 10px; width: fit-content; font-weight: 850; font-size: 1.25rem; }
 .hud-name .g { font-size: .75rem; font-weight: 700; color: #fff; border-radius: 99px; padding: 2px 9px; margin-left: 8px; vertical-align: 3px; }
 .hud-name .g.male { background: var(--male); } .hud-name .g.female { background: var(--female); }
 .hud-phase { margin-top: 4px; font-size: 1rem; color: var(--ink); background: rgba(255,255,255,.8); border-radius: 8px; padding: 3px 10px; display: inline-block; }
@@ -59,6 +59,9 @@ body {
   .layout { grid-template-columns: 1fr; grid-template-rows: 62vh auto; }
   .panel { border-left: 0; border-top: 1px solid var(--line); }
   .hint { display: none; }
-  .views { top: auto; bottom: 10px; right: 10px; }
+  .views { top: auto; bottom: 10px; right: 10px; left: 10px; flex-wrap: wrap; justify-content: flex-end; }
   .views button { padding: 5px 7px; font-size: .78rem; }
 }
+
+.load { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 700; color: var(--ink); background: rgba(238,243,249,.7); }
+.load[hidden] { display: none; }
