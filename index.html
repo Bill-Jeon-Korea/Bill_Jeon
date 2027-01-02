@@ -13,46 +13,48 @@
   <link rel="stylesheet" href="profile/style.css">
 </head>
 <body>
-  <a class="skip" href="#main"><span class="en">Skip to content</span><span class="ko">본문으로 바로가기</span></a>
+  <a class="skip" href="#main"><span class="en">Skip to content</span><span class="ko">본문으로 바로가기</span><span class="zh">跳到正文</span></a>
   <header class="top">
     <a class="brand" href="#main">B.D. JEON</a>
     <nav aria-label="Primary">
-      <a href="#about"><img class="emo " src="profile/emoji/coder.webp" alt="" width="24" height="24"><span class="en">About</span><span class="ko">소개</span></a>
-      <a href="#lab"><img class="emo " src="profile/emoji/volt.webp" alt="" width="24" height="24"><span class="en">Lab</span><span class="ko">체험</span></a>
-      <a href="#career"><img class="emo " src="profile/emoji/folder.webp" alt="" width="24" height="24"><span class="en">Career</span><span class="ko">경력</span></a>
-      <a href="#work"><img class="emo " src="profile/emoji/rocket.webp" alt="" width="24" height="24"><span class="en">Projects</span><span class="ko">프로젝트</span></a>
-      <a href="#education"><img class="emo " src="profile/emoji/grad.webp" alt="" width="24" height="24"><span class="en">Education &amp; skills</span><span class="ko">학력·기술</span></a>
+      <a href="#about"><img class="emo " src="profile/emoji/coder.webp" alt="" width="24" height="24"><span class="en">About</span><span class="ko">소개</span><span class="zh">简介</span></a>
+      <a href="#lab"><img class="emo " src="profile/emoji/volt.webp" alt="" width="24" height="24"><span class="en">Lab</span><span class="ko">체험</span><span class="zh">体验</span></a>
+      <a href="#career"><img class="emo " src="profile/emoji/folder.webp" alt="" width="24" height="24"><span class="en">Career</span><span class="ko">경력</span><span class="zh">经历</span></a>
+      <a href="#work"><img class="emo " src="profile/emoji/rocket.webp" alt="" width="24" height="24"><span class="en">Projects</span><span class="ko">프로젝트</span><span class="zh">项目</span></a>
+      <a href="#education"><img class="emo " src="profile/emoji/grad.webp" alt="" width="24" height="24"><span class="en">Education &amp; skills</span><span class="ko">학력·기술</span><span class="zh">学历与技能</span></a>
     </nav>
     <div class="tools">
       <button id="motion" type="button" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pa" d="M5 4h3.5v12H5zM11.5 4H15v12h-3.5z"/><path class="go" d="M6 3.5 16 10 6 16.5z"/></svg><span class="vh"></span></button>
-      <button id="language-toggle" type="button">English</button>
+      <div class="langs" role="group" aria-label="Language">
+        <button type="button" data-lang="ko" lang="ko" aria-pressed="true" aria-label="한국어"><span class="f">한국어</span><span class="s" aria-hidden="true">한</span></button><button type="button" data-lang="en" lang="en" aria-pressed="false" aria-label="English"><span class="f">English</span><span class="s" aria-hidden="true">EN</span></button><button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false" aria-label="中文"><span class="f">中文</span><span class="s" aria-hidden="true">中</span></button>
+      </div>
     </div>
   </header>
 
   <main id="main">
     <section class="hero">
       <div class="hi">
-        <p class="hello"><img class="emo waving" src="profile/emoji/wave.webp" alt="" width="44" height="44"><span class="en">Hello, I am</span><span class="ko">안녕하세요</span></p>
-        <h1><span class="en">Bill Jeon</span><span class="ko">전병도</span></h1>
-        <p class="lead"><span class="en">I understand the needs of the field and connect them to technology systems that operate reliably. With experience across networks, communications and embedded systems, I work across analysis, validation, deployment and ongoing operations.</span><span class="ko">현장의 요구를 이해하고, 안정적으로 운영되는 기술 시스템으로 연결합니다. 네트워크·통신·임베디드 분야에서 쌓아온 경험을 바탕으로 시스템 분석, 검증, 구축과 운영을 수행해 왔습니다.</span></p>
-        <p class="cta"><a class="btn hot" href="#career"><span class="en">See my career</span><span class="ko">경력 보기</span></a><a class="btn" href="#lab"><span class="en">Try the lab</span><span class="ko">직접 만져보기</span></a></p>
+        <p class="hello"><img class="emo waving" src="profile/emoji/wave.webp" alt="" width="44" height="44"><span class="en">Hello, I am</span><span class="ko">안녕하세요</span><span class="zh">您好，我是</span></p>
+        <h1><span class="en">Bill Jeon</span><span class="ko">전병도</span><span class="zh">Bill Jeon</span></h1>
+        <p class="lead"><span class="en">I understand the needs of the field and connect them to technology systems that operate reliably. With experience across networks, communications and embedded systems, I work across analysis, validation, deployment and ongoing operations.</span><span class="ko">현장의 요구를 이해하고, 안정적으로 운영되는 기술 시스템으로 연결합니다. 네트워크·통신·임베디드 분야에서 쌓아온 경험을 바탕으로 시스템 분석, 검증, 구축과 운영을 수행해 왔습니다.</span><span class="zh">我理解现场的需求，并将其转化为稳定运行的技术系统。凭借在网络、通信和嵌入式领域积累的经验，我一直从事系统分析、验证、部署和运营工作。</span></p>
+        <p class="cta"><a class="btn hot" href="#career"><span class="en">See my career</span><span class="ko">경력 보기</span><span class="zh">查看经历</span></a><a class="btn" href="#lab"><span class="en">Try the lab</span><span class="ko">직접 만져보기</span><span class="zh">动手体验</span></a></p>
       </div>
       <div class="board" id="board">
         <svg viewBox="0 0 640 560" aria-hidden="true">
           <rect class="pcb" x="4" y="4" width="632" height="552" rx="26"/>
           <g class="bus" data-i="0"><path class="tr" d="M58 78 V191 L119 252 H170"/><path class="pl p0" pathLength="100" d="M58 78 V191 L119 252 H170"/><path class="tr" d="M70 78 V186 L124 240 H170"/><path class="pl p1" pathLength="100" d="M70 78 V186 L124 240 H170"/><path class="tr" d="M82 78 V181 L129 228 H170"/><path class="pl p2" pathLength="100" d="M82 78 V181 L129 228 H170"/></g><g class="bus" data-i="1"><path class="tr" d="M306 78 V200"/><path class="pl p0" pathLength="100" d="M306 78 V200"/><path class="tr" d="M320 78 V200"/><path class="pl p1" pathLength="100" d="M320 78 V200"/><path class="tr" d="M334 78 V200"/><path class="pl p2" pathLength="100" d="M334 78 V200"/></g><g class="bus" data-i="2"><path class="tr" d="M582 78 V191 L521 252 H470"/><path class="pl p0" pathLength="100" d="M582 78 V191 L521 252 H470"/><path class="tr" d="M570 78 V186 L516 240 H470"/><path class="pl p1" pathLength="100" d="M570 78 V186 L516 240 H470"/><path class="tr" d="M558 78 V181 L511 228 H470"/><path class="pl p2" pathLength="100" d="M558 78 V181 L511 228 H470"/></g><g class="bus" data-i="3"><path class="tr" d="M58 482 V369 L119 308 H170"/><path class="pl p0" pathLength="100" d="M58 482 V369 L119 308 H170"/><path class="tr" d="M70 482 V374 L124 320 H170"/><path class="pl p1" pathLength="100" d="M70 482 V374 L124 320 H170"/><path class="tr" d="M82 482 V379 L129 332 H170"/><path class="pl p2" pathLength="100" d="M82 482 V379 L129 332 H170"/></g><g class="bus" data-i="4"><path class="tr" d="M306 482 V360"/><path class="pl p0" pathLength="100" d="M306 482 V360"/><path class="tr" d="M320 482 V360"/><path class="pl p1" pathLength="100" d="M320 482 V360"/><path class="tr" d="M334 482 V360"/><path class="pl p2" pathLength="100" d="M334 482 V360"/></g><g class="bus" data-i="5"><path class="tr" d="M582 482 V369 L521 308 H470"/><path class="pl p0" pathLength="100" d="M582 482 V369 L521 308 H470"/><path class="tr" d="M570 482 V374 L516 320 H470"/><path class="pl p1" pathLength="100" d="M570 482 V374 L516 320 H470"/><path class="tr" d="M558 482 V379 L511 332 H470"/><path class="pl p2" pathLength="100" d="M558 482 V379 L511 332 H470"/></g><path class="pad" d="M185 192h8v10h-8zM185 358h8v10h-8z"/><path class="pad" d="M203 192h8v10h-8zM203 358h8v10h-8z"/><path class="pad" d="M221 192h8v10h-8zM221 358h8v10h-8z"/><path class="pad" d="M239 192h8v10h-8zM239 358h8v10h-8z"/><path class="pad" d="M257 192h8v10h-8zM257 358h8v10h-8z"/><path class="pad" d="M275 192h8v10h-8zM275 358h8v10h-8z"/><path class="pad" d="M293 192h8v10h-8zM293 358h8v10h-8z"/><path class="pad" d="M311 192h8v10h-8zM311 358h8v10h-8z"/><path class="pad" d="M329 192h8v10h-8zM329 358h8v10h-8z"/><path class="pad" d="M347 192h8v10h-8zM347 358h8v10h-8z"/><path class="pad" d="M365 192h8v10h-8zM365 358h8v10h-8z"/><path class="pad" d="M383 192h8v10h-8zM383 358h8v10h-8z"/><path class="pad" d="M401 192h8v10h-8zM401 358h8v10h-8z"/><path class="pad" d="M419 192h8v10h-8zM419 358h8v10h-8z"/><path class="pad" d="M437 192h8v10h-8zM437 358h8v10h-8z"/><g transform="translate(200 110) rotate(0)"><path class="pad" d="M-17-6h9v12h-9zM8-6h9v12H8z"/><path class="body" d="M-10-7h20v14h-20z"/><path d="M-10-7h20v3h-20z" fill="#fff" opacity=".18"/></g><text x="192" y="132">R1</text><g transform="translate(440 110) rotate(0)"><path class="pad" d="M-17-6h9v12h-9zM8-6h9v12H8z"/><path class="body" d="M-10-7h20v14h-20z"/><path d="M-10-7h20v3h-20z" fill="#fff" opacity=".18"/></g><text x="432" y="132">R2</text><g transform="translate(200 450) rotate(0)"><path class="pad" d="M-17-6h9v12h-9zM8-6h9v12H8z"/><path class="body" d="M-10-7h20v14h-20z"/><path d="M-10-7h20v3h-20z" fill="#fff" opacity=".18"/></g><text x="192" y="472">R7</text><g transform="translate(440 450) rotate(0)"><path class="pad" d="M-17-6h9v12h-9zM8-6h9v12H8z"/><path class="body" d="M-10-7h20v14h-20z"/><path d="M-10-7h20v3h-20z" fill="#fff" opacity=".18"/></g><text x="432" y="472">R8</text><circle cx="199" cy="59" r="19" fill="#06186b" opacity=".45"/><circle cx="196" cy="54" r="19" fill="#cfd6e4"/><path d="M178.5 46.5A19 19 0 0 1 213.5 46.5z" fill="#232a3d"/><circle cx="196" cy="54" r="19" fill="none" stroke="#8c96ab" stroke-width="2"/><text x="188" y="90">C3</text><circle cx="447" cy="515" r="19" fill="#06186b" opacity=".45"/><circle cx="444" cy="510" r="19" fill="#cfd6e4"/><path d="M426.5 502.5A19 19 0 0 1 461.5 502.5z" fill="#232a3d"/><circle cx="444" cy="510" r="19" fill="none" stroke="#8c96ab" stroke-width="2"/><text x="436" y="546">C9</text><circle class="pad" cx="262" cy="56" r="6"/><circle class="hole" cx="262" cy="56" r="2.6"/><circle class="pad" cx="262" cy="76" r="6"/><circle class="hole" cx="262" cy="76" r="2.6"/><circle class="pad" cx="378" cy="56" r="6"/><circle class="hole" cx="378" cy="56" r="2.6"/><circle class="pad" cx="378" cy="140" r="6"/><circle class="hole" cx="378" cy="140" r="2.6"/><circle class="pad" cx="262" cy="140" r="6"/><circle class="hole" cx="262" cy="140" r="2.6"/><circle class="pad" cx="262" cy="420" r="6"/><circle class="hole" cx="262" cy="420" r="2.6"/><circle class="pad" cx="378" cy="420" r="6"/><circle class="hole" cx="378" cy="420" r="2.6"/><circle class="pad" cx="262" cy="508" r="6"/><circle class="hole" cx="262" cy="508" r="2.6"/><circle class="pad" cx="40" cy="250" r="6"/><circle class="hole" cx="40" cy="250" r="2.6"/><circle class="pad" cx="40" cy="280" r="6"/><circle class="hole" cx="40" cy="280" r="2.6"/><circle class="pad" cx="40" cy="310" r="6"/><circle class="hole" cx="40" cy="310" r="2.6"/><circle class="pad" cx="600" cy="250" r="6"/><circle class="hole" cx="600" cy="250" r="2.6"/><circle class="pad" cx="600" cy="280" r="6"/><circle class="hole" cx="600" cy="280" r="2.6"/><circle class="pad" cx="600" cy="310" r="6"/><circle class="hole" cx="600" cy="310" r="2.6"/><circle class="pad" cx="90" cy="280" r="6"/><circle class="hole" cx="90" cy="280" r="2.6"/><circle class="pad" cx="550" cy="280" r="6"/><circle class="hole" cx="550" cy="280" r="2.6"/><circle class="pad" cx="196" cy="500" r="6"/><circle class="hole" cx="196" cy="500" r="2.6"/><g transform="translate(430 44)"><rect x="3" y="5" width="44" height="20" rx="10" fill="#06186b" opacity=".45"/><rect width="44" height="20" rx="10" fill="#dfe4ee"/><rect x="4" y="3" width="36" height="6" rx="3" fill="#fff"/></g><text x="446" y="80">X1</text>
         </svg>
-        <div class="lcd"><p id="lcd" aria-live="off"><span class="en">Installed 2,088 monitors on 1,044 Gwangju city buses</span><span class="ko">광주 시내버스 1,044대에 모니터 2,088대 설치</span></p></div>
-        <button type="button" class="mod m0" data-i="0" aria-pressed="true"><img class="emo " src="profile/emoji/bus.webp" alt="" width="72" height="72"><span><span class="en">Bus monitors</span><span class="ko">버스 모니터</span></span></button><button type="button" class="mod m1" data-i="1" aria-pressed="false"><img class="emo " src="profile/emoji/antenna.webp" alt="" width="72" height="72"><span><span class="en">Wireless M2M</span><span class="ko">무선·M2M</span></span></button><button type="button" class="mod m2" data-i="2" aria-pressed="false"><img class="emo " src="profile/emoji/home.webp" alt="" width="72" height="72"><span><span class="en">Smart home</span><span class="ko">홈오토메이션</span></span></button><button type="button" class="mod m3" data-i="3" aria-pressed="false"><img class="emo " src="profile/emoji/globe.webp" alt="" width="72" height="72"><span><span class="en">Networks</span><span class="ko">네트워크</span></span></button><button type="button" class="mod m4" data-i="4" aria-pressed="false"><img class="emo " src="profile/emoji/tv.webp" alt="" width="72" height="72"><span><span class="en">Signage & CMS</span><span class="ko">사이니지·CMS</span></span></button><button type="button" class="mod m5" data-i="5" aria-pressed="false"><img class="emo " src="profile/emoji/shield.webp" alt="" width="72" height="72"><span><span class="en">Security</span><span class="ko">보안 장비</span></span></button>
+        <div class="lcd"><p id="lcd" aria-live="off"><span class="en">Installed 2,088 monitors on 1,044 Gwangju city buses</span><span class="ko">광주 시내버스 1,044대에 모니터 2,088대 설치</span><span class="zh">为光州1,044辆市内公交车安装2,088台显示屏</span></p></div>
+        <button type="button" class="mod m0" data-i="0" aria-pressed="true"><img class="emo " src="profile/emoji/bus.webp" alt="" width="72" height="72"><span><span class="en">Bus monitors</span><span class="ko">버스 모니터</span><span class="zh">公交显示屏</span></span></button><button type="button" class="mod m1" data-i="1" aria-pressed="false"><img class="emo " src="profile/emoji/antenna.webp" alt="" width="72" height="72"><span><span class="en">Wireless M2M</span><span class="ko">무선·M2M</span><span class="zh">无线·M2M</span></span></button><button type="button" class="mod m2" data-i="2" aria-pressed="false"><img class="emo " src="profile/emoji/home.webp" alt="" width="72" height="72"><span><span class="en">Smart home</span><span class="ko">홈오토메이션</span><span class="zh">智能家居</span></span></button><button type="button" class="mod m3" data-i="3" aria-pressed="false"><img class="emo " src="profile/emoji/globe.webp" alt="" width="72" height="72"><span><span class="en">Networks</span><span class="ko">네트워크</span><span class="zh">网络</span></span></button><button type="button" class="mod m4" data-i="4" aria-pressed="false"><img class="emo " src="profile/emoji/tv.webp" alt="" width="72" height="72"><span><span class="en">Signage & CMS</span><span class="ko">사이니지·CMS</span><span class="zh">数字标牌·CMS</span></span></button><button type="button" class="mod m5" data-i="5" aria-pressed="false"><img class="emo " src="profile/emoji/shield.webp" alt="" width="72" height="72"><span><span class="en">Security</span><span class="ko">보안 장비</span><span class="zh">安全设备</span></span></button>
       </div>
     </section>
 
     <section class="led" aria-label="LED display">
       <canvas id="led" role="img" aria-label="LED"></canvas>
       <form id="ledform">
-        <label for="ledtext"><img class="emo " src="profile/emoji/mega.webp" alt="" width="32" height="32"><span class="en">Write on the display</span><span class="ko">전광판에 글자 띄우기</span></label>
+        <label for="ledtext"><img class="emo " src="profile/emoji/mega.webp" alt="" width="32" height="32"><span class="en">Write on the display</span><span class="ko">전광판에 글자 띄우기</span><span class="zh">在显示屏上写字</span></label>
         <input id="ledtext" type="text" maxlength="60" autocomplete="off">
-        <button class="btn hot" type="submit"><span class="en">Show</span><span class="ko">표시</span></button>
+        <button class="btn hot" type="submit"><span class="en">Show</span><span class="ko">표시</span><span class="zh">显示</span></button>
         <span class="cols" role="group" aria-label="LED color">
           <button type="button" data-c="#ff4a32" aria-pressed="true" aria-label="Red" style="--c:#ff4a32"></button>
           <button type="button" data-c="#35e06f" aria-pressed="false" aria-label="Green" style="--c:#35e06f"></button>
@@ -62,257 +64,257 @@
     </section>
 
     <section class="band about" id="about">
-      <ul class="stats"><li><img class="emo " src="profile/emoji/calendar.webp" alt="" width="64" height="64"><p class="n"><b data-n="26">26</b><small><span class="en">yr</span><span class="ko">년</span></small> <b data-n="10">10</b><small><span class="en">mo</span><span class="ko">개월</span></small></p><p><span class="en">hands-on technology experience</span><span class="ko">기술 실무 경험</span></p></li><li><img class="emo " src="profile/emoji/earth.webp" alt="" width="64" height="64"><p class="n"><b data-n="6">6</b><small><span class="en">years</span><span class="ko">년</span></small></p><p><span class="en">working and running a business in Australia</span><span class="ko">호주 현지 근무 및 자영업</span></p></li><li><img class="emo " src="profile/emoji/bus.webp" alt="" width="64" height="64"><p class="n"><b data-n="1044">1,044</b><small><span class="en">buses</span><span class="ko">대</span></small></p><p><span class="en">Gwangju city buses fitted and connected</span><span class="ko">모니터를 설치·운영한 광주 시내버스</span></p></li><li><img class="emo " src="profile/emoji/pc.webp" alt="" width="64" height="64"><p class="n"><b data-n="2088">2,088</b><small><span class="en">screens</span><span class="ko">대</span></small></p><p><span class="en">bus monitors linked to the CMS network</span><span class="ko">CMS와 연동한 버스 모니터</span></p></li></ul>
+      <ul class="stats"><li><img class="emo " src="profile/emoji/calendar.webp" alt="" width="64" height="64"><p class="n"><b data-n="26">26</b><small><span class="en">yr</span><span class="ko">년</span><span class="zh">年</span></small> <b data-n="10">10</b><small><span class="en">mo</span><span class="ko">개월</span><span class="zh">个月</span></small></p><p><span class="en">hands-on technology experience</span><span class="ko">기술 실무 경험</span><span class="zh">技术实务经验</span></p></li><li><img class="emo " src="profile/emoji/earth.webp" alt="" width="64" height="64"><p class="n"><b data-n="6">6</b><small><span class="en">years</span><span class="ko">년</span><span class="zh">年</span></small></p><p><span class="en">working and running a business in Australia</span><span class="ko">호주 현지 근무 및 자영업</span><span class="zh">在澳大利亚工作及自主经营</span></p></li><li><img class="emo " src="profile/emoji/bus.webp" alt="" width="64" height="64"><p class="n"><b data-n="1044">1,044</b><small><span class="en">buses</span><span class="ko">대</span><span class="zh">辆</span></small></p><p><span class="en">Gwangju city buses fitted and connected</span><span class="ko">모니터를 설치·운영한 광주 시내버스</span><span class="zh">已安装并运营显示屏的光州市内公交车</span></p></li><li><img class="emo " src="profile/emoji/pc.webp" alt="" width="64" height="64"><p class="n"><b data-n="2088">2,088</b><small><span class="en">screens</span><span class="ko">대</span><span class="zh">台</span></small></p><p><span class="en">bus monitors linked to the CMS network</span><span class="ko">CMS와 연동한 버스 모니터</span><span class="zh">与CMS联网的公交显示屏</span></p></li></ul>
       <div class="intro">
-        <h2><span class="en">I look at hardware, software and the field together</span><span class="ko">하드웨어, 소프트웨어, 현장을 함께 봅니다</span></h2>
-        <p><span class="en">My experience spans network equipment development and technical support, communications systems, digital signage, bus monitors and set-top box operations, along with overseas sales and product development support in English. I bring hardware, software and field operations together to analyze problems and build practical solutions. In 2026 my work included home automation feature reviews, validation of blind-spot detection (BSD) systems for work sites and the development of content management solutions as a freelancer at BK Networks, and I served as an external technical expert on a Seoul Metropolitan Office of Education LED display purchase evaluation committee.</span><span class="ko">네트워크 장비 개발과 기술지원에서 출발해 통신 시스템, 디지털 사이니지, 버스 모니터 및 셋톱박스 운영까지 폭넓게 경험했고, 영어 기반의 해외영업과 제품개발 지원도 수행했습니다. 하드웨어와 소프트웨어, 현장 운영을 함께 살피며 문제를 분석하고 실행 가능한 해결책을 만드는 데 강점이 있습니다. 2026년에는 BK네트웍스에서 프리랜서로 홈오토메이션 기능 검토, 작업현장 안전감지(BSD) 시스템 검증, 콘텐츠 관리 솔루션 개발을 맡았고, 서울특별시교육청 LED 안내전광판 구매 외부심사위원으로 위촉되어 심사에 참여했습니다.</span></p>
+        <h2><span class="en">I look at hardware, software and the field together</span><span class="ko">하드웨어, 소프트웨어, 현장을 함께 봅니다</span><span class="zh">硬件、软件与现场，统筹兼顾</span></h2>
+        <p><span class="en">My experience spans network equipment development and technical support, communications systems, digital signage, bus monitors and set-top box operations, along with overseas sales and product development support in English. I bring hardware, software and field operations together to analyze problems and build practical solutions. In 2026 my work included home automation feature reviews, validation of blind-spot detection (BSD) systems for work sites and the development of content management solutions as a freelancer at BK Networks, and I served as an external technical expert on a Seoul Metropolitan Office of Education LED display purchase evaluation committee.</span><span class="ko">네트워크 장비 개발과 기술지원에서 출발해 통신 시스템, 디지털 사이니지, 버스 모니터 및 셋톱박스 운영까지 폭넓게 경험했고, 영어 기반의 해외영업과 제품개발 지원도 수행했습니다. 하드웨어와 소프트웨어, 현장 운영을 함께 살피며 문제를 분석하고 실행 가능한 해결책을 만드는 데 강점이 있습니다. 2026년에는 BK네트웍스에서 프리랜서로 홈오토메이션 기능 검토, 작업현장 안전감지(BSD) 시스템 검증, 콘텐츠 관리 솔루션 개발을 맡았고, 서울특별시교육청 LED 안내전광판 구매 외부심사위원으로 위촉되어 심사에 참여했습니다.</span><span class="zh">我从网络设备开发和技术支持起步，先后参与通信系统、数字标牌、公交显示屏及机顶盒的运营，积累了广泛经验，并以英语开展海外销售和产品开发支持工作。我的优势在于综合考虑硬件、软件与现场运营，分析问题并提出切实可行的解决方案。2026年，我以自由职业者身份在BK Networks负责智能家居功能评估、作业现场盲区监测（BSD）系统验证以及内容管理解决方案开发，并受聘担任首尔特别市教育厅LED信息显示屏采购项目的外部评审委员，参与了评审工作。</span></p>
       </div>
     </section>
 
     <section class="band lab" id="lab">
-      <h2><img class="emo " src="profile/emoji/tube.webp" alt="" width="52" height="52"><span class="en">Hands-on lab</span><span class="ko">손으로 만져보는 기술</span></h2>
-      <p class="sub"><span class="en">Four small simulations of the systems I have worked with. They run in your browser with sample values.</span><span class="ko">제가 다뤄온 시스템을 작게 옮긴 시뮬레이션 네 가지입니다. 브라우저 안에서 예시 값으로 움직입니다.</span></p>
+      <h2><img class="emo " src="profile/emoji/tube.webp" alt="" width="52" height="52"><span class="en">Hands-on lab</span><span class="ko">손으로 만져보는 기술</span><span class="zh">动手体验技术</span></h2>
+      <p class="sub"><span class="en">Four small simulations of the systems I have worked with. They run in your browser with sample values.</span><span class="ko">제가 다뤄온 시스템을 작게 옮긴 시뮬레이션 네 가지입니다. 브라우저 안에서 예시 값으로 움직입니다.</span><span class="zh">这里用四个小型模拟，展示我接触过的系统。它们在浏览器中以示例数据运行。</span></p>
       <div class="bench">
         <article class="scope">
-          <h3><img class="emo " src="profile/emoji/volt.webp" alt="" width="36" height="36"><span class="en">Electronics: oscilloscope</span><span class="ko">전자공학: 오실로스코프</span></h3>
+          <h3><img class="emo " src="profile/emoji/volt.webp" alt="" width="36" height="36"><span class="en">Electronics: oscilloscope</span><span class="ko">전자공학: 오실로스코프</span><span class="zh">电子工程：示波器</span></h3>
           <div class="inst">
             <canvas id="scope" role="img" aria-label="Oscilloscope waveform"></canvas>
             <div class="knobs">
               <div class="seg" role="group" aria-label="Waveform">
-                <button type="button" data-w="sine" aria-pressed="true"><span class="en">Sine</span><span class="ko">정현파</span></button><button type="button" data-w="square" aria-pressed="false"><span class="en">Square</span><span class="ko">구형파</span></button><button type="button" data-w="tri" aria-pressed="false"><span class="en">Triangle</span><span class="ko">삼각파</span></button>
+                <button type="button" data-w="sine" aria-pressed="true"><span class="en">Sine</span><span class="ko">정현파</span><span class="zh">正弦波</span></button><button type="button" data-w="square" aria-pressed="false"><span class="en">Square</span><span class="ko">구형파</span><span class="zh">方波</span></button><button type="button" data-w="tri" aria-pressed="false"><span class="en">Triangle</span><span class="ko">삼각파</span><span class="zh">三角波</span></button>
               </div>
-              <label for="freq"><span class="en">Frequency</span><span class="ko">주파수</span> <output id="freqo">2.0 kHz</output><input id="freq" type="range" min="0.5" max="6" step="0.1" value="2"></label>
-              <label for="amp"><span class="en">Amplitude</span><span class="ko">진폭</span> <output id="ampo">3.3 V</output><input id="amp" type="range" min="0.5" max="5" step="0.1" value="3.3"></label>
+              <label for="freq"><span class="en">Frequency</span><span class="ko">주파수</span><span class="zh">频率</span> <output id="freqo">2.0 kHz</output><input id="freq" type="range" min="0.5" max="6" step="0.1" value="2"></label>
+              <label for="amp"><span class="en">Amplitude</span><span class="ko">진폭</span><span class="zh">幅度</span> <output id="ampo">3.3 V</output><input id="amp" type="range" min="0.5" max="5" step="0.1" value="3.3"></label>
             </div>
           </div>
         </article>
 
         <article class="net">
-          <h3><img class="emo " src="profile/emoji/globe.webp" alt="" width="36" height="36"><span class="en">Networks: cut a cable</span><span class="ko">네트워크: 케이블을 끊어보세요</span></h3>
+          <h3><img class="emo " src="profile/emoji/globe.webp" alt="" width="36" height="36"><span class="en">Networks: cut a cable</span><span class="ko">네트워크: 케이블을 끊어보세요</span><span class="zh">网络：试试切断线缆</span></h3>
           <div class="topo" id="topo">
             <svg viewBox="0 0 400 230" preserveAspectRatio="none" aria-hidden="true">
               <g id="la"><path class="w" d="M60 115 C90 50 130 45 190 45 S290 50 320 115"/><path class="k" pathLength="100" d="M60 115 C90 50 130 45 190 45 S290 50 320 115"/></g>
               <g id="lb"><path class="w" d="M60 115 C90 180 130 185 190 185 S290 180 320 115"/><path class="k" pathLength="100" d="M60 115 C90 180 130 185 190 185 S290 180 320 115"/></g>
             </svg>
-            <span class="nd" style="left:15%;top:50%"><img class="emo " src="profile/emoji/pc.webp" alt="" width="56" height="56"><span class="en">CMS server</span><span class="ko">CMS 서버</span></span>
-            <span class="nd" style="left:82%;top:50%"><img class="emo " src="profile/emoji/bus.webp" alt="" width="56" height="56"><span class="en">Bus</span><span class="ko">버스</span></span>
-            <button type="button" id="ca" class="cut" style="left:48.5%;top:19.5%"><span class="en">Line A</span><span class="ko">회선 A</span></button>
-            <button type="button" id="cb" class="cut" style="left:48.5%;top:80.5%"><span class="en">Line B</span><span class="ko">회선 B</span></button>
+            <span class="nd" style="left:15%;top:50%"><img class="emo " src="profile/emoji/pc.webp" alt="" width="56" height="56"><span class="en">CMS server</span><span class="ko">CMS 서버</span><span class="zh">CMS服务器</span></span>
+            <span class="nd" style="left:82%;top:50%"><img class="emo " src="profile/emoji/bus.webp" alt="" width="56" height="56"><span class="en">Bus</span><span class="ko">버스</span><span class="zh">公交车</span></span>
+            <button type="button" id="ca" class="cut" style="left:48.5%;top:19.5%"><span class="en">Line A</span><span class="ko">회선 A</span><span class="zh">线路A</span></button>
+            <button type="button" id="cb" class="cut" style="left:48.5%;top:80.5%"><span class="en">Line B</span><span class="ko">회선 B</span><span class="zh">线路B</span></button>
           </div>
           <p class="stat" id="netstat" role="status"></p>
         </article>
 
         <article class="sig">
-          <h3><img class="emo " src="profile/emoji/tv.webp" alt="" width="36" height="36"><span class="en">Signage: schedule a bus monitor</span><span class="ko">사이니지: 버스 모니터 편성</span></h3>
+          <h3><img class="emo " src="profile/emoji/tv.webp" alt="" width="36" height="36"><span class="en">Signage: schedule a bus monitor</span><span class="ko">사이니지: 버스 모니터 편성</span><span class="zh">数字标牌：编排公交显示屏</span></h3>
           <div class="cms">
             <div class="pl" role="group" aria-label="Playlist" id="playlist">
-              <button type="button" data-s="0" aria-pressed="true"><img class="emo " src="profile/emoji/bus.webp" alt="" width="30" height="30"><span class="en">Next stop</span><span class="ko">다음 정류장</span></button>
-              <button type="button" data-s="1" aria-pressed="false"><img class="emo " src="profile/emoji/sun.webp" alt="" width="30" height="30"><span class="en">Weather</span><span class="ko">날씨</span></button>
-              <button type="button" data-s="2" aria-pressed="false"><img class="emo " src="profile/emoji/coffee.webp" alt="" width="30" height="30"><span class="en">Advert</span><span class="ko">광고</span></button>
+              <button type="button" data-s="0" aria-pressed="true"><img class="emo " src="profile/emoji/bus.webp" alt="" width="30" height="30"><span class="en">Next stop</span><span class="ko">다음 정류장</span><span class="zh">下一站</span></button>
+              <button type="button" data-s="1" aria-pressed="false"><img class="emo " src="profile/emoji/sun.webp" alt="" width="30" height="30"><span class="en">Weather</span><span class="ko">날씨</span><span class="zh">天气</span></button>
+              <button type="button" data-s="2" aria-pressed="false"><img class="emo " src="profile/emoji/coffee.webp" alt="" width="30" height="30"><span class="en">Advert</span><span class="ko">광고</span><span class="zh">广告</span></button>
             </div>
             <div class="mons" id="mons"><div class="mon"><div class="scr"></div></div><div class="mon"><div class="scr"></div></div></div>
           </div>
-          <p class="stat"><span class="en">One schedule plays on both screens in the bus.</span><span class="ko">편성 하나가 버스 안 모니터 두 대에 함께 송출됩니다.</span></p>
+          <p class="stat"><span class="en">One schedule plays on both screens in the bus.</span><span class="ko">편성 하나가 버스 안 모니터 두 대에 함께 송출됩니다.</span><span class="zh">同一套节目编排会同时在车内两块屏幕上播放。</span></p>
         </article>
 
         <article class="bsd">
-          <h3><img class="emo " src="profile/emoji/siren.webp" alt="" width="36" height="36"><span class="en">Work-site safety: blind-spot detection</span><span class="ko">현장 안전: BSD 사각지대 감지</span></h3>
+          <h3><img class="emo " src="profile/emoji/siren.webp" alt="" width="36" height="36"><span class="en">Work-site safety: blind-spot detection</span><span class="ko">현장 안전: BSD 사각지대 감지</span><span class="zh">现场安全：BSD盲区监测</span></h3>
           <div class="yard" id="yard">
             <svg viewBox="0 0 400 190" preserveAspectRatio="none" aria-hidden="true"><path class="z3" d="M95 95 L400 -40 V230z"/><path class="z2" d="M95 95 L262 21 A183 183 0 0 1 262 169z"/><path class="z1" d="M95 95 L186 55 A99 99 0 0 1 186 135z"/></svg>
             <span class="truck"><img class="emo " src="profile/emoji/truck.webp" alt="" width="92" height="92"></span><span class="man" id="man"><img class="emo " src="profile/emoji/worker.webp" alt="" width="52" height="52"></span>
           </div>
-          <label for="dist"><span class="en">Move the worker</span><span class="ko">작업자 거리 옮기기</span> <output id="disto"></output><input id="dist" type="range" min="1" max="10" step="0.1" value="8"></label>
+          <label for="dist"><span class="en">Move the worker</span><span class="ko">작업자 거리 옮기기</span><span class="zh">移动作业人员</span> <output id="disto"></output><input id="dist" type="range" min="1" max="10" step="0.1" value="8"></label>
           <p class="stat" id="bsdstat" role="status"></p>
         </article>
       </div>
     </section>
 
     <section class="band career" id="career">
-      <h2><img class="emo " src="profile/emoji/folder.webp" alt="" width="52" height="52"><span class="en">Career</span><span class="ko">주요 경력</span></h2>
-      <div class="filters" role="group" aria-label="Filter"><button type="button" data-f="all" aria-pressed="true"><img class="emo " src="profile/emoji/rocket.webp" alt="" width="26" height="26"><span class="en">All</span><span class="ko">전체</span></button><button type="button" data-f="network" aria-pressed="false"><img class="emo " src="profile/emoji/globe.webp" alt="" width="26" height="26"><span class="en">Networks & security</span><span class="ko">네트워크·보안</span></button><button type="button" data-f="embedded" aria-pressed="false"><img class="emo " src="profile/emoji/volt.webp" alt="" width="26" height="26"><span class="en">Embedded & firmware</span><span class="ko">임베디드·펌웨어</span></button><button type="button" data-f="signage" aria-pressed="false"><img class="emo " src="profile/emoji/tv.webp" alt="" width="26" height="26"><span class="en">Signage & displays</span><span class="ko">사이니지·디스플레이</span></button><button type="button" data-f="repair" aria-pressed="false"><img class="emo " src="profile/emoji/wrench.webp" alt="" width="26" height="26"><span class="en">PC & electronics repair</span><span class="ko">PC·전자기기 수리</span></button><button type="button" data-f="overseas" aria-pressed="false"><img class="emo " src="profile/emoji/earth.webp" alt="" width="26" height="26"><span class="en">Overseas & product</span><span class="ko">해외영업·제품개발</span></button></div>
+      <h2><img class="emo " src="profile/emoji/folder.webp" alt="" width="52" height="52"><span class="en">Career</span><span class="ko">주요 경력</span><span class="zh">主要经历</span></h2>
+      <div class="filters" role="group" aria-label="Filter"><button type="button" data-f="all" aria-pressed="true"><img class="emo " src="profile/emoji/rocket.webp" alt="" width="26" height="26"><span class="en">All</span><span class="ko">전체</span><span class="zh">全部</span></button><button type="button" data-f="network" aria-pressed="false"><img class="emo " src="profile/emoji/globe.webp" alt="" width="26" height="26"><span class="en">Networks & security</span><span class="ko">네트워크·보안</span><span class="zh">网络·安全</span></button><button type="button" data-f="embedded" aria-pressed="false"><img class="emo " src="profile/emoji/volt.webp" alt="" width="26" height="26"><span class="en">Embedded & firmware</span><span class="ko">임베디드·펌웨어</span><span class="zh">嵌入式·固件</span></button><button type="button" data-f="signage" aria-pressed="false"><img class="emo " src="profile/emoji/tv.webp" alt="" width="26" height="26"><span class="en">Signage & displays</span><span class="ko">사이니지·디스플레이</span><span class="zh">数字标牌·显示屏</span></button><button type="button" data-f="repair" aria-pressed="false"><img class="emo " src="profile/emoji/wrench.webp" alt="" width="26" height="26"><span class="en">PC & electronics repair</span><span class="ko">PC·전자기기 수리</span><span class="zh">电脑·电子设备维修</span></button><button type="button" data-f="overseas" aria-pressed="false"><img class="emo " src="profile/emoji/earth.webp" alt="" width="26" height="26"><span class="en">Overseas & product</span><span class="ko">해외영업·제품개발</span><span class="zh">海外销售·产品开发</span></button></div>
       <p class="sub" id="count" role="status"></p>
       <ol class="line" id="line">
         <li class="job" data-tags="embedded signage">
           <span class="node" aria-hidden="true"><img class="emo " src="profile/emoji/home.webp" alt="" width="40" height="40"></span>
-          <div class="when"><span class="en">Feb 2026 – Nov 2026</span><span class="ko">2026.02 – 2026.11</span></div>
+          <div class="when"><span class="en">Feb 2026 – Nov 2026</span><span class="ko">2026.02 – 2026.11</span><span class="zh">2026.02 – 2026.11</span></div>
           <div class="what">
-            <h3><span class="en">BK Networks Co., Ltd.</span><span class="ko">BK네트웍스(주)</span><img class="emo mini" src="profile/emoji/siren.webp" alt="" width="28" height="28"></h3>
-            <p class="role"><span class="en">R&amp;D Team, Freelancer (Contract) · Systems Analysis, Validation &amp; Firmware</span><span class="ko">연구개발팀 프리랜서(임시직) · 시스템 분석·검증, 펌웨어</span></p>
+            <h3><span class="en">BK Networks Co., Ltd.</span><span class="ko">BK네트웍스(주)</span><span class="zh">BK Networks Co., Ltd.</span><img class="emo mini" src="profile/emoji/siren.webp" alt="" width="28" height="28"></h3>
+            <p class="role"><span class="en">R&amp;D Team, Freelancer (Contract) · Systems Analysis, Validation &amp; Firmware</span><span class="ko">연구개발팀 프리랜서(임시직) · 시스템 분석·검증, 펌웨어</span><span class="zh">研发团队自由职业者（临时合同）· 系统分析与验证、固件</span></p>
             <ul>
-              <li><span class="en">Reviewed home automation features and product direction.</span><span class="ko">홈오토메이션 기능 분석 및 설계 방향 검토</span></li>
-              <li><span class="en">Configured work-site blind-spot detection (BSD) systems, upgraded firmware and validated hardware.</span><span class="ko">작업현장 안전감지(BSD) 솔루션 시스템 구성, 펌웨어 업그레이드 및 하드웨어 검증</span></li>
-              <li><span class="en">Developed CMS and client solutions for digital signage.</span><span class="ko">디지털 사이니지용 CMS 및 연동 클라이언트 솔루션 개발</span></li>
+              <li><span class="en">Reviewed home automation features and product direction.</span><span class="ko">홈오토메이션 기능 분석 및 설계 방향 검토</span><span class="zh">分析智能家居功能并评估设计方向</span></li>
+              <li><span class="en">Configured work-site blind-spot detection (BSD) systems, upgraded firmware and validated hardware.</span><span class="ko">작업현장 안전감지(BSD) 솔루션 시스템 구성, 펌웨어 업그레이드 및 하드웨어 검증</span><span class="zh">作业现场盲区监测（BSD）解决方案的系统配置、固件升级及硬件验证</span></li>
+              <li><span class="en">Developed CMS and client solutions for digital signage.</span><span class="ko">디지털 사이니지용 CMS 및 연동 클라이언트 솔루션 개발</span><span class="zh">开发数字标牌CMS及配套客户端解决方案</span></li>
             </ul>
           </div>
-          <figure class="shot"><img src="profile/img/bk-networks.webp" alt="Technology engineer reviewing smart-home devices and a work-site safety detection system" data-alt-en="Technology engineer reviewing smart-home devices and a work-site safety detection system" data-alt-ko="스마트홈 기기와 작업현장 안전감지 시스템을 점검하는 기술 엔지니어" width="800" height="800" loading="lazy" decoding="async"></figure>
+          <figure class="shot"><img src="profile/img/bk-networks.webp" alt="Technology engineer reviewing smart-home devices and a work-site safety detection system" data-alt-en="Technology engineer reviewing smart-home devices and a work-site safety detection system" data-alt-ko="스마트홈 기기와 작업현장 안전감지 시스템을 점검하는 기술 엔지니어" data-alt-zh="技术工程师正在检查智能家居设备和作业现场安全监测系统" width="800" height="800" loading="lazy" decoding="async"></figure>
         </li>
         <li class="job" data-tags="overseas">
           <span class="node" aria-hidden="true"><img class="emo " src="profile/emoji/eye.webp" alt="" width="40" height="40"></span>
-          <div class="when"><span class="en">May 2025 – Dec 2025</span><span class="ko">2025.05 – 2025.12</span></div>
+          <div class="when"><span class="en">May 2025 – Dec 2025</span><span class="ko">2025.05 – 2025.12</span><span class="zh">2025.05 – 2025.12</span></div>
           <div class="what">
-            <h3><span class="en">Seodong Medical Co., Ltd.</span><span class="ko">㈜서동메디칼</span><img class="emo mini" src="profile/emoji/steth.webp" alt="" width="28" height="28"></h3>
-            <p class="role"><span class="en">Head of Sales Division · Buyer Development &amp; English</span><span class="ko">영업팀 본부장 · 바이어 개발, 영어</span></p>
+            <h3><span class="en">Seodong Medical Co., Ltd.</span><span class="ko">㈜서동메디칼</span><span class="zh">Seodong Medical Co., Ltd.</span><img class="emo mini" src="profile/emoji/steth.webp" alt="" width="28" height="28"></h3>
+            <p class="role"><span class="en">Head of Sales Division · Buyer Development &amp; English</span><span class="ko">영업팀 본부장 · 바이어 개발, 영어</span><span class="zh">销售团队本部长 · 海外买家开发、英语</span></p>
             <ul>
-              <li><span class="en">Handled domestic and overseas sales at a company that develops, manufactures and distributes dry-eye treatment medical devices.</span><span class="ko">안구건조증 치료 의료기기를 개발·생산·판매하는 회사에서 국내외 영업 담당</span></li>
-              <li><span class="en">Found overseas buyers through trade shows and handled demo samples and quotations.</span><span class="ko">국내외 전시회를 통한 해외 바이어 발굴, 데모 샘플 및 견적 진행</span></li>
-              <li><span class="en">Managed orders and after-sales care for existing overseas buyers, and fed customer feedback into product quality improvement.</span><span class="ko">기존 해외 바이어 수주 및 사후 관리, 고객 사용 피드백을 제품 품질 개선에 반영</span></li>
+              <li><span class="en">Handled domestic and overseas sales at a company that develops, manufactures and distributes dry-eye treatment medical devices.</span><span class="ko">안구건조증 치료 의료기기를 개발·생산·판매하는 회사에서 국내외 영업 담당</span><span class="zh">在一家研发、生产和销售干眼症治疗医疗器械的公司负责韩国国内及海外销售</span></li>
+              <li><span class="en">Found overseas buyers through trade shows and handled demo samples and quotations.</span><span class="ko">국내외 전시회를 통한 해외 바이어 발굴, 데모 샘플 및 견적 진행</span><span class="zh">通过国内外展会开发海外买家，并负责演示样品和报价</span></li>
+              <li><span class="en">Managed orders and after-sales care for existing overseas buyers, and fed customer feedback into product quality improvement.</span><span class="ko">기존 해외 바이어 수주 및 사후 관리, 고객 사용 피드백을 제품 품질 개선에 반영</span><span class="zh">负责现有海外买家的订单与售后管理，并将客户使用反馈用于改进产品质量</span></li>
             </ul>
           </div>
           <figure class="shot scene" aria-hidden="true"><img class="emo " src="profile/emoji/eye.webp" alt="" width="96" height="96"><img class="emo " src="profile/emoji/steth.webp" alt="" width="96" height="96"><img class="emo " src="profile/emoji/earth.webp" alt="" width="96" height="96"></figure>
         </li>
         <li class="job" data-tags="signage network">
           <span class="node" aria-hidden="true"><img class="emo " src="profile/emoji/bus.webp" alt="" width="40" height="40"></span>
-          <div class="when"><span class="en">Apr 2023 – Feb 2025</span><span class="ko">2023.04 – 2025.02</span></div>
+          <div class="when"><span class="en">Apr 2023 – Feb 2025</span><span class="ko">2023.04 – 2025.02</span><span class="zh">2023.04 – 2025.02</span></div>
           <div class="what">
-            <h3><span class="en">Korea Bus Broadcasting Co., Ltd.</span><span class="ko">한국버스방송(주)</span><img class="emo mini" src="profile/emoji/tv.webp" alt="" width="28" height="28"></h3>
-            <p class="role"><span class="en">Executive &amp; Part Lead, Corporate R&amp;D Center · Information &amp; Communications</span><span class="ko">기업부설연구소 임원·파트장 · 정보통신</span></p>
+            <h3><span class="en">Korea Bus Broadcasting Co., Ltd.</span><span class="ko">한국버스방송(주)</span><span class="zh">Korea Bus Broadcasting Co., Ltd.</span><img class="emo mini" src="profile/emoji/tv.webp" alt="" width="28" height="28"></h3>
+            <p class="role"><span class="en">Executive &amp; Part Lead, Corporate R&amp;D Center · Information &amp; Communications</span><span class="ko">기업부설연구소 임원·파트장 · 정보통신</span><span class="zh">企业附属研究所高管兼组长 · 信息通信</span></p>
             <ul>
-              <li><span class="en">Operated advertising monitors on Seoul city buses and managed CMS and scheduling systems.</span><span class="ko">서울 시내버스 광고 모니터 운영 및 CMS·편성 시스템 관리</span></li>
-              <li><span class="en">Managed and maintained the wireless network linked to set-top boxes, and monitored M2M data usage per line.</span><span class="ko">셋톱박스 연동 무선 네트워크 시스템 관리·유지보수 및 M2M 회선별 데이터 사용량 모니터링</span></li>
-              <li><span class="en">Handled A/S and technical support for each bus depot.</span><span class="ko">차고지 사이트별 A/S 관리 및 기술 지원</span></li>
-              <li><span class="en">Installed, supported and maintained dedicated broadcast set-top boxes for clinics nationwide.</span><span class="ko">전국 한의원 전용 방송 셋톱박스 설치, 기술지원 및 사후관리</span></li>
+              <li><span class="en">Operated advertising monitors on Seoul city buses and managed CMS and scheduling systems.</span><span class="ko">서울 시내버스 광고 모니터 운영 및 CMS·편성 시스템 관리</span><span class="zh">运营首尔市内公交车广告显示屏，管理CMS和节目编排系统</span></li>
+              <li><span class="en">Managed and maintained the wireless network linked to set-top boxes, and monitored M2M data usage per line.</span><span class="ko">셋톱박스 연동 무선 네트워크 시스템 관리·유지보수 및 M2M 회선별 데이터 사용량 모니터링</span><span class="zh">管理和维护与机顶盒相连的无线网络系统，并监测每条M2M线路的数据用量</span></li>
+              <li><span class="en">Handled A/S and technical support for each bus depot.</span><span class="ko">차고지 사이트별 A/S 관리 및 기술 지원</span><span class="zh">负责各公交停车场的售后管理和技术支持</span></li>
+              <li><span class="en">Installed, supported and maintained dedicated broadcast set-top boxes for clinics nationwide.</span><span class="ko">전국 한의원 전용 방송 셋톱박스 설치, 기술지원 및 사후관리</span><span class="zh">负责韩国各地韩医诊所专用播放机顶盒的安装、技术支持和售后管理</span></li>
             </ul>
           </div>
-          <figure class="shot"><img src="profile/img/korea-bus-broadcast.webp" alt="City bus digital advertising monitors, set-top boxes and a content management system" data-alt-en="City bus digital advertising monitors, set-top boxes and a content management system" data-alt-ko="시내버스 디지털 광고 모니터와 셋톱박스, 콘텐츠 관리 시스템" width="800" height="800" loading="lazy" decoding="async"></figure>
+          <figure class="shot"><img src="profile/img/korea-bus-broadcast.webp" alt="City bus digital advertising monitors, set-top boxes and a content management system" data-alt-en="City bus digital advertising monitors, set-top boxes and a content management system" data-alt-ko="시내버스 디지털 광고 모니터와 셋톱박스, 콘텐츠 관리 시스템" data-alt-zh="市内公交车上的数字广告显示屏、机顶盒和内容管理系统" width="800" height="800" loading="lazy" decoding="async"></figure>
         </li>
         <li class="job" data-tags="embedded signage network">
           <span class="node" aria-hidden="true"><img class="emo " src="profile/emoji/bus.webp" alt="" width="40" height="40"></span>
-          <div class="when"><span class="en">Sep 2021 – Feb 2023</span><span class="ko">2021.09 – 2023.02</span></div>
+          <div class="when"><span class="en">Sep 2021 – Feb 2023</span><span class="ko">2021.09 – 2023.02</span><span class="zh">2021.09 – 2023.02</span></div>
           <div class="what">
-            <h3><span class="en">Nine High Tech</span><span class="ko">나인하이테크</span><img class="emo mini" src="profile/emoji/signal.webp" alt="" width="28" height="28"></h3>
-            <p class="role"><span class="en">General Manager &amp; Team Lead, Corporate R&amp;D Center · Embedded Systems</span><span class="ko">기업부설연구소 부장·팀장 · 임베디드</span></p>
+            <h3><span class="en">Nine High Tech</span><span class="ko">나인하이테크</span><span class="zh">Nine High Tech</span><img class="emo mini" src="profile/emoji/signal.webp" alt="" width="28" height="28"></h3>
+            <p class="role"><span class="en">General Manager &amp; Team Lead, Corporate R&amp;D Center · Embedded Systems</span><span class="ko">기업부설연구소 부장·팀장 · 임베디드</span><span class="zh">企业附属研究所部长兼团队负责人 · 嵌入式系统</span></p>
             <ul>
-              <li><span class="en">Installed 2,088 monitors (2 per bus) on 1,044 Gwangju city buses under a 7-year business contract, and operated the CMS-connected network.</span><span class="ko">광주 시내버스 1,044대(대당 모니터 2대, 7년 사업권 계약) 설치 및 CMS 연동 네트워크 운영</span></li>
-              <li><span class="en">Managed development of the monitor mainboard client app and M2M wireless lines.</span><span class="ko">모니터 내장 메인보드 클라이언트 앱 개발 관리와 M2M 무선 회선 관리</span></li>
-              <li><span class="en">Provided technical support to maintenance partners.</span><span class="ko">A/S 유지보수 업체 기술지원</span></li>
+              <li><span class="en">Installed 2,088 monitors (2 per bus) on 1,044 Gwangju city buses under a 7-year business contract, and operated the CMS-connected network.</span><span class="ko">광주 시내버스 1,044대(대당 모니터 2대, 7년 사업권 계약) 설치 및 CMS 연동 네트워크 운영</span><span class="zh">为光州1,044辆市内公交车安装显示屏（每辆2台，7年期经营权合同），并运营与CMS联网的网络</span></li>
+              <li><span class="en">Managed development of the monitor mainboard client app and M2M wireless lines.</span><span class="ko">모니터 내장 메인보드 클라이언트 앱 개발 관리와 M2M 무선 회선 관리</span><span class="zh">管理显示屏内置主板客户端应用的开发及M2M无线线路</span></li>
+              <li><span class="en">Provided technical support to maintenance partners.</span><span class="ko">A/S 유지보수 업체 기술지원</span><span class="zh">为售后维护合作企业提供技术支持</span></li>
             </ul>
           </div>
-          <figure class="shot"><img src="profile/img/ninehightech.webp" alt="Field installation of bus monitors and embedded controllers with a network inspection" data-alt-en="Field installation of bus monitors and embedded controllers with a network inspection" data-alt-ko="버스 모니터와 임베디드 컨트롤러를 설치하고 네트워크를 점검하는 현장" width="800" height="800" loading="lazy" decoding="async"></figure>
+          <figure class="shot"><img src="profile/img/ninehightech.webp" alt="Field installation of bus monitors and embedded controllers with a network inspection" data-alt-en="Field installation of bus monitors and embedded controllers with a network inspection" data-alt-ko="버스 모니터와 임베디드 컨트롤러를 설치하고 네트워크를 점검하는 현장" data-alt-zh="在现场安装公交显示屏和嵌入式控制器并检查网络" width="800" height="800" loading="lazy" decoding="async"></figure>
         </li>
         <li class="job" data-tags="repair network">
           <span class="node" aria-hidden="true"><img class="emo " src="profile/emoji/wrench.webp" alt="" width="40" height="40"></span>
-          <div class="when"><span class="en">Jan 2015 – Dec 2020</span><span class="ko">2015.01 – 2020.12</span></div>
+          <div class="when"><span class="en">Jan 2015 – Dec 2020</span><span class="ko">2015.01 – 2020.12</span><span class="zh">2015.01 – 2020.12</span></div>
           <div class="what">
-            <h3><span class="en">Best Electrical &amp; Electronics Repair</span><span class="ko">베스트전기전자수리</span><img class="emo mini" src="profile/emoji/kangaroo.webp" alt="" width="28" height="28"></h3>
-            <p class="role"><span class="en">Executive &amp; Team Lead, Technical Team · Sydney, Australia</span><span class="ko">기술팀 임원·팀장 · 호주 시드니</span></p>
+            <h3><span class="en">Best Electrical &amp; Electronics Repair</span><span class="ko">베스트전기전자수리</span><span class="zh">Best Electrical &amp; Electronics Repair</span><img class="emo mini" src="profile/emoji/kangaroo.webp" alt="" width="28" height="28"></h3>
+            <p class="role"><span class="en">Executive &amp; Team Lead, Technical Team · Sydney, Australia</span><span class="ko">기술팀 임원·팀장 · 호주 시드니</span><span class="zh">技术团队高管兼负责人 · 澳大利亚悉尼</span></p>
             <ul>
-              <li><span class="en">Ran a self-employed on-site repair business for Korean residents and students, covering TVs, refrigerators, washing machines and other appliances.</span><span class="ko">자영업으로 교민·유학생 대상 출장 수리업 운영 (TV, 냉장고, 세탁기 등 가전제품 수리)</span></li>
-              <li><span class="en">Assembled and sold desktop PCs, and repaired computers, laptops and printers on site.</span><span class="ko">데스크탑 PC 조립·판매, 컴퓨터·노트북·프린터 출장 수리</span></li>
-              <li><span class="en">Built, troubleshot and maintained small-office networks.</span><span class="ko">소규모 사무실 네트워크 구축, 장애 해결 및 유지보수</span></li>
+              <li><span class="en">Ran a self-employed on-site repair business for Korean residents and students, covering TVs, refrigerators, washing machines and other appliances.</span><span class="ko">자영업으로 교민·유학생 대상 출장 수리업 운영 (TV, 냉장고, 세탁기 등 가전제품 수리)</span><span class="zh">自主经营上门维修业务，服务当地韩国侨民和留学生（维修电视、冰箱、洗衣机等家电）</span></li>
+              <li><span class="en">Assembled and sold desktop PCs, and repaired computers, laptops and printers on site.</span><span class="ko">데스크탑 PC 조립·판매, 컴퓨터·노트북·프린터 출장 수리</span><span class="zh">组装和销售台式电脑，上门维修电脑、笔记本电脑和打印机</span></li>
+              <li><span class="en">Built, troubleshot and maintained small-office networks.</span><span class="ko">소규모 사무실 네트워크 구축, 장애 해결 및 유지보수</span><span class="zh">为小型办公室搭建网络、排除故障并进行维护</span></li>
             </ul>
           </div>
-          <figure class="shot"><img src="profile/img/best-electronics-sydney.webp" alt="Technician repairing appliances, computers and an office network in a Sydney workshop" data-alt-en="Technician repairing appliances, computers and an office network in a Sydney workshop" data-alt-ko="시드니 작업장에서 가전제품과 컴퓨터, 사무실 네트워크를 수리하는 기술자" width="800" height="800" loading="lazy" decoding="async"></figure>
+          <figure class="shot"><img src="profile/img/best-electronics-sydney.webp" alt="Technician repairing appliances, computers and an office network in a Sydney workshop" data-alt-en="Technician repairing appliances, computers and an office network in a Sydney workshop" data-alt-ko="시드니 작업장에서 가전제품과 컴퓨터, 사무실 네트워크를 수리하는 기술자" data-alt-zh="技术人员在悉尼工作间维修家电、电脑和办公网络" width="800" height="800" loading="lazy" decoding="async"></figure>
         </li>
         <li class="job" data-tags="overseas">
           <span class="node" aria-hidden="true"><img class="emo " src="profile/emoji/car.webp" alt="" width="40" height="40"></span>
-          <div class="when"><span class="en">Oct 2011 – May 2014</span><span class="ko">2011.10 – 2014.05</span></div>
+          <div class="when"><span class="en">Oct 2011 – May 2014</span><span class="ko">2011.10 – 2014.05</span><span class="zh">2011.10 – 2014.05</span></div>
           <div class="what">
-            <h3><span class="en">Shinheung Kigong Co., Ltd.</span><span class="ko">㈜신흥기공</span><img class="emo mini" src="profile/emoji/gear.webp" alt="" width="28" height="28"></h3>
-            <p class="role"><span class="en">Manager, Overseas Sales Team · Buyer Development &amp; English</span><span class="ko">해외영업팀 과장 · 바이어 개발, 영어</span></p>
+            <h3><span class="en">Shinheung Kigong Co., Ltd.</span><span class="ko">㈜신흥기공</span><span class="zh">Shinheung Kigong Co., Ltd.</span><img class="emo mini" src="profile/emoji/gear.webp" alt="" width="28" height="28"></h3>
+            <p class="role"><span class="en">Manager, Overseas Sales Team · Buyer Development &amp; English</span><span class="ko">해외영업팀 과장 · 바이어 개발, 영어</span><span class="zh">海外销售团队科长 · 海外买家开发、英语</span></p>
             <ul>
-              <li><span class="en">Handled overseas sales and account management, and supported domestic sales.</span><span class="ko">해외 영업 및 관리, 내수 판매 지원</span></li>
-              <li><span class="en">Led joint parts development with overseas partners and tracked R&amp;D project progress and schedules.</span><span class="ko">해외 파트너사와 부품 공동개발 주관·수행 (연구개발팀 프로젝트 진도·일정 관리)</span></li>
-              <li><span class="en">The company is a first-tier supplier to Renault Samsung Motors.</span><span class="ko">르노삼성자동차의 1차 협력사</span></li>
+              <li><span class="en">Handled overseas sales and account management, and supported domestic sales.</span><span class="ko">해외 영업 및 관리, 내수 판매 지원</span><span class="zh">负责海外销售与管理，并支持韩国国内销售</span></li>
+              <li><span class="en">Led joint parts development with overseas partners and tracked R&amp;D project progress and schedules.</span><span class="ko">해외 파트너사와 부품 공동개발 주관·수행 (연구개발팀 프로젝트 진도·일정 관리)</span><span class="zh">主导并执行与海外合作伙伴的零部件联合开发（管理研发团队的项目进度和日程）</span></li>
+              <li><span class="en">The company is a first-tier supplier to Renault Samsung Motors.</span><span class="ko">르노삼성자동차의 1차 협력사</span><span class="zh">该公司为雷诺三星汽车的一级供应商</span></li>
             </ul>
           </div>
           <figure class="shot scene" aria-hidden="true"><img class="emo " src="profile/emoji/car.webp" alt="" width="96" height="96"><img class="emo " src="profile/emoji/gear.webp" alt="" width="96" height="96"><img class="emo " src="profile/emoji/handshake.webp" alt="" width="96" height="96"></figure>
         </li>
         <li class="job" data-tags="repair network">
           <span class="node" aria-hidden="true"><img class="emo " src="profile/emoji/wolf.webp" alt="" width="40" height="40"></span>
-          <div class="when"><span class="en">Jul 2008 – Jul 2011</span><span class="ko">2008.07 – 2011.07</span></div>
+          <div class="when"><span class="en">Jul 2008 – Jul 2011</span><span class="ko">2008.07 – 2011.07</span><span class="zh">2008.07 – 2011.07</span></div>
           <div class="what">
-            <h3><span class="en">Wolf &amp; Fox Computer</span><span class="ko">늑대와여우컴퓨터</span><img class="emo mini" src="profile/emoji/fox.webp" alt="" width="28" height="28"></h3>
-            <p class="role"><span class="en">Dealership Owner &amp; Branch Manager · Network Management, Server Setup, System Operations</span><span class="ko">대리점 대표 임원·지점장 · 네트워크 관리, 서버 구축, 시스템 운영</span></p>
+            <h3><span class="en">Wolf &amp; Fox Computer</span><span class="ko">늑대와여우컴퓨터</span><span class="zh">Wolf &amp; Fox Computer</span><img class="emo mini" src="profile/emoji/fox.webp" alt="" width="28" height="28"></h3>
+            <p class="role"><span class="en">Dealership Owner &amp; Branch Manager · Network Management, Server Setup, System Operations</span><span class="ko">대리점 대표 임원·지점장 · 네트워크 관리, 서버 구축, 시스템 운영</span><span class="zh">经销店负责人兼店长 · 网络管理、服务器搭建、系统运营</span></p>
             <ul>
-              <li><span class="en">Assembled, sold, repaired and maintained computers.</span><span class="ko">컴퓨터 조립·판매·수리 및 유지보수</span></li>
-              <li><span class="en">Built small-business networks, including UTP cabling and router and hub installation.</span><span class="ko">소규모 회사 네트워크 구축 (UTP 케이블링, 공유기·허브 등 네트워크 장비 설치)</span></li>
+              <li><span class="en">Assembled, sold, repaired and maintained computers.</span><span class="ko">컴퓨터 조립·판매·수리 및 유지보수</span><span class="zh">电脑组装、销售、维修和维护</span></li>
+              <li><span class="en">Built small-business networks, including UTP cabling and router and hub installation.</span><span class="ko">소규모 회사 네트워크 구축 (UTP 케이블링, 공유기·허브 등 네트워크 장비 설치)</span><span class="zh">为小型企业搭建网络（UTP布线，安装路由器、集线器等网络设备）</span></li>
             </ul>
           </div>
-          <figure class="shot"><img src="profile/img/wolf-and-fox-computer.webp" alt="Computer store workstation for desktop assembly and network equipment installation" data-alt-en="Computer store workstation for desktop assembly and network equipment installation" data-alt-ko="컴퓨터 매장에서 데스크톱 조립과 네트워크 장비 설치를 하는 모습" width="800" height="800" loading="lazy" decoding="async"></figure>
+          <figure class="shot"><img src="profile/img/wolf-and-fox-computer.webp" alt="Computer store workstation for desktop assembly and network equipment installation" data-alt-en="Computer store workstation for desktop assembly and network equipment installation" data-alt-ko="컴퓨터 매장에서 데스크톱 조립과 네트워크 장비 설치를 하는 모습" data-alt-zh="在电脑店组装台式电脑并安装网络设备" width="800" height="800" loading="lazy" decoding="async"></figure>
         </li>
         <li class="job" data-tags="overseas signage">
           <span class="node" aria-hidden="true"><img class="emo " src="profile/emoji/tv.webp" alt="" width="40" height="40"></span>
-          <div class="when"><span class="en">Jan 2007 – Jun 2008</span><span class="ko">2007.01 – 2008.06</span></div>
+          <div class="when"><span class="en">Jan 2007 – Jun 2008</span><span class="ko">2007.01 – 2008.06</span><span class="zh">2007.01 – 2008.06</span></div>
           <div class="what">
-            <h3><span class="en">AOMNI International</span><span class="ko">㈜AOMNI 인터내셔날</span><img class="emo mini" src="profile/emoji/hotel.webp" alt="" width="28" height="28"></h3>
-            <p class="role"><span class="en">Manager, R&amp;D Planning &amp; Management Team · Product Development</span><span class="ko">연구기획·관리팀 과장 · 제품개발, R&amp;D</span></p>
+            <h3><span class="en">AOMNI International</span><span class="ko">㈜AOMNI 인터내셔날</span><span class="zh">AOMNI International</span><img class="emo mini" src="profile/emoji/hotel.webp" alt="" width="28" height="28"></h3>
+            <p class="role"><span class="en">Manager, R&amp;D Planning &amp; Management Team · Product Development</span><span class="ko">연구기획·관리팀 과장 · 제품개발, R&amp;D</span><span class="zh">研究企划与管理团队科长 · 产品开发、研发</span></p>
             <ul>
-              <li><span class="en">Handled LCD/PDP TV development, productization and export management.</span><span class="ko">LCD/PDP TV 개발, 상품화, 수출관리</span></li>
-              <li><span class="en">Gave technical support to overseas customers in English and managed overseas certification and licensing (Dolby, HDMI, HDCP).</span><span class="ko">해외 고객사 기술지원(영어), 해외 인증·라이선싱(DOLBY, HDMI, HDCP 등) 취득·관리</span></li>
-              <li><span class="en">Built and managed a demo server for VOD and room-service requests through in-room hotel TVs.</span><span class="ko">호텔 객실 TV 기반 VOD 및 룸서비스 요청 접수 서버 구축·관리 (데모/시뮬레이션 환경)</span></li>
+              <li><span class="en">Handled LCD/PDP TV development, productization and export management.</span><span class="ko">LCD/PDP TV 개발, 상품화, 수출관리</span><span class="zh">负责LCD/PDP电视的开发、产品化和出口管理</span></li>
+              <li><span class="en">Gave technical support to overseas customers in English and managed overseas certification and licensing (Dolby, HDMI, HDCP).</span><span class="ko">해외 고객사 기술지원(영어), 해외 인증·라이선싱(DOLBY, HDMI, HDCP 등) 취득·관리</span><span class="zh">以英语为海外客户提供技术支持，办理并管理海外认证与授权（DOLBY、HDMI、HDCP等）</span></li>
+              <li><span class="en">Built and managed a demo server for VOD and room-service requests through in-room hotel TVs.</span><span class="ko">호텔 객실 TV 기반 VOD 및 룸서비스 요청 접수 서버 구축·관리 (데모/시뮬레이션 환경)</span><span class="zh">搭建和管理基于酒店客房电视的VOD点播及客房服务请求受理服务器（演示/模拟环境）</span></li>
             </ul>
           </div>
           <figure class="shot scene" aria-hidden="true"><img class="emo " src="profile/emoji/tv.webp" alt="" width="96" height="96"><img class="emo " src="profile/emoji/hotel.webp" alt="" width="96" height="96"><img class="emo " src="profile/emoji/globe.webp" alt="" width="96" height="96"></figure>
         </li>
         <li class="job" data-tags="network overseas">
           <span class="node" aria-hidden="true"><img class="emo " src="profile/emoji/shield.webp" alt="" width="40" height="40"></span>
-          <div class="when"><span class="en">Jul 2004 – Oct 2006</span><span class="ko">2004.07 – 2006.10</span></div>
+          <div class="when"><span class="en">Jul 2004 – Oct 2006</span><span class="ko">2004.07 – 2006.10</span><span class="zh">2004.07 – 2006.10</span></div>
           <div class="what">
-            <h3><span class="en">Dawin Networks</span><span class="ko">다윈네트웍스</span><img class="emo mini" src="profile/emoji/globe.webp" alt="" width="28" height="28"></h3>
-            <p class="role"><span class="en">Manager, Development Management &amp; Technical Sales · Network &amp; Security Systems</span><span class="ko">개발관리·기술영업 과장 · 네트워크·보안 시스템</span></p>
+            <h3><span class="en">Dawin Networks</span><span class="ko">다윈네트웍스</span><span class="zh">Dawin Networks</span><img class="emo mini" src="profile/emoji/globe.webp" alt="" width="28" height="28"></h3>
+            <p class="role"><span class="en">Manager, Development Management &amp; Technical Sales · Network &amp; Security Systems</span><span class="ko">개발관리·기술영업 과장 · 네트워크·보안 시스템</span><span class="zh">开发管理与技术销售科长 · 网络与安全系统</span></p>
             <ul>
-              <li><span class="en">Supported ODM/OEM development of network and security systems, working with partners in Taiwan and China.</span><span class="ko">네트워크·보안 시스템 ODM/OEM 개발 업무 지원 (대만·중국 업체와 협업)</span></li>
-              <li><span class="en">Handled technical sales and development management for network and security products.</span><span class="ko">네트워크·보안 제품의 기술영업 및 개발관리</span></li>
+              <li><span class="en">Supported ODM/OEM development of network and security systems, working with partners in Taiwan and China.</span><span class="ko">네트워크·보안 시스템 ODM/OEM 개발 업무 지원 (대만·중국 업체와 협업)</span><span class="zh">支持网络与安全系统的ODM/OEM开发（与台湾及中国大陆企业合作）</span></li>
+              <li><span class="en">Handled technical sales and development management for network and security products.</span><span class="ko">네트워크·보안 제품의 기술영업 및 개발관리</span><span class="zh">负责网络与安全产品的技术销售和开发管理</span></li>
             </ul>
           </div>
-          <figure class="shot"><img src="profile/img/dawin-network.webp" alt="Engineering team developing network security equipment and circuit boards" data-alt-en="Engineering team developing network security equipment and circuit boards" data-alt-ko="네트워크 보안 장비와 회로 기판을 개발하는 엔지니어링 팀" width="800" height="800" loading="lazy" decoding="async"></figure>
+          <figure class="shot"><img src="profile/img/dawin-network.webp" alt="Engineering team developing network security equipment and circuit boards" data-alt-en="Engineering team developing network security equipment and circuit boards" data-alt-ko="네트워크 보안 장비와 회로 기판을 개발하는 엔지니어링 팀" data-alt-zh="工程团队正在开发网络安全设备和电路板" width="800" height="800" loading="lazy" decoding="async"></figure>
         </li>
         <li class="job" data-tags="network overseas">
           <span class="node" aria-hidden="true"><img class="emo " src="profile/emoji/folder.webp" alt="" width="40" height="40"></span>
-          <div class="when"><span class="en">Jul 2001 – Jul 2004</span><span class="ko">2001.07 – 2004.07</span></div>
+          <div class="when"><span class="en">Jul 2001 – Jul 2004</span><span class="ko">2001.07 – 2004.07</span><span class="zh">2001.07 – 2004.07</span></div>
           <div class="what">
-            <h3><span class="en">Hanaa System</span><span class="ko">한아시스템</span><img class="emo mini" src="profile/emoji/handshake.webp" alt="" width="28" height="28"></h3>
-            <p class="role"><span class="en">Manager, R&amp;D Planning &amp; Support Team · Project Management &amp; Planning</span><span class="ko">연구기획·지원팀 과장 · R&amp;D 과제관리 및 기획</span></p>
+            <h3><span class="en">Hanaa System</span><span class="ko">한아시스템</span><span class="zh">Hanaa System</span><img class="emo mini" src="profile/emoji/handshake.webp" alt="" width="28" height="28"></h3>
+            <p class="role"><span class="en">Manager, R&amp;D Planning &amp; Support Team · Project Management &amp; Planning</span><span class="ko">연구기획·지원팀 과장 · R&amp;D 과제관리 및 기획</span><span class="zh">研究企划与支持团队科长 · 研发项目管理与企划</span></p>
             <ul>
-              <li><span class="en">Supported R&amp;D at a maker of SOHO and telco network equipment, and coordinated joint development with technology partners in Taiwan and elsewhere.</span><span class="ko">SOHO·TELCO용 네트워크 장비 업체 연구소에서 연구지원, 해외(대만 등) 기술 제휴사와 공동개발 코디네이터</span></li>
-              <li><span class="en">Managed development project schedules and production transfer.</span><span class="ko">개발 프로젝트 일정 관리 및 양산 업무 이관</span></li>
+              <li><span class="en">Supported R&amp;D at a maker of SOHO and telco network equipment, and coordinated joint development with technology partners in Taiwan and elsewhere.</span><span class="ko">SOHO·TELCO용 네트워크 장비 업체 연구소에서 연구지원, 해외(대만 등) 기술 제휴사와 공동개발 코디네이터</span><span class="zh">在SOHO及电信级网络设备企业的研究所提供研发支持，并协调与海外（台湾等地）技术合作伙伴的联合开发</span></li>
+              <li><span class="en">Managed development project schedules and production transfer.</span><span class="ko">개발 프로젝트 일정 관리 및 양산 업무 이관</span><span class="zh">管理开发项目日程，并负责向量产环节移交</span></li>
             </ul>
           </div>
-          <figure class="shot"><img src="profile/img/hanaa-system.webp" alt="Engineers coordinating a network equipment R&D project and production transfer" data-alt-en="Engineers coordinating a network equipment R&D project and production transfer" data-alt-ko="네트워크 장비 연구개발 프로젝트와 생산 이관을 준비하는 엔지니어들" width="800" height="800" loading="lazy" decoding="async"></figure>
+          <figure class="shot"><img src="profile/img/hanaa-system.webp" alt="Engineers coordinating a network equipment R&D project and production transfer" data-alt-en="Engineers coordinating a network equipment R&D project and production transfer" data-alt-ko="네트워크 장비 연구개발 프로젝트와 생산 이관을 준비하는 엔지니어들" data-alt-zh="工程师们正在筹备网络设备研发项目和生产移交" width="800" height="800" loading="lazy" decoding="async"></figure>
         </li>
         <li class="job" data-tags="repair network">
           <span class="node" aria-hidden="true"><img class="emo " src="profile/emoji/coffee.webp" alt="" width="40" height="40"></span>
-          <div class="when"><span class="en">Jan 1998 – Apr 2001</span><span class="ko">1998.01 – 2001.04</span></div>
+          <div class="when"><span class="en">Jan 1998 – Apr 2001</span><span class="ko">1998.01 – 2001.04</span><span class="zh">1998.01 – 2001.04</span></div>
           <div class="what">
             <h3>i-Teck Communication<img class="emo mini" src="profile/emoji/kangaroo.webp" alt="" width="28" height="28"></h3>
-            <p class="role"><span class="en">Assistant Manager, PC &amp; Server Administration · Sydney, Australia</span><span class="ko">PC·서버 관리총괄 대리 · 호주 시드니</span></p>
+            <p class="role"><span class="en">Assistant Manager, PC &amp; Server Administration · Sydney, Australia</span><span class="ko">PC·서버 관리총괄 대리 · 호주 시드니</span><span class="zh">电脑与服务器管理主管（代理级）· 澳大利亚悉尼</span></p>
             <ul>
-              <li><span class="en">Set up an early internet cafe for the Korean community.</span><span class="ko">초기 인터넷 카페 구축 (한인 업체)</span></li>
-              <li><span class="en">Assembled, sold, repaired and maintained notebooks and desktop PCs for Korean residents and students.</span><span class="ko">교민·유학생 대상 노트북·데스크탑 PC 조립, 판매, 수리, 유지보수</span></li>
-              <li><span class="en">Built small-company networks and supported troubleshooting.</span><span class="ko">소규모 회사 네트워크 구축 및 장애 해결 지원</span></li>
+              <li><span class="en">Set up an early internet cafe for the Korean community.</span><span class="ko">초기 인터넷 카페 구축 (한인 업체)</span><span class="zh">搭建早期网吧（韩国侨民企业）</span></li>
+              <li><span class="en">Assembled, sold, repaired and maintained notebooks and desktop PCs for Korean residents and students.</span><span class="ko">교민·유학생 대상 노트북·데스크탑 PC 조립, 판매, 수리, 유지보수</span><span class="zh">为韩国侨民和留学生组装、销售、维修和维护笔记本电脑及台式电脑</span></li>
+              <li><span class="en">Built small-company networks and supported troubleshooting.</span><span class="ko">소규모 회사 네트워크 구축 및 장애 해결 지원</span><span class="zh">为小型企业搭建网络并协助排除故障</span></li>
             </ul>
           </div>
-          <figure class="shot"><img src="profile/img/i-teck-sydney.webp" alt="1990s Sydney internet cafe with CRT computers and network installation work" data-alt-en="1990s Sydney internet cafe with CRT computers and network installation work" data-alt-ko="1990년대 시드니 인터넷 카페의 CRT 컴퓨터와 네트워크 설치 작업" width="800" height="800" loading="lazy" decoding="async"></figure>
+          <figure class="shot"><img src="profile/img/i-teck-sydney.webp" alt="1990s Sydney internet cafe with CRT computers and network installation work" data-alt-en="1990s Sydney internet cafe with CRT computers and network installation work" data-alt-ko="1990년대 시드니 인터넷 카페의 CRT 컴퓨터와 네트워크 설치 작업" data-alt-zh="1990年代悉尼网吧里的CRT电脑和网络安装工作" width="800" height="800" loading="lazy" decoding="async"></figure>
         </li>
       </ol>
     </section>
 
     <section class="band work" id="work">
-      <h2><img class="emo " src="profile/emoji/rocket.webp" alt="" width="52" height="52"><span class="en">Projects you can open</span><span class="ko">직접 열어볼 수 있는 프로젝트</span></h2>
+      <h2><img class="emo " src="profile/emoji/rocket.webp" alt="" width="52" height="52"><span class="en">Projects you can open</span><span class="ko">직접 열어볼 수 있는 프로젝트</span><span class="zh">可直接打开的项目</span></h2>
       <div class="cards">
         <a class="card" id="gsma" href="GSMA/?lang=ko">
           <video muted loop playsinline preload="none" poster="GSMA/video/hero.jpg" data-src="GSMA/video/hero.mp4"></video>
-          <div><img class="emo " src="profile/emoji/flag.webp" alt="" width="64" height="64"><h3>GSMA</h3><p><span class="en">Golf swing motion analysis. It finds 14 swing positions in a video and turns the posture into angles and a 3D motion.</span><span class="ko">골프 스윙 영상에서 14개 단계를 찾아 자세를 각도와 3D 모션으로 보여주는 분석 프로그램입니다.</span></p><b><span class="en">Open the demo</span><span class="ko">데모 열기</span></b></div>
+          <div><img class="emo " src="profile/emoji/flag.webp" alt="" width="64" height="64"><h3>GSMA</h3><p><span class="en">Golf swing motion analysis. It finds 14 swing positions in a video and turns the posture into angles and a 3D motion.</span><span class="ko">골프 스윙 영상에서 14개 단계를 찾아 자세를 각도와 3D 모션으로 보여주는 분석 프로그램입니다.</span><span class="zh">高尔夫挥杆动作分析程序。从视频中识别14个挥杆阶段，并以角度数据和3D动作呈现身体姿态。</span></p><b><span class="en">Open the demo</span><span class="ko">데모 열기</span><span class="zh">打开演示</span></b></div>
         </a>
         <a class="card" href="CMS/">
           <img src="profile/img/cms-demo.webp" alt="" width="1280" height="800" loading="lazy">
-          <div><img class="emo " src="profile/emoji/tv.webp" alt="" width="64" height="64"><h3><span class="en">Digital signage CMS</span><span class="ko">디지털 사이니지 CMS</span></h3><p><span class="en">Manages store monitors, playlists, schedules and urgent notices on one screen. The demo uses fictional data and is in Korean.</span><span class="ko">매장 모니터, 플레이리스트, 화면 편성, 긴급 광고를 한 화면에서 관리합니다. 가상 데이터로 동작하는 데모입니다.</span></p><b><span class="en">Open the demo</span><span class="ko">데모 열기</span></b></div>
+          <div><img class="emo " src="profile/emoji/tv.webp" alt="" width="64" height="64"><h3><span class="en">Digital signage CMS</span><span class="ko">디지털 사이니지 CMS</span><span class="zh">数字标牌CMS</span></h3><p><span class="en">Manages store monitors, playlists, schedules and urgent notices on one screen. The demo uses fictional data and is in Korean.</span><span class="ko">매장 모니터, 플레이리스트, 화면 편성, 긴급 광고를 한 화면에서 관리합니다. 가상 데이터로 동작하는 데모입니다.</span><span class="zh">在一个界面中管理门店显示屏、播放列表、节目编排和紧急广告。演示使用虚拟数据，界面为韩语。</span></p><b><span class="en">Open the demo</span><span class="ko">데모 열기</span><span class="zh">打开演示</span></b></div>
         </a>
       </div>
     </section>
 
     <section class="band edu" id="education">
-      <h2><img class="emo " src="profile/emoji/grad.webp" alt="" width="52" height="52"><span class="en">Education &amp; skills</span><span class="ko">학력 및 기술</span></h2>
+      <h2><img class="emo " src="profile/emoji/grad.webp" alt="" width="52" height="52"><span class="en">Education &amp; skills</span><span class="ko">학력 및 기술</span><span class="zh">学历与技能</span></h2>
       <div class="cols2">
-        <div><h3><span class="en">Core capabilities</span><span class="ko">핵심 역량</span></h3><ul class="rows"><li><img class="emo " src="profile/emoji/globe.webp" alt="" width="44" height="44"><p><span class="en">Network and communications system deployment and operations</span><span class="ko">네트워크·통신 시스템 구축 및 운영</span></p></li><li><img class="emo " src="profile/emoji/tv.webp" alt="" width="44" height="44"><p><span class="en">CMS, set-top box and digital signage integration</span><span class="ko">CMS·셋톱박스·디지털 사이니지 연동</span></p></li><li><img class="emo " src="profile/emoji/volt.webp" alt="" width="44" height="44"><p><span class="en">Embedded systems, firmware and hardware validation</span><span class="ko">임베디드 시스템·펌웨어·하드웨어 검증</span></p></li><li><img class="emo " src="profile/emoji/toolbox.webp" alt="" width="44" height="44"><p><span class="en">Field technical support, troubleshooting and maintenance</span><span class="ko">현장 기술지원·장애 분석·유지보수</span></p></li><li><img class="emo " src="profile/emoji/speech.webp" alt="" width="44" height="44"><p><span class="en">Overseas buyer development and technical communication in English</span><span class="ko">해외 바이어 개발 및 영어 기술 커뮤니케이션</span></p></li></ul></div>
-        <div><h3><span class="en">Education</span><span class="ko">학력</span></h3><ul class="rows"><li><img class="emo " src="profile/emoji/robot.webp" alt="" width="44" height="44"><p><strong><span class="en">AI &amp; Data Engineering (transfer)</span><span class="ko">AIㆍ데이터공학부 (편입)</span></strong><br><span class="en">Korea National Open University</span><span class="ko">한국방송통신대학교</span> · <span class="en">Enrolled, Mar 2026 – Feb 2029</span><span class="ko">재학중 (2026.03 – 2029.02)</span></p></li><li><img class="emo " src="profile/emoji/shield.webp" alt="" width="44" height="44"><p><strong>IT Network Security, Advanced Diploma</strong><br>TAFE Meadowbank, NSW, Australia · 2018</p></li><li><img class="emo " src="profile/emoji/plug.webp" alt="" width="44" height="44"><p><strong><span class="en">Electronic Engineering</span><span class="ko">전자공학과</span></strong><br><span class="en">Dong-Eui University</span><span class="ko">동의대학교</span> · 1991 – 1998</p></li></ul></div>
-        <div><h3><span class="en">Certification &amp; languages</span><span class="ko">자격 및 언어</span></h3><ul class="rows"><li><img class="emo " src="profile/emoji/antenna.webp" alt="" width="44" height="44"><p><span class="en">Wireless Equipment Engineer certification (1997)</span><span class="ko">무선설비기사 (1997)</span></p></li><li><img class="emo " src="profile/emoji/car.webp" alt="" width="44" height="44"><p><span class="en">Driver's license</span><span class="ko">자동차운전면허</span></p></li><li><img class="emo " src="profile/emoji/speech.webp" alt="" width="44" height="44"><p><span class="en">Business conversation in English</span><span class="ko">영어 비즈니스 회화 가능</span></p></li></ul></div>
-        <div><h3><span class="en">Activities</span><span class="ko">대외활동</span></h3><ul class="rows"><li><img class="emo " src="profile/emoji/medal.webp" alt="" width="44" height="44"><p><strong><span class="en">Seoul Metropolitan Office of Education</span><span class="ko">서울특별시교육청</span></strong><br><span class="en">Appointed external technical expert on the evaluation committee for an LED information display purchase (Oct 2026).</span><span class="ko">LED 안내전광판 구매 외부심사위원 위촉 (2026.10) — 전광판 구매 심사에 외부 기술 전문가로 참여</span></p></li></ul></div>
+        <div><h3><span class="en">Core capabilities</span><span class="ko">핵심 역량</span><span class="zh">核心能力</span></h3><ul class="rows"><li><img class="emo " src="profile/emoji/globe.webp" alt="" width="44" height="44"><p><span class="en">Network and communications system deployment and operations</span><span class="ko">네트워크·통신 시스템 구축 및 운영</span><span class="zh">网络与通信系统的搭建和运营</span></p></li><li><img class="emo " src="profile/emoji/tv.webp" alt="" width="44" height="44"><p><span class="en">CMS, set-top box and digital signage integration</span><span class="ko">CMS·셋톱박스·디지털 사이니지 연동</span><span class="zh">CMS、机顶盒与数字标牌的集成</span></p></li><li><img class="emo " src="profile/emoji/volt.webp" alt="" width="44" height="44"><p><span class="en">Embedded systems, firmware and hardware validation</span><span class="ko">임베디드 시스템·펌웨어·하드웨어 검증</span><span class="zh">嵌入式系统、固件与硬件验证</span></p></li><li><img class="emo " src="profile/emoji/toolbox.webp" alt="" width="44" height="44"><p><span class="en">Field technical support, troubleshooting and maintenance</span><span class="ko">현장 기술지원·장애 분석·유지보수</span><span class="zh">现场技术支持、故障分析与维护</span></p></li><li><img class="emo " src="profile/emoji/speech.webp" alt="" width="44" height="44"><p><span class="en">Overseas buyer development and technical communication in English</span><span class="ko">해외 바이어 개발 및 영어 기술 커뮤니케이션</span><span class="zh">海外买家开发与英语技术沟通</span></p></li></ul></div>
+        <div><h3><span class="en">Education</span><span class="ko">학력</span><span class="zh">学历</span></h3><ul class="rows"><li><img class="emo " src="profile/emoji/robot.webp" alt="" width="44" height="44"><p><strong><span class="en">AI &amp; Data Engineering (transfer)</span><span class="ko">AIㆍ데이터공학부 (편입)</span><span class="zh">AI·数据工程学部（插班入学）</span></strong><br><span class="en">Korea National Open University</span><span class="ko">한국방송통신대학교</span><span class="zh">韩国放送通信大学</span> · <span class="en">Enrolled, Mar 2026 – Feb 2029</span><span class="ko">재학중 (2026.03 – 2029.02)</span><span class="zh">在读（2026.03 – 2029.02）</span></p></li><li><img class="emo " src="profile/emoji/shield.webp" alt="" width="44" height="44"><p><strong>IT Network Security, Advanced Diploma</strong><br>TAFE Meadowbank, NSW, Australia · 2018</p></li><li><img class="emo " src="profile/emoji/plug.webp" alt="" width="44" height="44"><p><strong><span class="en">Electronic Engineering</span><span class="ko">전자공학과</span><span class="zh">电子工程系</span></strong><br><span class="en">Dong-Eui University</span><span class="ko">동의대학교</span><span class="zh">东义大学</span> · 1991 – 1998</p></li></ul></div>
+        <div><h3><span class="en">Certification &amp; languages</span><span class="ko">자격 및 언어</span><span class="zh">资格证书与语言</span></h3><ul class="rows"><li><img class="emo " src="profile/emoji/antenna.webp" alt="" width="44" height="44"><p><span class="en">Wireless Equipment Engineer certification (1997)</span><span class="ko">무선설비기사 (1997)</span><span class="zh">韩国无线设备技师资格（1997）</span></p></li><li><img class="emo " src="profile/emoji/car.webp" alt="" width="44" height="44"><p><span class="en">Driver's license</span><span class="ko">자동차운전면허</span><span class="zh">汽车驾驶证</span></p></li><li><img class="emo " src="profile/emoji/speech.webp" alt="" width="44" height="44"><p><span class="en">Business conversation in English</span><span class="ko">영어 비즈니스 회화 가능</span><span class="zh">可使用英语进行商务会话</span></p></li></ul></div>
+        <div><h3><span class="en">Activities</span><span class="ko">대외활동</span><span class="zh">社会活动</span></h3><ul class="rows"><li><img class="emo " src="profile/emoji/medal.webp" alt="" width="44" height="44"><p><strong><span class="en">Seoul Metropolitan Office of Education</span><span class="ko">서울특별시교육청</span><span class="zh">首尔特别市教育厅</span></strong><br><span class="en">Appointed external technical expert on the evaluation committee for an LED information display purchase (Oct 2026).</span><span class="ko">LED 안내전광판 구매 외부심사위원 위촉 (2026.10) — 전광판 구매 심사에 외부 기술 전문가로 참여</span><span class="zh">受聘担任LED信息显示屏采购外部评审委员（2026.10），以外部技术专家身份参与采购评审</span></p></li></ul></div>
       </div>
       <div class="how">
-        <h3><span class="en">How I work</span><span class="ko">업무 방식</span></h3>
-        <ol class="flow"><li style="--i:0"><img class="emo " src="profile/emoji/bulb.webp" alt="" width="56" height="56"><b><span class="en">Plan</span><span class="ko">기획</span></b></li><li style="--i:1"><img class="emo " src="profile/emoji/coder.webp" alt="" width="56" height="56"><b><span class="en">Develop</span><span class="ko">개발</span></b></li><li style="--i:2"><img class="emo " src="profile/emoji/wrench.webp" alt="" width="56" height="56"><b><span class="en">Install</span><span class="ko">설치</span></b></li><li style="--i:3"><img class="emo " src="profile/emoji/antenna.webp" alt="" width="56" height="56"><b><span class="en">Operate</span><span class="ko">운영</span></b></li><li style="--i:4"><img class="emo " src="profile/emoji/toolbox.webp" alt="" width="56" height="56"><b><span class="en">Support</span><span class="ko">사후관리</span></b></li></ol>
-        <p><span class="en">I connect the full delivery cycle—from planning and development through installation, operations and after-sales support—and value close collaboration between field teams and engineers.</span><span class="ko">기획·개발·설치·운영·사후관리까지 전 과정을 연결하고, 현장과 기술팀 사이의 협업을 중시합니다.</span></p>
+        <h3><span class="en">How I work</span><span class="ko">업무 방식</span><span class="zh">工作方式</span></h3>
+        <ol class="flow"><li style="--i:0"><img class="emo " src="profile/emoji/bulb.webp" alt="" width="56" height="56"><b><span class="en">Plan</span><span class="ko">기획</span><span class="zh">企划</span></b></li><li style="--i:1"><img class="emo " src="profile/emoji/coder.webp" alt="" width="56" height="56"><b><span class="en">Develop</span><span class="ko">개발</span><span class="zh">开发</span></b></li><li style="--i:2"><img class="emo " src="profile/emoji/wrench.webp" alt="" width="56" height="56"><b><span class="en">Install</span><span class="ko">설치</span><span class="zh">安装</span></b></li><li style="--i:3"><img class="emo " src="profile/emoji/antenna.webp" alt="" width="56" height="56"><b><span class="en">Operate</span><span class="ko">운영</span><span class="zh">运营</span></b></li><li style="--i:4"><img class="emo " src="profile/emoji/toolbox.webp" alt="" width="56" height="56"><b><span class="en">Support</span><span class="ko">사후관리</span><span class="zh">售后支持</span></b></li></ol>
+        <p><span class="en">I connect the full delivery cycle—from planning and development through installation, operations and after-sales support—and value close collaboration between field teams and engineers.</span><span class="ko">기획·개발·설치·운영·사후관리까지 전 과정을 연결하고, 현장과 기술팀 사이의 협업을 중시합니다.</span><span class="zh">我贯通企划、开发、安装、运营和售后管理的全过程，并重视现场与技术团队之间的协作。</span></p>
       </div>
     </section>
   </main>
@@ -320,7 +322,8 @@
   <footer>
       <span class="en">Bill Jeon <span aria-hidden="true">·</span> Technology Profile · <a href="https://github.com/Bill-Jeon-Korea">GitHub Profile</a></span>
       <span class="ko">전병도 <span aria-hidden="true">·</span> 기술 프로필 · <a href="https://github.com/Bill-Jeon-Korea">GitHub 프로필</a></span>
-      <small><span class="en">This page is based on my résumé. Personal contact details and precise addresses have been omitted for public presentation.</span><span class="ko">이 페이지는 이력서 내용을 바탕으로 작성되었으며, 공개를 위해 개인 연락처와 상세 주소 등은 제외했습니다.</span></small>
+      <span class="zh">Bill Jeon <span aria-hidden="true">·</span> 技术简介 · <a href="https://github.com/Bill-Jeon-Korea">GitHub 主页</a></span>
+      <small><span class="en">This page is based on my résumé. Personal contact details and precise addresses have been omitted for public presentation.</span><span class="ko">이 페이지는 이력서 내용을 바탕으로 작성되었으며, 공개를 위해 개인 연락처와 상세 주소 등은 제외했습니다.</span><span class="zh">本页面根据个人简历编写。为便于公开，已省略个人联系方式和详细地址等信息。</span></small>
     </footer>
   <script src="profile/app.js"></script>
 </body>
