@@ -92,6 +92,23 @@ function makeCap(rad, hy, color, visor) {
   const b = new THREE.BufferGeometry(); b.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); b.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); b.setIndex(I); b.computeVertexNormals(); add(b);
   return g;
 }
+// 어깨·팔뚝 축회전을 한 관절에서 한꺼번에 돌리면 살이 꼬여 짜부라지므로, 보조 뼈 2개씩으로 길이 방향에 나눠 준다
+function addTwist(model, mesh) {
+  const sk = mesh.skeleton, B = sk.bones.slice(), I = sk.boneInverses.slice(), G = mesh.geometry, P = G.attributes.position, SI = G.attributes.skinIndex, SW = G.attributes.skinWeight, out = [], v = new THREE.Vector3(), mi = new THREE.Matrix4();
+  const conf = []; for (const sd of ['L', 'R']) conf.push([`Bip01_${sd}_UpperArm`, `Bip01_${sd}_Forearm`, 'u'], [`Bip01_${sd}_Forearm`, `Bip01_${sd}_Hand`, 'f']);
+  const map = {}; for (const [a, b, k] of conf) { const i = B.findIndex((x) => x.name === a), src = B[i]; if (i < 0) continue; const ch = model.getObjectByName(b), len = ch.position.length(), n0 = new THREE.Bone(), n1 = new THREE.Bone(); n0.name = a + '_t0'; n1.name = a + '_t1';
+    for (const n of [n0, n1]) { src.parent.add(n); n.position.copy(src.position); n.quaternion.copy(src.quaternion); n.scale.copy(src.scale); }
+    map[i] = { i0: B.length, i1: B.length + 1, inv: I[i], len, k }; B.push(n0, n1); I.push(I[i].clone(), I[i].clone()); out.push({ src, n0, n1, k, rest: src.quaternion.clone().invert() }); }
+  const ni = new Uint16Array(P.count * 4), nw = new Float32Array(P.count * 4);
+  for (let q = 0; q < P.count; q++) { const L = []; v.fromBufferAttribute(P, q).applyMatrix4(mesh.bindMatrix); for (let c = 0; c < 4; c++) { const i = SI.getComponent(q, c), w = SW.getComponent(q, c); if (w <= 0) continue; const m = map[i]; if (!m) { L.push([i, w]); continue; }
+      const x = v.clone().applyMatrix4(m.inv).x / m.len; let s = THREE.MathUtils.clamp(m.k === 'u' ? (x - .12) / .78 : (x - .04) / .9, 0, 1);
+      const lo = m.k === 'u' ? [m.i0, m.i1, i] : [m.i0, i, m.i1]; if (s < .5) L.push([lo[0], w * (1 - 2 * s)], [lo[1], w * 2 * s]); else L.push([lo[1], w * (2 - 2 * s)], [lo[2], w * (2 * s - 1)]); }
+    L.sort((a, b) => b[1] - a[1]); let t = 0; for (let c = 0; c < 4 && c < L.length; c++) t += L[c][1]; for (let c = 0; c < 4 && c < L.length; c++) { ni[q * 4 + c] = L[c][0]; nw[q * 4 + c] = L[c][1] / t; } }
+  G.setAttribute('skinIndex', new THREE.BufferAttribute(ni, 4)); G.setAttribute('skinWeight', new THREE.BufferAttribute(nw, 4)); const bm = mesh.bindMatrix.clone(); mesh.bind(new THREE.Skeleton(B, I), bm); return out;
+}
+const tq = new THREE.Quaternion(), tx = new THREE.Vector3(1, 0, 0);
+function poseTwist(T) { for (const o of T) { tq.copy(o.rest).multiply(o.src.quaternion); let a = 2 * Math.atan2(tq.x, tq.w); if (a > Math.PI) a -= 2 * Math.PI; if (a < -Math.PI) a += 2 * Math.PI;
+  for (const [n, k] of o.k === 'u' ? [[o.n0, -1], [o.n1, -.5]] : [[o.n0, -1], [o.n1, 1]]) n.quaternion.copy(o.src.quaternion).multiply(tq.setFromAxisAngle(tx, a * k)); } }
 async function makeActor(key) {
   const L = LOOK[key], sx = L.sex, gl = await new GLTFLoader().parseAsync(bytes(A['glb_' + sx]), '');
   const [body, head, op, bn, hn, bs, hs] = await Promise.all([tex(L.body, 1), tex(L.head, 1), tex(L.op, 1), tex('bn_' + sx), tex('hn_' + sx), tex('bs_' + sx), tex('hs_' + sx)]);
@@ -100,7 +117,10 @@ async function makeActor(key) {
     head: new THREE.MeshPhysicalMaterial({ map: head, normalMap: hn, normalScale: nv.clone(), roughnessMap: hs, roughness: .78, sheen: .35, sheenRoughness: .5, sheenColor: 0xff8a66, specularIntensity: .6 }),
     opacity: new THREE.MeshPhysicalMaterial({ map: op, alphaTest: .42, alphaToCoverage: true, side: THREE.DoubleSide, roughness: .62 }) };
   const g = new THREE.Group(); g.add(gl.scene); let headMesh;
-  gl.scene.traverse((o) => { if (o.isSkinnedMesh) { const k = o.material.name.split('_').pop(); o.material = mats[k] || mats.body; o.castShadow = o.receiveShadow = true; o.frustumCulled = false; if (sx === 'female' && k === 'body') { const P = o.geometry.attributes.position, Nn = o.geometry.attributes.normal, U = o.geometry.attributes.uv, sc = new THREE.Vector3().setFromMatrixScale(o.matrixWorld).x; for (let i = 0; i < P.count; i++) { const u = U.getX(i), w = U.getY(i); if (u > .335 && u < .665 && ((w < .2) || (w > .66 && w < .86))) { const d = .006; P.setXYZ(i, P.getX(i) + Nn.getX(i) * d, P.getY(i) + Nn.getY(i) * d, P.getZ(i) + Nn.getZ(i) * d); } } } if (k === 'head') headMesh = o; } });
+  gl.scene.traverse((o) => { if (o.isSkinnedMesh) { const k = o.material.name.split('_').pop(); o.material = mats[k] || mats.body; o.castShadow = o.receiveShadow = true; o.frustumCulled = false; if (k === 'body') { // 셔츠 밑단에 덮이는 바지 윗부분을 안쪽으로 넣어, 허리가 돌아갈 때 옷 밖으로 뚫고 나오지 않게
+      const P = o.geometry.attributes.position, Nn = o.geometry.attributes.normal, U = o.geometry.attributes.uv, hem = sx === 'male' ? .878 : .917;
+      for (let i = 0; i < P.count; i++) { const u = U.getX(i), w = U.getY(i), y = P.getY(i), pants = (sx === 'male' ? (u < .305 || u > .695) && w < .462 : (u < .337 || u > .663) && w > .55) && y < 1.1 && Math.abs(P.getX(i)) < .25; if (!pants) continue;
+        const d = -.018 * THREE.MathUtils.smoothstep(y, hem - .03, hem + .02); P.setXYZ(i, P.getX(i) + Nn.getX(i) * d, y, P.getZ(i) + Nn.getZ(i) * d); } } if (k === 'head') headMesh = o; } });
   g.updateMatrixWorld(true);
   // 머리 치수 측정 → 모자 맞춤
   const hb = gl.scene.getObjectByName('Bip01_Head'), v = new THREE.Vector3(), hp = hb.getWorldPosition(new THREE.Vector3()); const pos = headMesh.geometry.attributes.position, V = [];
@@ -113,7 +133,8 @@ async function makeActor(key) {
   const cap = makeCap(rad, top - lv + .014, L.cap, L.visor); const holder = new THREE.Group(); holder.position.set(0, lv, cz); holder.rotation.x = L.visor ? .02 : .04; holder.add(cap); g.add(holder); g.updateMatrixWorld(true); hb.attach(holder);
   curlFingers(gl.scene, sx);
   const bones = D.bones.map((n) => gl.scene.getObjectByName(n.replace(/ /g, '_')));
-  g.visible = false; scene.add(g); return { g, bones, sex: sx };
+  const tw = []; gl.scene.updateMatrixWorld(true); gl.scene.traverse((o) => { if (o.isSkinnedMesh && o.material === mats.body) tw.push(o); }); const twist = tw.flatMap((o) => addTwist(gl.scene, o));
+  g.visible = false; scene.add(g); return { g, bones, twist, sex: sx };
 }
 
 // ---------- 클럽 ----------
@@ -162,19 +183,16 @@ async function select() {
 const play = (v) => { st.playing = v; $('play').textContent = v ? '⏸ 일시정지' : '▶ 재생'; };
 const qa = new THREE.Quaternion(), qb = new THREE.Quaternion(), va = new THREE.Vector3(), vb = new THREE.Vector3(), vy = new THREE.Vector3(), vx = new THREE.Vector3(), vz = new THREE.Vector3(), mm = new THREE.Matrix4();
 const l3 = (a, i, j, f, o, k, w) => o.set(a[i * w + k] + (a[j * w + k] - a[i * w + k]) * f, a[i * w + k + 1] + (a[j * w + k + 1] - a[i * w + k + 1]) * f, a[i * w + k + 2] + (a[j * w + k + 2] - a[i * w + k + 2]) * f);
-function clubAt(t, G, V) { const x = THREE.MathUtils.clamp(t * M.hz, 0, M.n - 1), i = Math.floor(x), j = Math.min(M.n - 1, i + 1), f = x - i; l3(M.club, i, j, f, G, 0, 6); l3(M.club, i, j, f, V, 3, 6); V.normalize(); }
+function clubAt(t, G, V, F) { const x = THREE.MathUtils.clamp(t * M.hz, 0, M.n - 1), i = Math.floor(x), j = Math.min(M.n - 1, i + 1), f = x - i; l3(M.club, i, j, f, G, 0, 9); l3(M.club, i, j, f, V, 3, 9); V.normalize(); if (F) l3(M.club, i, j, f, F, 6, 9); }
 function pose(t) {
   const x = THREE.MathUtils.clamp(t * M.hz, 0, M.n - 1), i = Math.floor(x), j = Math.min(M.n - 1, i + 1), f = x - i, nb = act.bones.length;
   for (let b = 0; b < nb; b++) { qa.fromArray(M.q, (i * nb + b) * 4); qb.fromArray(M.q, (j * nb + b) * 4); act.bones[b].quaternion.slerpQuaternions(qa, qb, f).normalize(); }
-  l3(M.root, i, j, f, act.bones[0].position, 0, 3);
+  l3(M.root, i, j, f, act.bones[0].position, 0, 3); poseTwist(act.twist);
   clubAt(t, va, vb); club.position.copy(va); vy.copy(vb).negate();
-  // 페이스 방향: 헤드 진행 방향(스윙 궤도 접선)
-  const ga = new THREE.Vector3(), gb = new THREE.Vector3(), h0 = new THREE.Vector3(), h1 = new THREE.Vector3(); clubAt(t - .02, ga, gb); h0.copy(ga).addScaledVector(gb, M.L); clubAt(t + .02, ga, gb); h1.copy(ga).addScaledVector(gb, M.L);
-  const abs = t + M.t0, ti = M.tp[7]; vx.copy(h1).sub(h0); if (abs < M.tp[4]) vx.negate(); const sp = vx.length(); vx.normalize();
-  const w = Math.max(1 - THREE.MathUtils.smoothstep(abs, M.tp[0] + .02, M.tp[1]), Math.exp(-.5 * ((abs - ti) / .01) ** 2)); if (sp < .02 && w < .5) vx.copy(club.userData.vx || vx); vx.lerp(new THREE.Vector3(1, 0, 0), w);
-  const pv = club.userData.vx; if (abs > M.tp[10] && pv && Math.abs(t - club.userData.t) < .1) vx.copy(pv); vx.addScaledVector(vy, -vx.dot(vy)).normalize(); club.userData.vx = vx.clone(); club.userData.t = t; vz.crossVectors(vx, vy); mm.makeBasis(vx, vy, vz); club.quaternion.setFromRotationMatrix(mm);
-  club.userData.head.quaternion.identity(); // 라이각: 어드레스·임팩트에서 솔이 지면과 평행하도록
-  const lie = Math.atan2(Math.hypot(M.ball[2] - .25, 0), .8); club.userData.head.rotation.x = -lie * .98;
+  // 페이스 방향: 왼손 그립에서 계산된 값
+  const ga = new THREE.Vector3(), gb = new THREE.Vector3(), h0 = new THREE.Vector3(), h1 = new THREE.Vector3(), abs = t + M.t0, ti = M.tp[7];
+  clubAt(t, va, vb, vx); vx.addScaledVector(vy, -vx.dot(vy)).normalize(); vz.crossVectors(vx, vy); mm.makeBasis(vx, vy, vz); club.quaternion.setFromRotationMatrix(mm);
+  clubAt(-M.t0, ga, gb); club.userData.head.rotation.x = -Math.acos(Math.min(1, -gb.y)); // 라이각: 어드레스에서 솔이 지면과 평행
   const dt = abs - ti; if (dt < 0) { ball.visible = true; ball.position.fromArray(M.ball); } else { ball.visible = dt < .35; ball.position.set(M.ball[0] + 62 * dt, M.ball[1] + 13 * dt, M.ball[2]); } tee.visible = D[st.key].club === '드라이버';
   // 궤적 리본
   trail.visible = $('optTrail').checked && abs > M.tp[0]; if (trail.visible) { const P = trailG.attributes.position, C = trailG.attributes.color; for (let k = 0; k < TR; k++) { const tt = Math.max(t - k / TR * .22, M.tp[0] - M.t0); clubAt(tt, ga, gb); h0.copy(ga).addScaledVector(gb, M.L); h1.copy(ga).addScaledVector(gb, M.L - .035); P.setXYZ(k * 2, h0.x, h0.y, h0.z); P.setXYZ(k * 2 + 1, h1.x, h1.y, h1.z); const al = .5 * (1 - k / TR) ** 1.5; C.setXYZW(k * 2, 1, 1, 1, al); C.setXYZW(k * 2 + 1, 1, 1, 1, al * .5); } P.needsUpdate = C.needsUpdate = true; }
