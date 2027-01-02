@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GSMA 3D 스윙 뷰어</title>
+  <meta name="description" content="프로 골퍼 4명의 스윙을 실사형 3D 인물로 재생하고 마우스로 돌려 보는 GSMA 3D 뷰어 | Realistic 3D golf swing viewer | 3D 高尔夫挥杆查看器">
+  <link rel="stylesheet" href="viewer.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="../index.html" data-to="home"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 31c6 5 23 6 30-1" fill="none" stroke="#7fb8a8" stroke-width="2.5" stroke-linecap="round"/><path d="M16 32V6l15 6-15 6" fill="#ff5b35" stroke="#ff5b35" stroke-width="2.5" stroke-linejoin="round"/></svg><b>GSMA</b><small data-t="sub"></small></a>
+    <a class="back" href="../index.html#results" data-to="results"><span data-t="back"></span></a>
+    <div class="langs" role="group" data-ta="lang"><button data-lang="ko" lang="ko" title="한국어">한</button><button data-lang="en" lang="en" title="English">EN</button><button data-lang="zh" lang="zh-CN" title="中文">中</button></div>
+  </header>
+
+  <main class="layout">
+    <section class="stage" data-ta="stage">
+      <canvas id="cv"></canvas>
+      <div class="load" id="load" data-t="loading"></div>
+      <div class="hud">
+        <div id="hudName" class="hud-name"></div>
+        <div id="hudPhase" class="hud-phase"></div>
+      </div>
+      <div class="hint" id="hint" data-t="hint"></div>
+      <div class="views" role="group" data-ta="views">
+        <button data-view="front" class="on" data-t="front"></button>
+        <button data-view="dtl" data-t="dtl"></button>
+        <button data-view="side" data-t="side"></button>
+        <button data-view="back" data-t="vback"></button>
+        <button data-view="top" data-t="top"></button>
+        <button data-view="face" data-t="face"></button>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <h2 data-t="player"></h2>
+      <div id="players" class="players"></div>
+
+      <h2 data-t="model"></h2>
+      <div class="seg" id="modelSeg" role="group" data-ta="model">
+        <button data-model="auto" class="on" data-t="auto"></button>
+        <button data-model="male">Male golfer</button>
+        <button data-model="female">Female golfer</button>
+      </div>
+
+      <h2 data-t="playback"></h2>
+      <div class="row"><button id="play" class="primary wide"></button></div>
+      <div class="row">
+        <div class="seg small" id="speedSeg" role="group" data-ta="speed">
+          <button data-speed="0.1">0.1x</button>
+          <button data-speed="0.25" class="on">0.25x</button>
+          <button data-speed="0.5">0.5x</button>
+          <button data-speed="1" data-t="real"></button>
+        </div>
+      </div>
+      <div class="row"><input id="scrub" type="range" min="0" max="100" step="0.01" value="0" data-ta="frame"></div>
+      <div class="small" id="frameInfo"></div>
+
+      <h2 data-t="phases"></h2>
+      <div id="phases" class="phases"></div>
+
+      <h2 data-t="show"></h2>
+      <label class="chk"><input type="checkbox" id="optTrail" checked> <span data-t="trail"></span></label>
+      <label class="chk"><input type="checkbox" id="optRotate"> <span data-t="rotate"></span></label>
+
+      <details class="about">
+        <summary data-t="aboutH"></summary>
+        <p data-t="about1"></p>
+        <p data-t="about2"></p>
+        <p data-t="about3"></p>
+        <p class="small" data-t="credit"></p>
+      </details>
+    </aside>
+  </main>
+
+  <script src="lang.js"></script>
+  <script src="assets_people.js"></script>
+  <script src="assets_course.js"></script>
+  <script src="motion.js"></script>
+  <script src="viewer.js"></script>
+</body>
+</html>
