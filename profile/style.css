@@ -1,6 +1,9 @@
 @font-face { font-family: 'Plex KR'; src: url('fonts/plex-kr-regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
 @font-face { font-family: 'Plex KR'; src: url('fonts/plex-kr-semibold.woff2') format('woff2'); font-weight: 600; font-display: swap; }
 @font-face { font-family: 'Plex KR'; src: url('fonts/plex-kr-bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Plex SC'; src: url('fonts/plex-sc-regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Plex SC'; src: url('fonts/plex-sc-semibold.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Plex SC'; src: url('fonts/plex-sc-bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
 :root {
   color-scheme: light;
   --mask: #1238c8; --mask-deep: #0c2796; --mask-light: #2f58ea; --copper: #ffc08a; --hot: #ff4a32; --hot-deep: #c92a14;
@@ -15,7 +18,11 @@ ul, ol { padding: 0; list-style: none; }
 img, video, canvas, svg { display: block; max-width: 100%; }
 button, input { font: inherit; color: inherit; }
 button { cursor: pointer; }
-html[lang=ko] .en, html[lang=en] .ko { display: none; }
+:is(.en, .ko, .zh) { display: none; }
+html[lang=ko] .ko, html[lang=en] .en, html[lang=zh-CN] .zh { display: inline; }
+html[lang=zh-CN] body { font-family: 'Plex KR', 'Plex SC', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif; word-break: normal; line-break: strict; }
+html[lang=zh-CN] h2 { word-break: keep-all; }
+.lcd p { text-wrap: balance; }
 .emo { flex: none; object-fit: contain; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 :focus-visible { outline: 3px solid var(--hot); outline-offset: 3px; }
@@ -36,6 +43,10 @@ html[lang=ko] .en, html[lang=en] .ko { display: none; }
 .tools button { min-width: 44px; height: 44px; border: 1.5px solid #8fa5f3; border-radius: 10px; background: none; color: #fff; font-weight: 600; font-size: .95rem; padding: 0 13px; white-space: nowrap; }
 .tools button:hover { background: var(--mask); }
 .tools svg { width: 18px; fill: currentColor; margin: auto; }
+.langs { display: flex; padding: 3px; gap: 2px; border: 1.5px solid #8fa5f3; border-radius: 10px; }
+.langs button { min-width: 36px; height: 38px; padding: 0 11px; border: 0; border-radius: 7px; }
+.langs button[aria-pressed=true] { background: #fff; color: var(--mask-deep); }
+.langs .s { display: none; }
 #motion .go, .still #motion .pa { display: none; }
 .still #motion .go { display: inline; }
 
@@ -45,7 +56,7 @@ html[lang=ko] .en, html[lang=en] .ko { display: none; }
 .waving { transform-origin: 70% 80%; animation: wave 2.6s ease-in-out infinite; }
 @keyframes wave { 0%, 55%, 100% { rotate: 0deg; } 10%, 30% { rotate: 16deg; } 20%, 40% { rotate: -10deg; } }
 h1 { font-size: clamp(4rem, 9.2vw, 8rem); line-height: 1.08; letter-spacing: -.04em; font-weight: 700; margin: 4px 0 16px; white-space: nowrap; }
-html[lang=en] h1 { font-size: clamp(3.6rem, 7.6vw, 6.6rem); }
+html:not([lang=ko]) h1 { font-size: clamp(3.6rem, 7.6vw, 6.6rem); }
 .lead { max-width: 34em; font-size: 1.1rem; }
 .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 10px; border: 1.5px solid #b9c7fb; background: none; color: #fff; font-weight: 600; text-decoration: none; transition: transform .15s; }
@@ -219,11 +230,13 @@ footer small { display: block; margin-top: 8px; font-size: .9rem; color: #c6cce0
 .still .scr > * { animation: none; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
-@media (max-width: 1020px) {
+@media (max-width: 1180px) {
   .top { flex-wrap: wrap; gap: 4px 12px; padding-bottom: 6px; }
   .tools { margin-left: auto; }
   .top nav { order: 3; width: 100%; margin: 0 -8px; overflow-x: auto; scrollbar-width: none; }
   html { scroll-padding-top: 124px; }
+}
+@media (max-width: 1020px) {
   .hero { grid-template-columns: minmax(0, 1fr); }
   .board { width: min(100%, 620px); margin: 12px auto 8px; }
   .scope, .bsd, .net, .sig { grid-column: 1 / -1; }
@@ -235,6 +248,8 @@ footer small { display: block; margin-top: 8px; font-size: .9rem; color: #c6cce0
   .when { min-height: 30px; margin-top: 8px; }
 }
 @media (max-width: 680px) {
+  .langs button { min-width: 40px; padding: 0 6px; }
+  .langs .f { display: none; } .langs .s { display: inline; }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .intro, .cards, .cols2 { grid-template-columns: minmax(0, 1fr); }
   .bench article { padding: 18px 16px; }

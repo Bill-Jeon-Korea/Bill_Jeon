@@ -1,8 +1,8 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const root = document.documentElement;
-  const ko = () => root.lang === 'ko';
-  const L = (en, kr) => ko() ? kr : en;
+  let lang = 'ko';
+  const L = (en, kr, zh) => ({ en, ko: kr, zh })[lang];
   const press = (list, on) => list.forEach(b => b.setAttribute('aria-pressed', b === on));
   const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode */ } } };
   const onLang = [], onMove = [];
@@ -14,7 +14,7 @@
     moving = on; root.classList.toggle('still', !on);
     onMove.forEach(f => f()); motionLabel();
   };
-  const motionLabel = () => { const s = moving ? L('Pause motion', '움직임 멈추기') : L('Play motion', '움직임 재생'); $('#motion .vh').textContent = s; $('#motion').title = s; };
+  const motionLabel = () => { const s = moving ? L('Pause motion', '움직임 멈추기', '暂停动画') : L('Play motion', '움직임 재생', '播放动画'); $('#motion .vh').textContent = s; $('#motion').title = s; };
   $('#motion').onclick = () => { setMotion(!moving); store.set('motion', moving ? 'on' : 'off'); };
 
   /* runs draw(dt) only while the element is on screen and motion is on; always draws once on demand */
@@ -30,18 +30,18 @@
 
   /* ---------- hero board ---------- */
   const facts = [
-    ['Installed 2,088 monitors on 1,044 Gwangju city buses', '광주 시내버스 1,044대에 모니터 2,088대 설치'],
-    ['Managed M2M wireless lines and data use for set-top boxes', '셋톱박스 M2M 무선 회선과 데이터 사용량 관리'],
-    ['Reviewed home automation features and product direction', '홈오토메이션 기능 분석과 설계 방향 검토'],
-    ['Coordinated joint development of SOHO and telco equipment', 'SOHO·TELCO 네트워크 장비 공동개발 조율'],
-    ['Developed CMS and client solutions for digital signage', '디지털 사이니지용 CMS와 클라이언트 개발'],
-    ['Supported ODM/OEM development of security systems', '네트워크·보안 시스템 ODM/OEM 개발 지원']
+    ['Installed 2,088 monitors on 1,044 Gwangju city buses', '광주 시내버스 1,044대에 모니터 2,088대 설치', '为光州1,044辆市内公交车安装2,088台显示屏'],
+    ['Managed M2M wireless lines and data use for set-top boxes', '셋톱박스 M2M 무선 회선과 데이터 사용량 관리', '管理机顶盒的M2M无线线路与数据用量'],
+    ['Reviewed home automation features and product direction', '홈오토메이션 기능 분석과 설계 방향 검토', '分析智能家居功能并评估设计方向'],
+    ['Coordinated joint development of SOHO and telco equipment', 'SOHO·TELCO 네트워크 장비 공동개발 조율', '协调SOHO及电信级网络设备的联合开发'],
+    ['Developed CMS and client solutions for digital signage', '디지털 사이니지용 CMS와 클라이언트 개발', '开发数字标牌CMS与客户端'],
+    ['Supported ODM/OEM development of security systems', '네트워크·보안 시스템 ODM/OEM 개발 지원', '支持网络与安全系统的ODM/OEM开发']
   ];
   const mods = $$('.mod'), buses = $$('.bus');
   let cur = 0, touched = false, typer = 0;
   const show = (i, type) => {
     cur = i; press(mods, mods[i]); buses.forEach((b, j) => b.classList.toggle('on', j === i));
-    const s = facts[i][ko() ? 1 : 0], out = $('#lcd'); clearInterval(typer);
+    const s = L(...facts[i]), out = $('#lcd'); clearInterval(typer);
     if (!type || !moving) { out.textContent = s; return; }
     let n = 0; typer = setInterval(() => { out.textContent = s.slice(0, ++n) + (n < s.length ? '▌' : ''); if (n >= s.length) clearInterval(typer); }, 28);
   };
@@ -52,10 +52,10 @@
   /* ---------- LED dot-matrix display ---------- */
   const led = $('#led'), ROWS = 22;
   let ledCol = '#ff4a32', ledMsg = null, dots = [], dotW = 1, off = 0, G, LW, LH, sprite = [];
-  const defMsg = () => L('BILL JEON   ★   NETWORKS   ·   EMBEDDED   ·   FIRMWARE   ·   DIGITAL SIGNAGE   ·   CMS   ·   M2M   ★   SINCE 1998', '전병도   ★   네트워크 · 통신   ◆   임베디드 · 펌웨어   ◆   디지털 사이니지 · CMS   ◆   M2M   ★   SINCE 1998');
+  const defMsg = () => L('BILL JEON   ★   NETWORKS   ·   EMBEDDED   ·   FIRMWARE   ·   DIGITAL SIGNAGE   ·   CMS   ·   M2M   ★   SINCE 1998', '전병도   ★   네트워크 · 통신   ◆   임베디드 · 펌웨어   ◆   디지털 사이니지 · CMS   ◆   M2M   ★   SINCE 1998', 'BILL JEON   ★   网络 · 通信   ◆   嵌入式 · 固件   ◆   数字标牌 · CMS   ◆   M2M   ★   SINCE 1998');
   const ledBuild = () => {
     const s = ledMsg || defMsg(), c = document.createElement('canvas'); let g = c.getContext('2d');
-    const font = `700 ${ROWS - 5}px 'Plex KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif`;
+    const font = `700 ${ROWS - 5}px 'Plex KR', 'Plex SC', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif`;
     g.font = font; dotW = Math.ceil(g.measureText(s).width) + 4; c.width = dotW; c.height = ROWS;
     g = c.getContext('2d', { willReadFrequently: true }); g.font = font; g.textBaseline = 'middle'; g.fillStyle = '#fff'; g.fillText(s, 1, ROWS / 2 + 1);
     const d = g.getImageData(0, 0, dotW, ROWS).data; dots = [];
@@ -76,7 +76,7 @@
   };
   const ledOnce = loop(led, ledDraw);
   const ledAll = () => { ledBuild(); ledSize(); ledOnce(); };
-  onLang.push(() => { $('#ledtext').placeholder = L('Type a message', '원하는 문구를 입력하세요'); ledAll(); });
+  onLang.push(() => { $('#ledtext').placeholder = L('Type a message', '원하는 문구를 입력하세요', '请输入文字'); ledAll(); });
   $('#ledform').onsubmit = e => { e.preventDefault(); ledMsg = $('#ledtext').value.trim() || null; off = 0; ledAll(); };
   $$('.cols button').forEach(b => b.onclick = () => { ledCol = b.dataset.c; press($$('.cols button'), b); ledSize(); ledOnce(); });
 
@@ -116,11 +116,11 @@
     for (const k of ['a', 'b']) {
       $('#l' + k).setAttribute('class', (up[k] ? '' : 'dead') + (via === k ? ' live' : ''));
       const b = $('#c' + k), n = k.toUpperCase(); b.classList.toggle('off', !up[k]);
-      b.textContent = up[k] ? L(`Cut line ${n}`, `회선 ${n} 끊기`) : L(`Repair line ${n}`, `회선 ${n} 복구`);
+      b.textContent = up[k] ? L(`Cut line ${n}`, `회선 ${n} 끊기`, `切断线路${n}`) : L(`Repair line ${n}`, `회선 ${n} 복구`, `修复线路${n}`);
     }
-    $('#netstat').textContent = !via ? L('Both lines are down. The bus plays its stored content.', '두 회선이 모두 끊겼습니다. 버스는 저장된 콘텐츠를 재생합니다.')
-      : via === 'a' ? (up.b ? L('Normal: content travels over line A.', '정상: 회선 A로 콘텐츠를 보냅니다.') : L('Line A is working. The spare line needs repair.', '회선 A는 정상입니다. 예비 회선은 복구가 필요합니다.'))
-      : L('Line A is down, so traffic moved to line B.', '회선 A가 끊겨 회선 B로 우회했습니다.');
+    $('#netstat').textContent = !via ? L('Both lines are down. The bus plays its stored content.', '두 회선이 모두 끊겼습니다. 버스는 저장된 콘텐츠를 재생합니다.', '两条线路均已中断，公交车将播放本地存储的内容。')
+      : via === 'a' ? (up.b ? L('Normal: content travels over line A.', '정상: 회선 A로 콘텐츠를 보냅니다.', '正常：内容通过线路A传输。') : L('Line A is working. The spare line needs repair.', '회선 A는 정상입니다. 예비 회선은 복구가 필요합니다.', '线路A正常，备用线路需要修复。'))
+      : L('Line A is down, so traffic moved to line B.', '회선 A가 끊겨 회선 B로 우회했습니다.', '线路A中断，已切换到线路B。');
   };
   $('#ca').onclick = () => { up.a = !up.a; net(); }; $('#cb').onclick = () => { up.b = !up.b; net(); };
   onLang.push(net);
@@ -128,9 +128,9 @@
   /* ---------- signage playlist ---------- */
   const emo = n => `<img class="emo" src="profile/emoji/${n}.webp" alt="" width="46" height="46">`;
   const slides = () => [
-    emo('bus') + `<span><small>${L('Next stop', '다음 정류장')}</small>${L('City Hall', '시청 앞')}</span>`,
-    emo('sun') + `<span><small>${L('Sample weather', '예시 날씨')}</small>${L('Partly sunny', '구름 조금')} 21°</span>`,
-    emo('coffee') + `<span><small>${L('Sample advert', '예시 광고')}</small>${L('Coffee, 20% off', '커피 20% 할인')}</span>`
+    emo('bus') + `<span><small>${L('Next stop', '다음 정류장', '下一站')}</small>${L('City Hall', '시청 앞', '市政厅')}</span>`,
+    emo('sun') + `<span><small>${L('Sample weather', '예시 날씨', '示例天气')}</small>${L('Partly sunny', '구름 조금', '局部多云')} 21°</span>`,
+    emo('coffee') + `<span><small>${L('Sample advert', '예시 광고', '示例广告')}</small>${L('Coffee, 20% off', '커피 20% 할인', '咖啡八折')}</span>`
   ];
   const pb = $$('#playlist button'); let sl = 0, hold = 0;
   const play = i => { sl = i; press(pb, pb[i]); $$('.scr').forEach(s => { s.className = 'scr s' + i; s.innerHTML = slides()[i]; }); };
@@ -145,14 +145,14 @@
     $('#man').style.left = 26 + d * 6.6 + '%'; $('#disto').textContent = d.toFixed(1) + ' m';
     if (z !== zone) { zone = z; $('#yard').dataset.z = z; bsdText(); }
   };
-  const bsdText = () => { $('#bsdstat').textContent = [, L('🚨 Danger: stop the vehicle', '🚨 위험: 차량을 정지하세요'), L('⚠️ Caution: a worker is close', '⚠️ 주의: 작업자가 가까이 있습니다'), L('✅ Safe: outside the detection area', '✅ 안전: 감지 구역 밖입니다')][zone]; };
+  const bsdText = () => { $('#bsdstat').textContent = [, L('🚨 Danger: stop the vehicle', '🚨 위험: 차량을 정지하세요', '🚨 危险：请立即停车'), L('⚠️ Caution: a worker is close', '⚠️ 주의: 작업자가 가까이 있습니다', '⚠️ 注意：作业人员距离较近'), L('✅ Safe: outside the detection area', '✅ 안전: 감지 구역 밖입니다', '✅ 安全：位于监测区域之外')][zone]; };
   dist.oninput = () => { manual = true; bsd(); };
   loop($('#yard'), dt => { if (manual) return; bt += dt; dist.value = 5.5 + 4 * Math.cos(bt * .5); bsd(); });
   onLang.push(() => { bsd(); bsdText(); });
 
   /* ---------- career filter and timeline ---------- */
   const jobs = $$('.job'), fb = $$('.filters button'), line = $('#line');
-  const count = () => { const n = jobs.filter(j => !j.hidden).length; $('#count').textContent = L(`${n} of ${jobs.length} positions`, `전체 ${jobs.length}곳 중 ${n}곳`); };
+  const count = () => { const n = jobs.filter(j => !j.hidden).length; $('#count').textContent = L(`${n} of ${jobs.length} positions`, `전체 ${jobs.length}곳 중 ${n}곳`, `共${jobs.length}家，显示${n}家`); };
   const light = () => {
     const r = line.getBoundingClientRect(), y = innerHeight * .62;
     line.style.setProperty('--p', Math.max(0, Math.min(1, (y - r.top - 30) / (r.height - 60))).toFixed(4));
@@ -178,22 +178,25 @@
   onMove.push(vPlay);
 
   /* ---------- language ---------- */
+  const langs = $$('.langs button');
   const setLang = l => {
-    root.lang = l;
-    document.title = L('B.D. Jeon | Technology Profile', '전병도 | 기술 프로필');
-    $('#page-description').content = L('Technology profile of B.D. Jeon, with 26+ years of experience across networks, communications, embedded systems and technical operations.', '네트워크·통신·임베디드 시스템 분야에서 26년 이상의 실무 경험을 쌓아온 전병도의 기술 프로필입니다.');
-    $$('img[data-alt-en]').forEach(i => { i.alt = ko() ? i.dataset.altKo : i.dataset.altEn; });
-    const t = $('#language-toggle'); t.textContent = ko() ? 'English' : '한국어'; t.lang = ko() ? 'en' : 'ko'; t.setAttribute('aria-label', ko() ? 'Switch to English' : '한국어로 전환');
+    lang = l; root.lang = l === 'zh' ? 'zh-CN' : l;
+    document.title = L('B.D. Jeon | Technology Profile', '전병도 | 기술 프로필', 'Bill Jeon | 技术简介');
+    $('#page-description').content = L('Technology profile of B.D. Jeon, with 26+ years of experience across networks, communications, embedded systems and technical operations.', '네트워크·통신·임베디드 시스템 분야에서 26년 이상의 실무 경험을 쌓아온 전병도의 기술 프로필입니다.', 'Bill Jeon的技术简介，在网络、通信和嵌入式系统领域拥有26年以上实务经验。');
+    $$('img[data-alt-en]').forEach(i => { i.alt = L(i.dataset.altEn, i.dataset.altKo, i.dataset.altZh); });
+    press(langs, langs.find(b => b.dataset.lang === l));
     $('#gsma').href = 'GSMA/?lang=' + l;
     motionLabel(); onLang.forEach(f => f()); light(); where();
   };
-  $('#language-toggle').onclick = () => { const l = ko() ? 'en' : 'ko'; store.set('lang', l); setLang(l); };
+  langs.forEach(b => b.onclick = () => { store.set('lang', b.dataset.lang); setLang(b.dataset.lang); loadFont(); });
+  /* redraw the LED text once the web font for this language has arrived */
+  const loadFont = () => { if (document.fonts) document.fonts.load(lang === 'zh' ? "700 20px 'Plex SC'" : "700 20px 'Plex KR'", L('B', '전병도', '网络')).then(ledAll, () => {}); };
   const resize = () => { [S, SW, SH] = fit(scope); scopeOnce(); ledSize(); ledOnce(); light(); };
   let rw = innerWidth; addEventListener('resize', () => { if (innerWidth !== rw) { rw = innerWidth; resize(); } });
 
   const q = new URLSearchParams(location.search).get('lang'), saved = store.get('lang');
   [S, SW, SH] = fit(scope); knob();
-  setLang(['ko', 'en'].includes(q) ? q : ['ko', 'en'].includes(saved) ? saved : 'ko');
+  setLang(['ko', 'en', 'zh'].includes(q) ? q : ['ko', 'en', 'zh'].includes(saved) ? saved : 'ko');
   setMotion(moving);
-  document.fonts && document.fonts.load("700 20px 'Plex KR'", '전병도').then(ledAll, () => {});
+  loadFont();
 })();
