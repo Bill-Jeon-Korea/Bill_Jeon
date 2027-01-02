@@ -166,21 +166,26 @@ const trail = new THREE.Mesh(trailG, new THREE.MeshBasicMaterial({ vertexColors:
 
 // ---------- 상태 ----------
 const st = { key: 'aaron', model: 'auto', playing: true, speed: .25, t: 0, hold: 0 }; let M = null, act = null, club = null; const clubs = {};
+const T = (k) => window.GSMA_LANG.t(k), isDriver = (k) => D[k].club === '드라이버';
+const ICON = { play: '<svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>', pause: '<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>' };
+{ const k = new URLSearchParams(location.search).get('player'); if (ORDER.includes(k)) st.key = k; }
 const mot = {};
 function motion(key, sex) { const id = key + sex; if (!mot[id]) { const m = D[key].motion[sex]; mot[id] = { ...m, q: dec(m.q, 32000), root: dec(m.root, 100), club: dec(m.club, 8000) }; } return mot[id]; }
+function hudName() { const s = document.createElement('span'); s.className = 'g ' + st.sex; s.textContent = st.sex === 'male' ? 'Male golfer' : 'Female golfer'; $('hudName').replaceChildren(T('names')[st.key] + ' ', s); }
 async function select() {
   const own = D[st.key].gender, sex = st.model === 'auto' ? own : st.model, look = sex === own ? st.key : (sex === 'male' ? 'tiger' : 'ryu');
   $('load').hidden = false; if (!actors[look]) actors[look] = await makeActor(look);
   Object.values(actors).forEach((a) => (a.g.visible = false)); act = actors[look]; act.g.visible = true;
-  M = motion(st.key, sex); const dr = D[st.key].club === '드라이버', ck = st.key + sex; Object.values(clubs).forEach((c) => (c.visible = false)); clubs[ck] ||= makeClub(M.L, dr); club = clubs[ck]; club.visible = true;
+  M = motion(st.key, sex); const dr = isDriver(st.key), ck = st.key + sex; Object.values(clubs).forEach((c) => (c.visible = false)); clubs[ck] ||= makeClub(M.L, dr); club = clubs[ck]; club.visible = true;
   tee.visible = dr; tee.position.set(M.ball[0], M.ball[1] - .038, M.ball[2]); $('load').hidden = true;
   document.querySelectorAll('#players button').forEach((b) => b.classList.toggle('on', b.dataset.k === st.key)); document.querySelectorAll('#modelSeg button').forEach((b) => b.classList.toggle('on', b.dataset.model === st.model));
-  $('hudName').textContent = D[st.key].name + ' '; const s = document.createElement('span'); s.className = 'g ' + sex; s.textContent = sex === 'male' ? 'Male golfer' : 'Female golfer'; $('hudName').append(s);
+  st.sex = sex; hudName();
   const PN = ['Address', 'Start Sweep', 'Back Alignment', 'Start Shoulder Back', 'Backswing Top', 'Transition', 'DB Alignment', 'Impact', 'Lowest Club Head', 'DF Alignment', 'Start Shoulder Forward', 'Downswing Top', 'Finish'];
   $('phases').replaceChildren(...M.tp.map((t, i) => { const b = document.createElement('button'), e = document.createElement('b'); e.textContent = 'P' + (i + 1); b.append(e, ' ' + PN[i]); b.dataset.t = t; b.onclick = () => { play(false); st.t = t - M.t0; }; return b; })); st.names = PN;
   $('scrub').max = (M.n - 1) / M.hz;
 }
-const play = (v) => { st.playing = v; $('play').textContent = v ? '⏸ 일시정지' : '▶ 재생'; };
+const playLabel = () => { $('play').innerHTML = (st.playing ? ICON.pause : ICON.play) + '<span></span>'; $('play').lastChild.textContent = T(st.playing ? 'pause' : 'play'); };
+const play = (v) => { st.playing = v; playLabel(); };
 const qa = new THREE.Quaternion(), qb = new THREE.Quaternion(), va = new THREE.Vector3(), vb = new THREE.Vector3(), vy = new THREE.Vector3(), vx = new THREE.Vector3(), vz = new THREE.Vector3(), mm = new THREE.Matrix4();
 const l3 = (a, i, j, f, o, k, w) => o.set(a[i * w + k] + (a[j * w + k] - a[i * w + k]) * f, a[i * w + k + 1] + (a[j * w + k + 1] - a[i * w + k + 1]) * f, a[i * w + k + 2] + (a[j * w + k + 2] - a[i * w + k + 2]) * f);
 function clubAt(t, G, V, F) { const x = THREE.MathUtils.clamp(t * M.hz, 0, M.n - 1), i = Math.floor(x), j = Math.min(M.n - 1, i + 1), f = x - i; l3(M.club, i, j, f, G, 0, 9); l3(M.club, i, j, f, V, 3, 9); V.normalize(); if (F) l3(M.club, i, j, f, F, 6, 9); }
@@ -193,11 +198,11 @@ function pose(t) {
   const ga = new THREE.Vector3(), gb = new THREE.Vector3(), h0 = new THREE.Vector3(), h1 = new THREE.Vector3(), abs = t + M.t0, ti = M.tp[7];
   clubAt(t, va, vb, vx); vx.addScaledVector(vy, -vx.dot(vy)).normalize(); vz.crossVectors(vx, vy); mm.makeBasis(vx, vy, vz); club.quaternion.setFromRotationMatrix(mm);
   clubAt(-M.t0, ga, gb); club.userData.head.rotation.x = -Math.acos(Math.min(1, -gb.y)); // 라이각: 어드레스에서 솔이 지면과 평행
-  const dt = abs - ti; if (dt < 0) { ball.visible = true; ball.position.fromArray(M.ball); } else { ball.visible = dt < .35; ball.position.set(M.ball[0] + 62 * dt, M.ball[1] + 13 * dt, M.ball[2]); } tee.visible = D[st.key].club === '드라이버';
+  const dt = abs - ti; if (dt < 0) { ball.visible = true; ball.position.fromArray(M.ball); } else { ball.visible = dt < .35; ball.position.set(M.ball[0] + 62 * dt, M.ball[1] + 13 * dt, M.ball[2]); } tee.visible = isDriver(st.key);
   // 궤적 리본
   trail.visible = $('optTrail').checked && abs > M.tp[0]; if (trail.visible) { const P = trailG.attributes.position, C = trailG.attributes.color; for (let k = 0; k < TR; k++) { const tt = Math.max(t - k / TR * .22, M.tp[0] - M.t0); clubAt(tt, ga, gb); h0.copy(ga).addScaledVector(gb, M.L); h1.copy(ga).addScaledVector(gb, M.L - .035); P.setXYZ(k * 2, h0.x, h0.y, h0.z); P.setXYZ(k * 2 + 1, h1.x, h1.y, h1.z); const al = .5 * (1 - k / TR) ** 1.5; C.setXYZW(k * 2, 1, 1, 1, al); C.setXYZW(k * 2 + 1, 1, 1, 1, al * .5); } P.needsUpdate = C.needsUpdate = true; }
   let pi = 0; M.tp.forEach((v, k) => { if (abs >= v - .002) pi = k; }); $('hudPhase').textContent = `P${pi + 1} ${st.names[pi]}`; [...$('phases').children].forEach((b, k) => b.classList.toggle('on', k === pi));
-  $('scrub').value = t; $('frameInfo').textContent = `어드레스 기준 ${abs >= 0 ? '+' : ''}${abs.toFixed(2)}초 (실제 시간)`;
+  $('scrub').value = t; $('frameInfo').textContent = T('time').replace('{t}', (abs >= 0 ? '+' : '') + abs.toFixed(2));
 }
 const VIEWS = { front: [0, 1.15, 6.6], dtl: [-6.6, 1.25, .45], side: [6.6, 1.25, .35], back: [0, 1.2, -6.6], top: [0.01, 8.2, .6], face: [1.3, 1.5, 2.6] }; let fly = null;
 function view(n, now) { const p = new THREE.Vector3(...VIEWS[n]), tg = new THREE.Vector3(0, n === 'face' ? 1.35 : .98, n === 'top' ? .25 : .15); const asp = cam.aspect; if (asp < 1.05) p.sub(tg).multiplyScalar(Math.min(1.55, 1.15 / asp)).add(tg); if (now) { cam.position.copy(p); ctl.target.copy(tg); ctl.update(); } else fly = { p0: cam.position.clone(), t0: ctl.target.clone(), p, tg, u: 0 }; document.querySelectorAll('.views button').forEach((b) => b.classList.toggle('on', b.dataset.view === n)); }
@@ -209,11 +214,24 @@ let last = 0; function tick(now) {
   ctl.autoRotate = $('optRotate').checked; ctl.autoRotateSpeed = 2.2; ctl.update(); if (cam.position.y < .12) cam.position.y = .12; renderer.render(scene, cam); requestAnimationFrame(tick);
 }
 // ---------- UI ----------
-$('players').append(...ORDER.map((k) => { const b = document.createElement('button'), d = D[k]; b.dataset.k = k; const s = document.createElement('span'); s.textContent = d.name; const m = document.createElement('small'); m.textContent = `${d.club} · 템포 ${d.tempo}:1` + (d.k > 1.5 ? ` · 슬로모션 영상 ×${d.k}` : ''); s.append(m); const g = document.createElement('span'); g.className = 'g ' + d.gender; g.textContent = d.gender === 'male' ? 'Male' : 'Female'; b.append(s, g); b.onclick = () => { st.key = k; st.model = 'auto'; st.t = 0; select(); }; return b; }));
+function playerList() {
+  $('players').replaceChildren(...ORDER.map((k) => {
+    const b = document.createElement('button'), d = D[k], s = document.createElement('span'), m = document.createElement('small'), g = document.createElement('span');
+    b.dataset.k = k; b.classList.toggle('on', k === st.key); s.textContent = T('names')[k];
+    m.textContent = `${T(isDriver(k) ? 'driver' : 'iron')} · ${T('tempo')} ${d.tempo}:1` + (d.k > 1.5 ? ` · ${T('slow').replace('{k}', d.k)}` : ''); s.append(m);
+    g.className = 'g ' + d.gender; g.textContent = d.gender === 'male' ? 'Male' : 'Female'; b.append(s, g); b.onclick = () => pick(k); return b;
+  }));
+}
+function pick(k) { st.key = k; st.model = 'auto'; st.t = 0; select(); }
+// 언어 전환: viewer3d/lang.js 의 문구를 화면에 적용
+function applyLang() { window.GSMA_LANG.apply(); playerList(); playLabel(); if (M) hudName(); }
+addEventListener('message', (e) => { const m = e.data || {}; if (m.gsmaLang) { window.GSMA_LANG.set(m.gsmaLang); applyLang(); } if (ORDER.includes(m.gsmaPlayer)) pick(m.gsmaPlayer); });
+document.querySelectorAll('[data-lang]').forEach((b) => (b.onclick = () => { window.GSMA_LANG.set(b.dataset.lang); applyLang(); }));
+applyLang();
 document.querySelectorAll('#modelSeg button').forEach((b) => (b.onclick = () => { st.model = b.dataset.model; select(); }));
 document.querySelectorAll('#speedSeg button').forEach((b) => (b.onclick = () => { st.speed = +b.dataset.speed; document.querySelectorAll('#speedSeg button').forEach((x) => x.classList.toggle('on', x === b)); }));
 document.querySelectorAll('.views button').forEach((b) => (b.onclick = () => view(b.dataset.view)));
 $('play').onclick = () => play(!st.playing); $('scrub').oninput = (e) => { play(false); st.t = +e.target.value; };
 ctl.addEventListener('start', () => { fly = null; document.querySelectorAll('.views button').forEach((b) => b.classList.remove('on')); }); canvas.addEventListener('dblclick', () => view('front'));
 addEventListener('keydown', (e) => { if (e.target.tagName === 'INPUT' || e.target.tagName === 'BUTTON') return; if (e.code === 'Space') { e.preventDefault(); play(!st.playing); } if (e.code === 'ArrowRight' || e.code === 'ArrowLeft') { play(false); st.t = THREE.MathUtils.clamp(st.t + (e.code === 'ArrowRight' ? 1 : -1) / 60, 0, (M.n - 1) / M.hz); } });
-(async () => { resize(); await buildWorld(); await select(); view('front', true); requestAnimationFrame(tick); window.GSMA3D = { st, view, select, play, pose, cam, ctl, renderer, scene, get M() { return M; }, render: () => { ctl.update(); renderer.render(scene, cam); } }; })().catch((e) => { $('load').textContent = '3D 화면을 불러오지 못했습니다: ' + e.message; console.error(e); });
+(async () => { resize(); await buildWorld(); await select(); view('front', true); requestAnimationFrame(tick); window.GSMA3D = { st, view, select, play, pose, cam, ctl, renderer, scene, get M() { return M; }, render: () => { ctl.update(); renderer.render(scene, cam); } }; })().catch((e) => { $('load').hidden = false; $('load').textContent = T('fail') + ' ' + e.message; console.error(e); });

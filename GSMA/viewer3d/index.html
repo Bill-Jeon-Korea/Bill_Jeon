@@ -3,86 +3,78 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GSMA 3D 스윙 뷰어 (실사형)</title>
-  <meta name="description" content="프로 골퍼 4명의 스윙을 실사형 3D 인물로 재생하고 마우스로 돌려 보는 GSMA 3D 뷰어">
+  <title>GSMA 3D 스윙 뷰어</title>
+  <meta name="description" content="프로 골퍼 4명의 스윙을 실사형 3D 인물로 재생하고 마우스로 돌려 보는 GSMA 3D 뷰어 | Realistic 3D golf swing viewer | 3D 高尔夫挥杆查看器">
   <link rel="stylesheet" href="viewer.css">
 </head>
 <body>
   <header class="bar">
-    <a class="brand" href="../">GSMA <small>3D 스윙 뷰어 · 실사형</small></a>
-    <a class="back" href="../#demo">← 분석 결과 데모</a>
+    <a class="brand" href="../index.html" data-to="home"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 31c6 5 23 6 30-1" fill="none" stroke="#7fb8a8" stroke-width="2.5" stroke-linecap="round"/><path d="M16 32V6l15 6-15 6" fill="#ff5b35" stroke="#ff5b35" stroke-width="2.5" stroke-linejoin="round"/></svg><b>GSMA</b><small data-t="sub"></small></a>
+    <a class="back" href="../index.html#results" data-to="results"><span data-t="back"></span></a>
+    <div class="langs" role="group" data-ta="lang"><button data-lang="ko" lang="ko" title="한국어">한</button><button data-lang="en" lang="en" title="English">EN</button><button data-lang="zh" lang="zh-CN" title="中文">中</button></div>
   </header>
 
   <main class="layout">
-    <section class="stage" aria-label="3D 스윙 화면">
+    <section class="stage" data-ta="stage">
       <canvas id="cv"></canvas>
-      <div class="load" id="load">3D 화면을 불러오는 중입니다…</div>
+      <div class="load" id="load" data-t="loading"></div>
       <div class="hud">
         <div id="hudName" class="hud-name"></div>
         <div id="hudPhase" class="hud-phase"></div>
       </div>
-      <div class="hint" id="hint">드래그: 회전 · 휠/두 손가락: 확대 · 오른쪽 드래그/Shift+드래그: 이동 · 더블클릭: 시점 초기화</div>
-      <div class="views" role="group" aria-label="시점">
-        <button data-view="front" class="on">정면</button>
-        <button data-view="dtl">후방</button>
-        <button data-view="side">타깃 쪽</button>
-        <button data-view="back">뒤</button>
-        <button data-view="top">위</button>
-        <button data-view="face">클로즈업</button>
+      <div class="hint" id="hint" data-t="hint"></div>
+      <div class="views" role="group" data-ta="views">
+        <button data-view="front" class="on" data-t="front"></button>
+        <button data-view="dtl" data-t="dtl"></button>
+        <button data-view="side" data-t="side"></button>
+        <button data-view="back" data-t="vback"></button>
+        <button data-view="top" data-t="top"></button>
+        <button data-view="face" data-t="face"></button>
       </div>
     </section>
 
     <aside class="panel">
-      <h2>선수</h2>
+      <h2 data-t="player"></h2>
       <div id="players" class="players"></div>
 
-      <h2>인물 모델</h2>
-      <div class="seg" id="modelSeg" role="group" aria-label="인물 모델">
-        <button data-model="auto" class="on">선수 성별 자동</button>
+      <h2 data-t="model"></h2>
+      <div class="seg" id="modelSeg" role="group" data-ta="model">
+        <button data-model="auto" class="on" data-t="auto"></button>
         <button data-model="male">Male golfer</button>
         <button data-model="female">Female golfer</button>
       </div>
 
-      <h2>재생</h2>
+      <h2 data-t="playback"></h2>
+      <div class="row"><button id="play" class="primary wide"></button></div>
       <div class="row">
-        <button id="play" class="primary wide">⏸ 일시정지</button>
-      </div>
-      <div class="row">
-        <label for="speed">속도</label>
-        <div class="seg small" id="speedSeg" role="group" aria-label="재생 속도">
+        <div class="seg small" id="speedSeg" role="group" data-ta="speed">
           <button data-speed="0.1">0.1x</button>
           <button data-speed="0.25" class="on">0.25x</button>
           <button data-speed="0.5">0.5x</button>
-          <button data-speed="1">실제 속도</button>
+          <button data-speed="1" data-t="real"></button>
         </div>
       </div>
-      <div class="row">
-        <input id="scrub" type="range" min="0" max="100" step="0.01" value="0" aria-label="프레임">
-      </div>
+      <div class="row"><input id="scrub" type="range" min="0" max="100" step="0.01" value="0" data-ta="frame"></div>
       <div class="small" id="frameInfo"></div>
 
-      <h2>단계로 이동 (P1~P13)</h2>
+      <h2 data-t="phases"></h2>
       <div id="phases" class="phases"></div>
 
-      <h2>표시</h2>
-      <label class="chk"><input type="checkbox" id="optTrail" checked> 클럽헤드 궤적</label>
-      <label class="chk"><input type="checkbox" id="optRotate"> 자동 회전</label>
+      <h2 data-t="show"></h2>
+      <label class="chk"><input type="checkbox" id="optTrail" checked> <span data-t="trail"></span></label>
+      <label class="chk"><input type="checkbox" id="optRotate"> <span data-t="rotate"></span></label>
 
       <details class="about">
-        <summary>이 화면은 어떻게 만들었나요?</summary>
-        <p><b>동작:</b> 영상에서 찾은 어깨·팔꿈치·손목·골반 위치와 샤프트 각도에 맞춰 사람 뼈대 모델을 움직였습니다.
-          이때 어깨·팔꿈치·손목·쇄골이 사람의 관절 가동 범위를 넘지 않고, 두 손이 그립에서 떨어지지 않고, 팔이 몸통이나 머리를 뚫지 않도록 계산했습니다.
-          재생 속도 ‘실제 속도’는 슬로모션 배율을 되돌린 시간입니다.</p>
-        <p><b>추정한 부분:</b> Tiger Woods는 영상에 정면과 후방 화면이 함께 있어 앞뒤 깊이까지 영상에 맞췄습니다.
-          나머지 세 선수는 정면 영상뿐이라, 앞뒤 깊이와 몸통 회전은 정면에서 보이는 모습과 Tiger의 움직임을 참고해 추정했습니다.
-          30fps 영상인 Aaron Rai와 류해란은 다운스윙 프레임이 적어 프레임 사이를 부드럽게 이었습니다. 발동작과 시선은 일반적인 값이고, 클럽헤드는 어드레스와 임팩트에서 공에 맞도록 보정했습니다.
-          이 화면의 각도는 측정값이 아니므로, 수치는 분석 결과 데모를 보세요.</p>
-        <p><b>인물:</b> 선수 본인의 얼굴과 체형이 아니라 일반 남녀 모델입니다.</p>
-        <p class="small">인물: Microsoft Rocketbox (MIT License, © 2020 Microsoft), 의상 색과 모자·장갑은 수정 · 배경: Poly Haven “Lythwood Field” (CC0) · 3D 엔진: three.js (MIT)</p>
+        <summary data-t="aboutH"></summary>
+        <p data-t="about1"></p>
+        <p data-t="about2"></p>
+        <p data-t="about3"></p>
+        <p class="small" data-t="credit"></p>
       </details>
     </aside>
   </main>
 
+  <script src="lang.js"></script>
   <script src="assets_people.js"></script>
   <script src="assets_course.js"></script>
   <script src="motion.js"></script>
